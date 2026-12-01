@@ -1,0 +1,5 @@
+<!doctype html><html lang="he" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>חיבור אינסטגרם</title>
+<style>body{font-family:Arial,sans-serif;background:#F4F1EA;margin:0;padding:40px 20px;text-align:center}button{font-size:22px;font-weight:bold;background:#FF4A1C;color:#fff;border:3px solid #111;padding:16px 30px;box-shadow:6px 6px 0 #111;cursor:pointer}p{font-size:18px}</style></head>
+<body><h1>✓ אישרת</h1><p id="m">לחץ על הכפתור, ואז כתוב לקלוד "העתקתי קוד".</p><button id="b">העתקת הקוד</button>
+<script>var c=new URLSearchParams(location.search).get('code')||'';c=c.replace(/#_$/,'');var b=document.getElementById('b');if(!c){document.getElementById('m').textContent='אין קוד בכתובת. נסה שוב מהקישור.';b.hidden=true}
+b.onclick=function(){navigator.clipboard.writeText(c).then(function(){b.textContent='הועתק ✓'})};history.replaceState(null,'',location.pathname);</script></body></html>
