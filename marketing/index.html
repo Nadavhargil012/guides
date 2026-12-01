@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>מחלקת שיווק בתוך קלוד · המדריך</title>
+<meta property="og:title" content="מחלקת שיווק בתוך קלוד · המדריך של נדב">
+<meta property="og:description" content="53 סקילים חינמיים שגורמים לקלוד להכיר את העסק שלכם. איך מתקינים, במה מתחילים, ואיך גורמים לו לענות בעברית.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;700;800;900&family=IBM+Plex+Mono:wght@500&display=swap">
+<style>
+:root{--or:#FF4A1C;--bl:#2340FF;--ink:#111;--pa:#F4F1EA;--mut:#5b5852}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--pa);color:var(--ink);font-family:Heebo,Arial,sans-serif;font-size:18px;line-height:1.6;-webkit-font-smoothing:antialiased}
+.wrap{max-width:560px;margin:0 auto;padding:0 max(20px,env(safe-area-inset-right)) 0 max(20px,env(safe-area-inset-left))}
+section{padding:56px 0}
+.blk{display:inline-block;font-weight:900;line-height:1.05;padding:4px 16px 10px;box-shadow:8px 8px 0 var(--ink);margin:6px 0}
+.a{background:var(--ink);color:var(--pa)}.b{background:var(--pa);color:var(--bl)}.c{background:var(--bl);color:#fff}.d{background:var(--or);color:#fff}
+h1{margin:0;font-size:clamp(44px,12vw,64px)}
+h2{margin:0 0 22px;font-size:clamp(32px,8.6vw,44px)}
+p{margin:0 0 14px}
+.tag{display:inline-block;font-weight:800;font-size:13px;letter-spacing:2px;background:var(--ink);color:var(--pa);padding:4px 10px;margin-bottom:20px}
+.num{display:inline-block;width:44px;height:44px;line-height:44px;text-align:center;background:var(--or);color:#fff;font-weight:900;font-size:24px;box-shadow:4px 4px 0 var(--ink);margin-left:12px;vertical-align:middle}
+/* hero */
+.hero{background:var(--or);padding:64px 0 72px;overflow:hidden;position:relative}
+.hero .ghost{position:absolute;inset:auto -20px 8px;font-weight:900;font-size:150px;line-height:1;color:transparent;-webkit-text-stroke:2px rgba(17,17,17,.18);white-space:nowrap;pointer-events:none}
+.hero p{font-size:20px;font-weight:500;max-width:30em;margin-top:26px}
+.stats{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:12px;margin-top:30px}
+.stat{background:var(--pa);box-shadow:5px 5px 0 var(--ink);padding:10px 12px 12px;min-width:0}
+.stat b{display:block;font-size:clamp(22px,6.4vw,34px);font-weight:900;line-height:1.1;direction:ltr;text-align:right}
+.stat span{font-size:14px;color:var(--mut);font-weight:700}
+/* cards */
+.card{background:#fff;border:3px solid var(--ink);box-shadow:8px 8px 0 var(--ink);padding:20px 20px 16px;margin:0 0 22px}
+.card h3{margin:0 0 6px;font-size:23px;font-weight:900;line-height:1.25}
+.card .ask{background:var(--pa);border-right:5px solid var(--or);padding:10px 14px;margin:12px 0 4px;font-weight:600;font-size:16px}
+.card .count{float:left;background:var(--bl);color:#fff;font-weight:900;font-size:15px;padding:2px 10px}
+.flow{display:grid;gap:14px;margin:26px 0 8px}
+.flow .step{display:flex;align-items:center;gap:14px;background:#fff;border:3px solid var(--ink);padding:14px 16px;font-weight:700}
+.flow .step i{font-style:normal;background:var(--ink);color:var(--pa);font-weight:900;min-width:34px;height:34px;display:grid;place-items:center}
+.flow .arrow{text-align:center;font-weight:900;font-size:22px;line-height:1;color:var(--or)}
+.mistake{background:var(--ink);color:var(--pa)}
+.mistake .bad{background:#2a2a2a;border:2px dashed #666;padding:16px;margin:18px 0;font-size:17px;color:#bbb}
+.mistake .bad b{color:#fff}
+.mistake .good{background:var(--bl);color:#fff;box-shadow:8px 8px 0 var(--or);padding:16px;font-weight:600}
+/* code */
+.code{position:relative;direction:ltr;text-align:left;font-family:"IBM Plex Mono",Consolas,monospace;font-size:14px;background:var(--ink);color:var(--pa);padding:44px 16px 16px;margin:10px 0 6px;white-space:pre-wrap;word-break:break-all;box-shadow:6px 6px 0 var(--or)}
+.copy{position:absolute;top:8px;right:8px;font-family:Heebo,sans-serif;font-weight:800;font-size:13px;background:var(--or);color:#fff;border:0;padding:6px 12px;cursor:pointer}
+.ltr{direction:ltr;unicode-bidi:isolate}
+code.k{direction:ltr;unicode-bidi:isolate;font-family:"IBM Plex Mono",monospace;font-size:15px;background:var(--pa);padding:1px 6px}
+.note{font-size:15px;color:var(--mut)}
+/* about */
+.about{background:var(--bl);color:#fff}
+.about .who{display:flex;gap:16px;align-items:center;margin-bottom:20px}
+.about .pic{width:84px;height:84px;flex:none;background:var(--or) url(nadav.jpg) center/cover;border:3px solid var(--ink);box-shadow:5px 5px 0 var(--ink)}
+.about p{font-size:19px}
+.about ul{padding:0 22px 0 0;margin:0 0 24px}.about li{margin-bottom:6px;font-weight:600}
+.cta{display:block;text-align:center;background:var(--or);color:#fff;font-weight:900;font-size:24px;text-decoration:none;padding:18px;border:3px solid var(--ink);box-shadow:8px 8px 0 var(--ink);transition:transform .15s,box-shadow .15s}
+.cta:active{transform:translate(6px,6px);box-shadow:2px 2px 0 var(--ink)}
+footer{padding:28px 0 calc(28px + env(safe-area-inset-bottom));font-size:13px;color:var(--mut)}
+/* motion */
+.rv{opacity:0;transform:translateY(26px);transition:opacity .5s ease,transform .5s cubic-bezier(.2,.9,.3,1.2)}
+.rv.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="ghost" aria-hidden="true">שיווק שיווק</div>
+  <div class="wrap">
+    <span class="tag">המדריך · מתנה</span><br>
+    <h1><span class="blk a">מחלקת שיווק</span><br><span class="blk b">בתוך קלוד</span></h1>
+    <p>חבילה חינמית של 53 סקילים שגורמת לקלוד להכיר את העסק שלכם. ככה הוא כותב מודעות, מחירים ודפי מכירה שמתאימים רק לכם, ולא לכל עסק אחר.</p>
+    <div class="stats">
+      <div class="stat"><b>63,765</b><span>כוכבים בגיטהאב</span></div>
+      <div class="stat"><b>53</b><span>סקילים</span></div>
+      <div class="stat"><b>0 ₪</b><span>חינם לגמרי</span></div>
+    </div>
+  </div>
+</header>
+
+<section class="mistake">
+  <div class="wrap">
+    <h2 class="rv"><span class="blk d">הטעות</span></h2>
+    <p class="rv">רוב בעלי העסקים פותחים את קלוד וכותבים לו ככה:</p>
+    <div class="bad rv"><b>"תכתוב לי מודעה לעסק שלי"</b><br>ומקבלים: "המבצע הכי שווה בעיר! איכות ללא פשרות. בואו עכשיו!"</div>
+    <p class="rv">זה לא שקלוד לא טוב. הוא פשוט לא מכיר אתכם. אז הוא כותב משהו שמתאים למספרה, לפיצריה ולמוסך באותה מידה.</p>
+    <div class="good rv">החבילה הזאת פותרת בדיוק את זה: קודם קלוד לומד את העסק שלכם, ורק אחר כך כותב.</div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2 class="rv"><span class="blk a">מה זה בכלל?</span></h2>
+    <p class="rv"><b>סקיל</b> זה קובץ הוראות שמלמד את קלוד לעשות עבודה מסוימת כמו מקצוען. במקום להסביר לו כל פעם מאפס, הוא כבר יודע איך כותבים מודעה טובה, איך מתמחרים ואיך בודקים מתחרים.</p>
+    <p class="rv">את החבילה בנה <span class="ltr">Corey Haines</span>, משווק אמריקאי שעושה את זה לחברות. היא פתוחה לכולם ברישיון חינמי, ויותר מ-63 אלף איש שמרו אותה בגיטהאב. היא עובדת עם <span class="ltr">Claude Code</span>, וגם עם <span class="ltr">Codex</span> ו-<span class="ltr">Cursor</span>.</p>
+    <p class="rv"><b>הקסם הוא בסדר:</b></p>
+    <div class="flow rv">
+      <div class="step"><i>1</i>נותנים לקלוד כמה שורות על העסק</div>
+      <div class="arrow">↓</div>
+      <div class="step"><i>2</i>הוא בונה "מסמך עסק": מה אתם מוכרים, למי, מי המתחרים, ומה עוד חסר</div>
+      <div class="arrow">↓</div>
+      <div class="step"><i>3</i>מעכשיו כל סקיל קורא את המסמך לבד, ויוצא מותאם לעסק שלכם</div>
+    </div>
+    <div class="card rv" style="margin-top:28px">
+      <h3>בדקנו את זה בעצמנו</h3>
+      <p style="margin:0">נתנו לקלוד 5 שורות על עסק. תוך <b class="ltr">2:41</b> דקות הוא בנה מסמך עסק של 15 חלקים, וכתב 5 פתיחות למודעת וידאו, בעברית. לכל פתיחה: מה רואים, מה נאמר, למה זה עובד ואיך בודקים אותה. ומה שהוא לא ידע, הוא סימן כ"פתוח" ולא המציא.</p>
+    </div>
+  </div>
+</section>
+
+<section style="background:#fff;border-top:3px solid var(--ink);border-bottom:3px solid var(--ink)">
+  <div class="wrap">
+    <h2 class="rv"><span class="blk c">מה יש בפנים</span></h2>
+    <p class="rv">53 סקילים, בשש קבוצות. ככה זה נראה בשפה של בעל עסק:</p>
+    <div class="card rv"><span class="count">9</span><h3>📣 מודעות ותוכן</h3><p>מודעות לפייסבוק ואינסטגרם, פוסטים, רעיונות לסרטונים, טקסטים שמוכרים, ועריכה של מה שכבר כתבתם.</p><div class="ask">"תכתוב לי 5 פתיחות למודעת וידאו, כל אחת עם זווית אחרת"</div></div>
+    <div class="card rv"><span class="count">9</span><h3>🖥️ אתר ודפי מכירה</h3><p>למה אנשים נכנסים ולא קונים, דפי נחיתה, טפסי הרשמה, פופאפים, ומתנות שמביאות לידים.</p><div class="ask">"תעבור על דף הנחיתה שלי ותגיד לי למה אנשים לא משאירים פרטים"</div></div>
+    <div class="card rv"><span class="count">7</span><h3>🏷️ מחיר ומבצעים</h3><p>כמה לגבות, איך לבנות חבילות, השקה של מוצר חדש, תוכנית "חבר מביא חבר", ופסיכולוגיה של קונים.</p><div class="ask">"תבנה לי 3 חבילות מחיר לשירות שלי, ותסביר למה כל אחת"</div></div>
+    <div class="card rv"><span class="count">8</span><h3>💬 לקוחות, מיילים והודעות</h3><p>מיילים ו-SMS, פנייה ראשונה ללקוחות חדשים, חומרים לאנשי מכירות, ואיך לא לאבד לקוחות קיימים.</p><div class="ask">"תכתוב לי סדרה של 3 מיילים ללקוח שהתעניין ולא קנה"</div></div>
+    <div class="card rv"><span class="count">8</span><h3>🔎 גוגל ו-SEO</h3><p>בדיקת האתר מול גוגל, להופיע גם בתשובות של צ'אטים כמו ChatGPT, קישורים, ויחסי ציבור.</p><div class="ask">"תבדוק למה האתר שלי לא מופיע בגוגל ומה לתקן קודם"</div></div>
+    <div class="card rv"><span class="count">12</span><h3>🧭 אסטרטגיה, מתחרים ומדידה</h3><p>תוכנית שיווק, רעיונות, ניתוח מתחרים, "איך הם עשו את זה?", ואיך מודדים מה באמת עובד.</p><div class="ask">"תנתח את 3 המתחרים שלי ותגיד לי איפה יש לי יתרון"</div></div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2 class="rv"><span class="num">1</span><span class="blk a">איך מתקינים</span></h2>
+    <p class="rv">צריך את <b class="ltr">Claude Code</b>, הגרסה של קלוד שעובדת על המחשב. בוחרים <b>אחת</b> משתי הדרכים:</p>
+    <div class="card rv">
+      <h3>דרך א': פקודה אחת</h3>
+      <p>פותחים טרמינל בתיקייה של העסק ומדביקים:</p>
+      <div class="code"><button class="copy">העתקה</button>npx skills add coreyhaines31/marketingskills -a claude-code</div>
+    </div>
+    <div class="card rv">
+      <h3>דרך ב': מתוך קלוד קוד</h3>
+      <p>כותבים בתוך קלוד קוד, שורה אחרי שורה:</p>
+      <div class="code"><button class="copy">העתקה</button>/plugin marketplace add coreyhaines31/marketingskills
+/plugin install marketing-skills</div>
+    </div>
+    <p class="note rv">שתי הדרכים לקוחות מהוראות ההתקנה הרשמיות של החבילה.</p>
+  </div>
+</section>
+
+<section style="padding-top:0">
+  <div class="wrap">
+    <h2 class="rv"><span class="num">2</span><span class="blk a">במה מתחילים</span></h2>
+    <div class="card rv"><h3>א. <code class="k">product-marketing</code> · היסוד</h3><p>בונה את מסמך העסק שכל השאר קוראים ממנו. תמיד מתחילים ממנו.</p><div class="ask">"תשתמש בסקיל product-marketing ותבנה מסמך על העסק שלי. הנה מה שאני יודע: ..."</div></div>
+    <div class="card rv"><h3>ב. <code class="k">ad-creative</code> · מודעות</h3><p>כותב ושופט מודעות: כותרות, טקסטים, וזוויות חדשות כשמודעה נשחקת.</p><div class="ask">"תשתמש בסקיל ad-creative ותכתוב 5 פתיחות למודעת וידאו במטא, כל אחת עם זווית אחרת ולמה היא עובדת"</div></div>
+    <div class="card rv"><h3>ג. <code class="k">copywriting</code> · טקסטים שמוכרים</h3><p>דפי מכירה, דפי נחיתה וטקסטים לאתר, בשפה של הלקוחות שלכם.</p><div class="ask">"תשתמש בסקיל copywriting ותכתוב לי כותרת ופסקה ראשונה לדף המכירה"</div></div>
+  </div>
+</section>
+
+<section style="padding-top:0">
+  <div class="wrap">
+    <h2 class="rv"><span class="num">3</span><span class="blk a">שיענה בעברית</span></h2>
+    <p class="rv">הסקילים כתובים באנגלית, אבל קלוד עונה בשפה שפונים אליו.</p>
+    <div class="flow rv">
+      <div class="step"><i>1</i>כותבים לו בעברית. אצלנו המסמך וכל הפתיחות יצאו בעברית.</div>
+      <div class="step"><i>2</i>בפעם הראשונה מבקשים במפורש: "כל מה שאתה כותב, כולל מסמך העסק, בעברית"</div>
+      <div class="step"><i>3</i>קהל מעורב? מבקשים ניסוח ניטרלי או גרסה בלשון נקבה. ברירת המחדל יוצאת בלשון זכר.</div>
+    </div>
+    <div class="card rv" style="margin-top:26px;background:var(--pa)"><h3>💡 טיפ אחרון</h3><p style="margin:0">מה שקלוד לא יודע, הוא מסמן כ"פתוח". תעברו על הסימונים ותמלאו אותם. ככל שהמסמך מלא יותר, כל מודעה יוצאת מדויקת יותר.</p></div>
+  </div>
+</section>
+
+<section class="about">
+  <div class="wrap">
+    <div class="who rv"><div class="pic" role="img" aria-label="נדב הר-גיל"></div><h2 style="margin:0"><span class="blk a">היי, אני נדב</span></h2></div>
+    <p class="rv">אני יוצר סרטונים ב-AI לעסקים. כל יום אני בודק כלים, סקילים ושיטות חדשות, ומסנן את מה שבאמת חוסך זמן וכסף לבעל עסק, ממה שסתם נראה מגניב.</p>
+    <p class="rv"><b>מה עוד מחכה לכם אצלי:</b></p>
+    <ul class="rv">
+      <li>עוד כלים חינמיים כמו זה, בדוקים, עם מדריך בעברית</li>
+      <li>איך אני יוצר סרטונים ב-AI, מאחורי הקלעים</li>
+      <li>טעויות שעסקים עושים עם AI, ואיך מתקנים אותן</li>
+    </ul>
+    <a class="cta rv" href="https://www.instagram.com/nadav_hargil/" target="_blank" rel="noopener">לעקוב אחריי באינסטגרם ←</a>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">החבילה שייכת ל-<span class="ltr">Corey Haines</span> ברישיון MIT: <span class="ltr">github.com/coreyhaines31/marketingskills</span>. המדריך הזה הוא הסידור שלי, לא חלק ממנה. המספרים נבדקו בגיטהאב ב-1.12.2026.</div>
+</footer>
+
+<script>
+document.querySelectorAll('.copy').forEach(function(b){b.addEventListener('click',function(){var t=b.parentElement.textContent.replace(b.textContent,'').trim();var done=function(){b.textContent='הועתק ✓';setTimeout(function(){b.textContent='העתקה'},1500)};if(navigator.clipboard){navigator.clipboard.writeText(t).then(done,function(){var r=document.createRange();r.selectNodeContents(b.parentElement);var s=getSelection();s.removeAllRanges();s.addRange(r)})}})});
+var io='IntersectionObserver' in window?new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.12}):null;
+document.querySelectorAll('.rv').forEach(function(el){io?io.observe(el):el.classList.add('in')});
+</script>
+</body>
+</html>
