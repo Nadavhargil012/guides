@@ -1,0 +1,263 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>סרט של 45 שניות בפרומפט אחד</title>
+<meta name="claude:search" content="מדריך מתנה בעברית: הפרומפט המלא לסרט מונית של 45 שניות במודל HappyWan, ואיך הוא נבנה - תמונות ייחוס, קולות, פרומפט ועריכה. דף אחד בסגנון כתום-שחור עם כפתורי העתקה.">
+<meta property="og:title" content="סרט של 45 שניות בפרומפט אחד · המדריך של נדב">
+<meta property="og:description" content="הפרומפט המלא של סרט המונית, ואיך בנינו אותו ב-HappyWan: תמונות, קולות, פרומפט ועריכה.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;700;800;900&family=IBM+Plex+Mono:wght@500&display=swap">
+<style>
+:root{--or:#FF4A1C;--bl:#2340FF;--ink:#111;--pa:#F4F1EA;--mut:#5b5852}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--pa);color:var(--ink);font-family:Heebo,Arial,sans-serif;font-size:18px;line-height:1.6;-webkit-font-smoothing:antialiased}
+.wrap{max-width:560px;margin:0 auto;padding:0 max(20px,env(safe-area-inset-right)) 0 max(20px,env(safe-area-inset-left))}
+section{padding:34px 0}
+.blk{display:inline-block;font-weight:900;line-height:1.05;padding:4px 16px 10px;box-shadow:8px 8px 0 var(--ink);margin:6px 0}
+.a{background:var(--ink);color:var(--pa)}.b{background:var(--pa);color:var(--bl)}.c{background:var(--bl);color:#fff}.d{background:var(--or);color:#fff}
+h1{margin:0;font-size:clamp(44px,12vw,64px)}
+h2{margin:0 0 22px;font-size:clamp(32px,8.6vw,44px)}
+p{margin:0 0 14px}
+.tag{display:inline-block;font-weight:800;font-size:13px;letter-spacing:2px;background:var(--ink);color:var(--pa);padding:4px 10px;margin-bottom:20px}
+.num{display:inline-block;width:44px;height:44px;line-height:44px;text-align:center;background:var(--or);color:#fff;font-weight:900;font-size:24px;box-shadow:4px 4px 0 var(--ink);margin-left:12px;vertical-align:middle}
+.hero{background:var(--or);padding:44px 0 48px;overflow:hidden;position:relative}
+.hero .ghost{position:absolute;inset:auto -20px 8px;font-weight:900;font-size:150px;line-height:1;color:transparent;-webkit-text-stroke:2px rgba(17,17,17,.18);white-space:nowrap;pointer-events:none}
+.hero p{font-size:20px;font-weight:500;max-width:30em;margin-top:26px}
+.stats{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:12px;margin-top:30px}
+.stat{background:var(--pa);box-shadow:5px 5px 0 var(--ink);padding:10px 12px 12px;min-width:0}
+.stat b{display:block;font-size:clamp(22px,6.4vw,34px);font-weight:900;line-height:1.1;direction:ltr;text-align:right}
+.stat span{font-size:14px;color:var(--mut);font-weight:700}
+.card{background:#fff;border:3px solid var(--ink);box-shadow:8px 8px 0 var(--ink);padding:20px 20px 16px;margin:0 0 22px}
+.card h3{margin:0 0 6px;font-size:23px;font-weight:900;line-height:1.25}
+.card .ask{background:var(--pa);border-right:5px solid var(--or);padding:10px 14px;margin:12px 0 4px;font-weight:600;font-size:16px}
+.flow{display:grid;gap:14px;margin:26px 0 8px}
+.flow .step{display:flex;align-items:center;gap:14px;background:#fff;border:3px solid var(--ink);padding:14px 16px;font-weight:700}
+.flow .step i{font-style:normal;background:var(--ink);color:var(--pa);font-weight:900;min-width:34px;height:34px;display:grid;place-items:center}
+.flow .arrow{text-align:center;font-weight:900;font-size:22px;line-height:1;color:var(--or)}
+.mistake{background:var(--ink);color:var(--pa)}
+.mistake .bad{background:#2a2a2a;border:2px dashed #666;padding:16px;margin:18px 0;font-size:17px;color:#bbb}
+.mistake .bad b{color:#fff}
+.mistake .good{background:var(--bl);color:#fff;box-shadow:8px 8px 0 var(--or);padding:16px;font-weight:600}
+.code{position:relative;direction:ltr;text-align:left;font-family:"IBM Plex Mono",Consolas,monospace;font-size:14px;background:var(--ink);color:var(--pa);padding:44px 16px 16px;margin:10px 0 6px;white-space:pre-wrap;word-break:break-all;box-shadow:6px 6px 0 var(--or)}
+.code.he{direction:rtl;text-align:right;font-family:Heebo,Arial,sans-serif;font-size:16px;word-break:normal}
+.copy{position:absolute;top:8px;right:8px;font-family:Heebo,sans-serif;font-weight:800;font-size:13px;background:var(--or);color:#fff;border:0;padding:6px 12px;cursor:pointer}
+.code.he .copy{right:auto;left:8px}
+.ltr{direction:ltr;unicode-bidi:isolate}
+code.k{direction:ltr;unicode-bidi:isolate;font-family:"IBM Plex Mono",monospace;font-size:15px;background:var(--pa);padding:1px 6px}
+.note{font-size:15px;color:var(--mut)}
+.signs{list-style:none;padding:0;margin:0;counter-reset:s}
+.signs li{counter-increment:s;background:#fff;border:3px solid var(--ink);padding:14px 16px 12px 16px;margin:0 0 14px;display:grid;grid-template-columns:40px 1fr;gap:12px;align-items:start}
+.signs li::before{content:counter(s);background:var(--or);color:#fff;font-weight:900;font-size:20px;height:40px;display:grid;place-items:center;box-shadow:3px 3px 0 var(--ink)}
+.signs b{display:block;font-size:19px;line-height:1.3}
+.signs span{display:block;font-size:16px;color:var(--mut);margin-top:4px}
+.signs span::before{content:"התיקון: ";font-weight:800;color:var(--bl)}
+.about{background:var(--bl);color:#fff}
+.about .who{display:flex;gap:16px;align-items:center;margin-bottom:20px}
+.about .pic{width:84px;height:84px;flex:none;background:var(--or) url(../marketing/nadav.jpg) center/cover;border:3px solid var(--ink);box-shadow:5px 5px 0 var(--ink)}
+.about p{font-size:19px}
+.about ul{padding:0 22px 0 0;margin:0 0 24px}.about li{margin-bottom:6px;font-weight:600}
+.cta{display:block;text-align:center;background:var(--or);color:#fff;font-weight:900;font-size:24px;text-decoration:none;padding:18px;border:3px solid var(--ink);box-shadow:8px 8px 0 var(--ink);transition:transform .15s,box-shadow .15s}
+.cta:active{transform:translate(6px,6px);box-shadow:2px 2px 0 var(--ink)}
+footer{padding:28px 0 calc(28px + env(safe-area-inset-bottom));font-size:13px;color:var(--mut)}
+footer a{color:var(--mut)}
+.rv{opacity:0;transform:translateY(26px);transition:opacity .5s ease,transform .5s cubic-bezier(.2,.9,.3,1.2)}
+.rv.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}}
+.explain{background:#fff;border:3px solid var(--ink);box-shadow:8px 8px 0 var(--ink);padding:18px 20px;margin-top:26px;font-size:18px;color:var(--ink)}
+.explain p:last-child{margin:0}
+.signs li{padding:10px 14px;margin:0 0 10px}.signs b{font-size:17px}
+</style>
+<style>.code.long{max-height:340px;overflow:auto}.steps{list-style:none;padding:0;margin:0}.steps li{background:#fff;border:3px solid var(--ink);padding:14px 16px;margin:0 0 12px}.steps b{display:block;font-size:19px}.signs span::before{content:none}</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="ghost" aria-hidden="true">HAPPY HAPPY</div>
+  <div class="wrap">
+    <span class="tag">הפרומפט · מתנה</span><br>
+    <h1><span class="blk a">איך יוצא סרט</span><br><span class="blk b">של 45 שניות</span><br><span class="blk a">בפרומפט אחד?</span></h1>
+    <div class="explain">
+      <p><b>מה זה:</b> הפרומפט המלא של סרט המונית, בדיוק כמו שהוא נכנס למודל.</p>
+      <p><b>על מה הוא רץ:</b> <span class="ltr">HappyWan</span> בהיגספילד. מודל שמייצר עד 45 שניות ברצף, עם הרבה שוטים, קולות ופנים שנשארות אותו דבר.</p>
+      <p><b>מה תצטרכו להחליף:</b> את התמונות ואת הקולות בשלכם. הפרומפט עצמו מוכן.</p>
+    </div>
+  </div>
+</header>
+
+<section>
+  <div class="wrap">
+    <h2><span class="num">1</span><span class="blk a">מכינים חומרים</span></h2>
+    <ol class="steps">
+      <li><b>10 תמונות ייחוס</b>הפנים שלכם, הנהג, המונית מבחוץ, ההגה מבפנים, המושב האחורי, הרחוב, הכביש שנפתח, שדה הקרב מלמעלה, והמפלץ. כל תמונה מקבלת מספר: <code class="k">@IMAGE1</code> עד <code class="k">@IMAGE10</code>, לפי הסדר שבו מעלים.</li>
+      <li><b>10 הקלטות קול</b>כל שורה בקובץ נפרד, ואת כל הפתיחה עד הגשר בקובץ אחד. אני הקלטתי ב-<span class="ltr">ElevenLabs</span>: הקול שלי משובט, ולנהג קול עם מבטא רוסי. זה <code class="k">@AUDIO1</code> עד <code class="k">@AUDIO10</code>.</li>
+      <li><b>שימו לב למגבלות</b>עד 10 קטעי קול ועד 20 קבצים בבקשה אחת. לכן הפתיחה כולה היא הקלטה אחת.</li>
+    </ol>
+  </div>
+</section>
+
+<section style="padding-top:0">
+  <div class="wrap">
+    <h2><span class="num">2</span><span class="blk a">מדביקים את הפרומפט</span></h2>
+    <p>ב-<span class="ltr">HappyWan</span>: <b>45 שניות · 9:16 · 1080p · סאונד פעיל</b>. מעלים את התמונות והקולות לפי הסדר, ומדביקים:</p>
+    <div class="code long"><button class="copy">העתקה</button>SCENE CONTEXT
+A 45-second short film in one continuous generation, 23 shots, hard cuts only at the listed times. Tel Aviv, dusk. NADAV, a young Israeli man dressed for a business meeting, gets into a taxi. The driver, IGOR, a calm and creepy Russian, tells him about a new AI video model, then floors the gas: a chase through the city, a jump off the bridge road as the asphalt splits in the middle and rises, into a portal of light, a giant medieval battle, an ogre smashing its club down on the taxi. Hard cut: Nadav wakes up in the back seat of the parked taxi. It was a dream - until the driver's last line and a car crashing into the side window. Igor is calm and menacing the whole time. Nadav is never happy: confused, then scared, then terrified. All dialogue is in English and comes only from @AUDIO1 to @AUDIO10.
+
+ACTIVE REFERENCES
+NADAV = exactly the man from @IMAGE1: same face, short tight dark curls with faded sides, short dense dark beard, thick dark eyebrows, brown eyes, small mole on his left cheek. Wardrobe in every shot: crisp white button-up shirt tucked into slim black trousers, black leather belt, black leather shoes. He always sits in the REAR RIGHT seat, directly behind the empty front passenger seat.
+IGOR = exactly the man from @IMAGE2: lean Russian man about 40, dark slicked-back hair, aviator sunglasses resting on top of his head, hollow cheeks, sharp cheekbones, pale grey-blue eyes, light stubble. Wardrobe in every shot: navy zip-up track jacket as in @IMAGE2 with thin white piping on the sleeves; a blank chest with no logo, no emblem, no brand mark anywhere. He always sits in the FRONT LEFT driver's seat, behind the steering wheel.
+THE TAXI = exactly the white taxi with the yellow roof sign from @IMAGE4, the same car in every world. Left-hand drive: the steering wheel is on the LEFT side of the car, exactly as in @IMAGE5. Rear bench as in @IMAGE6.
+SEAT MAP IN THE FRAME (never mirror it):
+- Camera looking FORWARD from the back seat: Igor and the steering wheel on the LEFT of the frame, the empty passenger seat on the RIGHT.
+- Camera looking BACKWARD from the dashboard: Igor in the RIGHT foreground of the frame with the steering wheel in front of him on the RIGHT of the frame; Nadav diagonally behind, in the rear seat on the LEFT of the frame, as the rear right seat appears in @IMAGE6.
+- Camera in the front passenger seat looking at Igor: Igor faces frame RIGHT, the steering wheel in front of him, his driver's door window behind him.
+THE OGRE = exactly the creature from @IMAGE3: grey scarred skin, tusks, iron shackles with broken chains on both wrists, torn leather loincloth, iron-banded wooden club. Four times taller than a mounted knight.
+Locations: Tel Aviv avenue = @IMAGE7. The bridge road from the back seat, the asphalt ahead splitting in the middle and tilting up like a steep ramp = @IMAGE8. Battlefield from above = @IMAGE9. Ogre inside the battle = @IMAGE10.
+AUDIO = ten separate dialogue recordings. Use these exact recordings and words; do not re-voice, re-accent or move any line. Igor = the deep Russian-accented voice. Nadav = the young Israeli voice with a light Israeli accent, the same voice in every line; never an Indian, British or American accent. Lip-sync each line to its speaker at the second it plays.
+@AUDIO1 = the whole opening dialogue, 0.0s to 23.5s of the film, starting at 0.0s, all lines in place (timeline below).
+@AUDIO2 = Igor: "I know." - plays at 23.6s.
+@AUDIO3 = Igor: "Watch the camera move." - plays at 29.45s.
+@AUDIO4 = Nadav: "DUDE!!" - plays at 31.6s.
+@AUDIO5 = Igor, mouth full: "Mmf... thff... mmh-mmh!" - plays at 33.2s.
+@AUDIO6 = Nadav's full scream - plays at 35.55s, cut dead at 37.3s.
+@AUDIO7 = Nadav: "...just a dream." - plays at 37.35s.
+@AUDIO8 = Nadav: "Comment HAPPY and I'll send you the prompts." - plays at 38.75s.
+@AUDIO9 = Igor: "You sure it was a dream?" - plays at 40.8s.
+@AUDIO10 = Nadav: "What did you say?" - plays at 43.15s.
+Each of @AUDIO2 to @AUDIO10 is one line followed by silence; play only the spoken part, at its listed second.
+DIALOGUE TIMELINE - every line, which recording, who says it, when, and in which shot:
+0.10s IGOR [@AUDIO1] (shot 1): "Where to?"
+1.10s NADAV [@AUDIO1] (shot 1): "Tel Aviv."
+2.60s IGOR [@AUDIO1] (shot 2): "Heard about HappyWan? New model. Forty-five seconds. One take."
+8.00s NADAV [@AUDIO1] (shot 3): "...What?"
+8.80s IGOR [@AUDIO1] (shot 4), whisper: "Wanna see?"
+10.95s NADAV [@AUDIO1] (shot 5), quiet, scared: "Okay... show me."
+12.50s-13.40s no dialogue (shot 6): engine roar only.
+13.50s NADAV [@AUDIO1] (shot 7), shouting: "Dude, slow down!"
+15.20s-16.20s no dialogue (shot 8).
+16.30s IGOR [@AUDIO1] (shot 9), calm: "Relax. Fifty images, every face locked."
+19.40s IGOR [@AUDIO1] off-screen (shot 10): "Sound too, every-" (cut off)
+21.20s NADAV [@AUDIO1] (shot 11), screaming: "THE BRIDGE!"
+23.60s IGOR [@AUDIO2] (shot 12), calm: "I know."
+25.30s-29.40s no dialogue (shots 13-15): jump, portal, falling into the battle.
+29.45s IGOR [@AUDIO3] (shot 16), calm: "Watch the camera move."
+31.60s NADAV [@AUDIO4] (shot 16), terrified: "DUDE!!"
+31.90s-33.10s no dialogue (shot 17): the ogre's roar.
+33.20s IGOR [@AUDIO5] (shot 18), mouth full: "Mmf... thff... mmh-mmh!"
+35.55s NADAV [@AUDIO6] (shot 19): full scream, cut dead at 37.3s.
+37.35s NADAV [@AUDIO7] (shot 20), breathless: "...just a dream."
+38.75s NADAV [@AUDIO8] (shot 21), to the lens: "Comment HAPPY and I'll send you the prompts."
+40.80s IGOR [@AUDIO9] (shot 22), quiet: "You sure it was a dream?"
+43.15s NADAV [@AUDIO10] (shot 23), confused: "What did you say?"
+No other speech anywhere in the film.
+
+FORMAT MODE
+Timed multishot, 23 shots, hard cuts only at the listed points. The only transition is the light portal in shot 14.
+
+ACTION
+0.0s to 2.5s - SHOT 1, camera on the dashboard looking BACKWARD into the cabin (@IMAGE6): Igor's head and right shoulder soft and out of focus in the RIGHT foreground of the frame, the steering wheel visible in front of him on the RIGHT of the frame; diagonally behind, in the rear seat on the LEFT of the frame, Nadav opens the rear right door and slides onto the seat. Igor, without turning: "Where to?" (@AUDIO1 0.1s) Nadav: "Tel Aviv." (@AUDIO1 1.1s)
+2.5s HARD CUT
+2.5s to 7.9s - SHOT 2, extreme close-up, Nadav's point of view into the rear-view mirror: only Igor's pale grey-blue eyes in the mirror, staring into the lens, never blinking; street lights slide across the glass. Igor, slowly: "Heard about HappyWan? New model. Forty-five seconds. One take." (@AUDIO1 2.6s)
+7.9s HARD CUT
+7.9s to 8.7s - SHOT 3, close-up on Nadav in the rear right seat: he frowns, uneasy, leans forward. Nadav: "...What?" (@AUDIO1 8.0s)
+8.7s HARD CUT
+8.7s to 10.9s - SHOT 4, camera at Nadav's eye level in the rear right seat looking forward; slow push-in: Igor, on the LEFT of the frame behind the wheel, slowly turns his head back toward the lens over his RIGHT shoulder, much too far, like an owl. His eyes stay wide open and never blink; only the left corner of his mouth rises into a thin, cold smile; his head tilts slightly. Menacing, not friendly. Igor, whispering: "Wanna see?" (@AUDIO1 8.8s)
+10.9s HARD CUT
+10.9s to 12.5s - SHOT 5, close-up on Nadav: he is scared, not smiling at all. He presses his back into the seat, holds his breath, swallows hard, eyes locked on Igor, and gives a small frightened nod. Nadav, quietly: "Okay... show me." (@AUDIO1 10.95s)
+12.5s HARD CUT
+12.5s to 13.4s - SHOT 6, fast camera dive from Igor's face straight down past the steering wheel to his foot slamming the gas pedal to the floor. Engine roar.
+13.4s HARD CUT
+13.4s to 15.2s - SHOT 7, very low angle at wheel level on the avenue (@IMAGE7, @IMAGE4): the taxi's front wheel on the left of the frame, asphalt rushing under it; the taxi swerves around a bus. Nadav, from inside: "Dude, slow down!" (@AUDIO1 13.5s)
+15.2s HARD CUT
+15.2s to 16.2s - SHOT 8, from the back seat looking forward through the windshield, Igor's shoulder on the LEFT of the frame: the taxi squeezes into the gap between a bus and a truck, both inches from the side mirrors, sparks from a scraped mirror; Nadav's hand grabs the front passenger headrest.
+16.2s HARD CUT
+16.2s to 19.2s - SHOT 9, camera in the front passenger seat: Igor faces frame RIGHT, one relaxed hand on the wheel, completely calm, eyes on the road; behind him, through his driver's door window, the city blurs past. Igor: "Relax. Fifty images, every face locked." (@AUDIO1 16.3s)
+19.2s HARD CUT
+19.2s to 21.1s - SHOT 10, close-up on Nadav: his eyes go wide as he stares past Igor at something ahead. Igor, off-screen: "Sound too, every-" (@AUDIO1 19.4s)
+21.1s HARD CUT
+21.1s to 23.5s - SHOT 11, from the back seat looking forward through the windshield, Igor and the wheel on the LEFT of the frame: exactly as @IMAGE8: the taxi is still on the road, racing forward; about a hundred meters ahead the asphalt road itself splits in the middle and the half in front of them starts tilting upward like a steep ramp, red warning lights flashing, a barrier arm coming down. No towers, no raised structure - only the road itself opening and rising. The taxi has NOT reached the split yet. In a small lit booth at the roadside, a chubby bald operator freezes with a coffee mug at his mouth. Nadav, cutting Igor off: "THE BRIDGE!" (@AUDIO1 21.2s)
+23.5s HARD CUT
+23.5s to 25.3s - SHOT 12, camera in the front passenger seat: Igor faces frame RIGHT, a small calm smile, eyes on the rising road ahead, still on the approach. Igor: "I know." (@AUDIO2 at 23.6s)
+25.3s HARD CUT
+25.3s to 26.9s - SHOT 13, wide shot from outside, slow motion (@IMAGE4 for the taxi; the split road as described, seen from the side): only now the taxi smashes through the barrier, drives up the rising half of the split road and launches off its tip, flying over the river, wheels spinning, skyline behind. No towers - the road itself is the ramp.
+26.9s HARD CUT
+26.9s to 27.9s - SHOT 14, over the hood of the flying taxi: a huge circle of white light opens ahead and swallows the taxi; the frame fills with white.
+27.9s HARD CUT
+27.9s to 29.4s - SHOT 15, aerial top-down view (@IMAGE9): the white taxi drops out of the sky into a gigantic medieval battle, armies of knights clashing below.
+29.4s HARD CUT
+29.4s to 31.9s - SHOT 16, drone shot (@IMAGE9 for the height and the knights' look, @IMAGE4): the camera flies a few meters above and behind the white taxi, following it as it drives fast through the middle of the battle; knights on horseback gallop on both sides, swords clash, arrows fly overhead, dust and smoke everywhere; the camera keeps the taxi in the center of the frame the whole time. Igor's voice, calm: "Watch the camera move." (@AUDIO3 at 29.45s) Nadav's voice, terrified: "DUDE!!" (@AUDIO4 at 31.6s)
+31.9s HARD CUT
+31.9s to 33.1s - SHOT 17, from the back seat looking forward through the windshield (@IMAGE10), Igor on the LEFT of the frame: straight ahead the ogre from @IMAGE3 rises above the battle, lifting its giant club over its head with both hands; the taxi drives straight at it.
+33.1s HARD CUT
+33.1s to 35.5s - SHOT 18, camera in the front passenger seat: Igor faces frame RIGHT, totally relaxed, takes a big bite of a powdered-sugar donut, sugar on his lips and stubble, points the donut at the ogre and tries to talk with his mouth full, nodding. Igor, muffled: "Mmf... thff... mmh-mmh!" (@AUDIO5 at 33.2s)
+35.5s HARD CUT
+35.5s to 37.3s - SHOT 19, from the back seat: Nadav in the right foreground of the frame screams at full force, eyes wide, arms up; through the windshield the ogre's club comes down and fills the whole windshield; at the exact instant the club hits the glass - hard cut. Nadav's scream (@AUDIO6 at 35.55s).
+37.3s HARD CUT
+37.3s to 38.7s - SHOT 20, close-up on Nadav in the rear right seat of the PARKED taxi, quiet street: the shot opens mid-jolt as he snaps upright from the window, eyes wide open, chest heaving, gasping, looking around the cabin in confusion; through the window behind him a calm, ordinary Tel Aviv residential street at dusk, low white apartment buildings and trees, a man walking a golden retriever. Nadav, breathless: "...just a dream." (@AUDIO7 at 37.35s)
+38.7s HARD CUT
+38.7s to 40.7s - SHOT 21, medium close-up from the camera sitting beside Nadav on the rear bench: still shaken and breathing hard, he turns to the lens. Nadav: "Comment HAPPY and I'll send you the prompts." (@AUDIO8 at 38.75s)
+40.7s HARD CUT
+40.7s to 43.0s - SHOT 22, the rear-view mirror: Igor's unblinking eyes and the same thin one-sided cold smile, powdered sugar still on his lips and stubble. Igor, quietly: "You sure it was a dream?" (@AUDIO9 at 40.8s)
+43.0s HARD CUT
+43.0s to 45.0s - SHOT 23, medium shot from the camera beside Nadav, his side window behind his head: Nadav leans forward toward Igor, confused. Nadav: "What did you say?" (@AUDIO10 at 43.15s) Behind him, through the side window, a dark car rushes straight at the taxi and smashes into the window; glass bursts toward the lens; hard cut to black.
+
+CAMERA
+Steady: shots 2, 9, 12, 18. Fast and kinetic: 6, 7, 8, 13, 16. Every shot changes size from the shot before it. Constant motion in every frame; nothing freezes. No 360-degree spins.
+
+LIGHTING
+Tel Aviv (shots 1-14, 20-23): dusk, soft neutral evening light, street and car lights, neutral grade, not yellow. Battle (15-19): overcast, cold diffused daylight, dust and smoke, muted colors. Natural eyes, no glowing eyes.
+
+SOUND
+Dialogue = @AUDIO1 to @AUDIO10 only, as recorded, each at its listed second; no new or changed lines. Sound effects: door, engine roar, tire screech, bus horn, scraping metal, bridge warning bell, wind in the jump, deep whoosh into the portal, horses, clashing steel, arrows, ogre roar, club impact cut dead at the hard cut into shot 20, quiet city ambience after waking, glass shattering. No music, no singing.
+
+STYLE
+Photoreal cinematic film, ARRI Alexa 35, anamorphic lenses, subtle film grain, natural skin texture, vertical 9:16.
+
+POSITIVE LOCKS
+Left-hand-drive taxi: Igor and the steering wheel always on the car's left side; Nadav always in the rear right seat in the white shirt; never mirrored. Igor's jacket has no logo. Nadav never smiles before shot 21. The taxi reaches the split road only in shot 13; the bridge has no towers, only the road itself splitting and rising. The ogre stays four times taller than a mounted knight. No text, no subtitles, no logos, no watermark. No music.</div>
+    <p style="margin-top:16px"><b>טיפ:</b> כל שורת דיאלוג מקבלת שנייה מדויקת ומספר שוט. ככה המודל לא מזיז שורות ולא מדבב אותן מחדש.</p>
+  </div>
+</section>
+
+<section style="padding-top:0">
+  <div class="wrap">
+    <h2><span class="num">3</span><span class="blk a">עורכים</span></h2>
+    <p>גם עם פרומפט טוב, טייק אחד לא יוצא מושלם. ייצרתי שני טייקים, ולקחתי מכל אחד את השוטים הטובים. אחר כך החלפתי שורה אחת שנשמעה לא טוב בהקלטה חדשה, מילאתי את הסאונד בקרב, והוספתי כתוביות.</p>
+  </div>
+</section>
+
+<section style="background:#fff;border-top:3px solid var(--ink);border-bottom:3px solid var(--ink)">
+  <div class="wrap">
+    <h2><span class="blk c">5 דברים שעשו את ההבדל</span></h2>
+    <ol class="signs">
+      <li><div><b>מפת מושבים בפרומפט</b><span>כתבתי מי יושב איפה ומה רואים מכל זווית מצלמה. בלי זה המודל הופך את הרכב בין שוטים.</span></div></li>
+      <li><div><b>תיאור קבוע לכל דמות</b><span>פנים, שיער ובגדים, אותו נוסח בכל מקום. ככה הדמות נשארת אותה דמות.</span></div></li>
+      <li><div><b>זמן מדויק לכל שוט</b><span>23 שוטים, וכל אחד מתחיל ונגמר בשנייה כתובה.</span></div></li>
+      <li><div><b>קולות מוקלטים, לא מהמודל</b><span>כשהמודל מדבב לבד, המבטאים משתנים. הקלטות נפרדות שומרות על אותו קול.</span></div></li>
+      <li><div><b>שני טייקים ועריכה</b><span>זול יותר לייצר פעמיים ולבחור, מאשר לנסות לקבל טייק מושלם.</span></div></li>
+    </ol>
+    <a class="cta" style="margin-top:26px;font-size:20px" href="https://www.instagram.com/nadav_hargil/" target="_blank" rel="noopener">לעוד פרומפטים כאלה, עקבו אחריי ←</a>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">הסרט נוצר במודל <span class="ltr">HappyWan</span> דרך היגספילד, הקולות ב-<span class="ltr">ElevenLabs</span>. הפרומפט והמדריך שלי, נדב הר-גיל.</div>
+</footer>
+
+<script>
+function copyText(t){
+  var ta=document.createElement('textarea');ta.value=t;ta.setAttribute('readonly','');ta.style.position='fixed';ta.style.top='0';ta.style.opacity='0';
+  document.body.appendChild(ta);ta.select();ta.setSelectionRange(0,t.length);var ok=false;try{ok=document.execCommand('copy')}catch(e){}
+  document.body.removeChild(ta);return ok;
+}
+document.querySelectorAll('.copy').forEach(function(b){b.addEventListener('click',function(){
+  var t=b.getAttribute('data-t')||b.parentElement.textContent.replace(b.textContent,'').trim();b.setAttribute('data-t',t);
+  var done=function(){b.textContent='הועתק ✓';setTimeout(function(){b.textContent='העתקה'},1800)};
+  var fail=function(){if(copyText(t)){done()}else{b.textContent='סמנו והעתיקו ידנית'}};
+  if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(t).then(done,fail)}else{fail()}
+})});
+</script>
+</body>
+</html>
