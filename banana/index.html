@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>אין תקציב לצלם ולמעצב? תתחילו מכאן</title>
+<meta property="og:title" content="המדריך לבננה · המדריך של נדב">
+<meta property="og:description" content="תמונת פרופיל, צילום מוצר, מודעה ולוגו לעסק, בתוך ג'מיני. הבקשות שעבדו לי, מילה במילה.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;700;800;900&display=swap">
+<style>
+/* סגנון אפל - הבסיס הקבוע של המסמכים והמדריכים (נדב, 9.12.2026). הצבע העיקרי: סגול #8B3DFF.
+   גיוון בין קטעים רק בגווני סגול: סגול, סגול-כחלחל, סגול-ורדרד, סגול עמוק. ההילה של הכותרת ממשיכה לאורך כל הדף (שכבה קבועה מאחור). */
+:root{--pu:#8B3DFF;--pu-soft:#F3ECFF;--bl:#5B4BFF;--bl-soft:#ECEBFF;--or:#B03DE0;--or-soft:#F7EAFD;--gn:#6A2BD9;--gn-soft:#EEE6FB;
+--ink:#1D1D1F;--mut:#6E6E73;--bg:#FFFFFF;--gr:#F5F5F7;--line:#E5E5EA}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body::before,body::after{content:"";position:fixed;z-index:-1;border-radius:50%;filter:blur(80px);opacity:.45;pointer-events:none}
+body::before{width:420px;height:420px;background:#C9A8FF;top:-140px;right:-140px}
+body::after{width:380px;height:380px;background:#B9B4FF;bottom:-160px;left:-140px}
+body{margin:0;background:#FBF8FF;color:var(--ink);font-family:Heebo,-apple-system,"SF Pro Display",Arial,sans-serif;font-size:18px;line-height:1.65;-webkit-font-smoothing:antialiased}
+.wrap{max-width:600px;margin:0 auto;padding:0 max(22px,env(safe-area-inset-right)) 0 max(22px,env(safe-area-inset-left))}
+section{padding:56px 0}
+p{margin:0 0 14px}
+b{font-weight:800}
+.ltr{direction:ltr;unicode-bidi:isolate}
+.note{font-size:15px;color:var(--mut)}
+
+/* פתיחה */
+.hero{position:relative;overflow:hidden;background:transparent;padding:60px 0 54px;text-align:center}
+.hero .wrap{position:relative}
+.tag{display:inline-block;font-weight:700;font-size:14px;color:var(--pu);background:#fff;border-radius:999px;padding:6px 16px;margin-bottom:22px;box-shadow:0 4px 16px rgba(139,61,255,.15)}
+h1{margin:0;font-size:clamp(42px,11vw,64px);font-weight:900;line-height:1.08;letter-spacing:-.5px}
+h1 .b{background:linear-gradient(90deg,#8B3DFF,#C04BFF);-webkit-background-clip:text;background-clip:text;color:transparent}
+.lead{font-size:20px;color:#3A3A3C;max-width:30em;margin:22px auto 0}
+.tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:30px}
+.tile{background:#fff;border-radius:18px;padding:14px 6px 12px;box-shadow:0 6px 22px rgba(0,0,0,.06);font-size:14px;font-weight:700;line-height:1.3}
+.tile i{display:block;font-style:normal;width:38px;height:38px;border-radius:12px;margin:0 auto 8px;display:grid;place-items:center;font-size:19px;color:#fff}
+
+/* כותרות קטעים */
+.eyebrow{display:inline-block;font-size:14px;font-weight:800;letter-spacing:.3px;border-radius:999px;padding:4px 12px;margin-bottom:12px}
+h2{margin:0 0 14px;font-size:clamp(30px,8vw,40px);font-weight:900;line-height:1.15;letter-spacing:-.3px}
+.sub{font-size:18px;color:#3A3A3C;margin-bottom:26px}
+
+/* כרטיסי בקשה - כל אחד בצבע משלו */
+.card{border-radius:26px;padding:22px 20px 18px;margin:0 0 22px}
+.card h3{margin:0 0 4px;font-size:23px;font-weight:900;line-height:1.25}
+.card .why{font-size:16px;color:#3A3A3C;margin-bottom:12px}
+.c-pu{background:var(--pu-soft)} .c-pu .copy{background:var(--pu)}
+.c-bl{background:var(--bl-soft)} .c-bl .copy{background:var(--bl)}
+.c-or{background:var(--or-soft)} .c-or .copy{background:var(--or)}
+.c-gn{background:var(--gn-soft)} .c-gn .copy{background:var(--gn)}
+
+/* תמונות: תמיד שלמות */
+.pair{display:flex;gap:10px;margin:12px 0;justify-content:center;align-items:flex-start}
+.pair figure{position:relative;margin:0;flex:1 1 0;min-width:0}
+.pair img{width:100%;height:auto;border-radius:16px;display:block;box-shadow:0 8px 24px rgba(0,0,0,.10)}
+.pair figure:only-child{flex:0 1 auto}
+.pair figure:only-child img{width:auto;max-width:100%;max-height:70vh}
+.pill{position:absolute;top:10px;right:10px;background:rgba(255,255,255,.92);color:var(--ink);font-size:13px;font-weight:800;border-radius:999px;padding:3px 11px}
+.pill.after{background:var(--pu);color:#fff}
+
+/* בקשה להעתקה */
+.code{position:relative;direction:rtl;text-align:right;font-family:Heebo,-apple-system,Arial,sans-serif;font-size:16px;background:#fff;color:var(--ink);border-radius:16px;padding:46px 16px 16px;margin:12px 0 6px;white-space:pre-wrap;box-shadow:0 2px 10px rgba(0,0,0,.04)}
+.copy{position:absolute;top:10px;left:10px;font-family:Heebo,sans-serif;font-weight:700;font-size:13px;background:var(--pu);color:#fff;border:0;border-radius:999px;padding:6px 14px;cursor:pointer}
+
+/* ארבעת הכלים */
+.tools{background:transparent}
+.tool{background:#fff;border-radius:24px;padding:20px 18px 16px;margin:0 0 16px;box-shadow:0 6px 26px rgba(0,0,0,.05)}
+.tool .head{display:flex;align-items:center;gap:12px;margin-bottom:6px}
+.tool .head i{font-style:normal;width:40px;height:40px;border-radius:12px;display:grid;place-items:center;color:#fff;font-weight:900;font-size:18px;flex:none}
+.tool h3{margin:0;font-size:21px;font-weight:900}
+.tool p{font-size:16.5px;color:#3A3A3C;margin:0 0 4px}
+.quote{display:inline;background:var(--pu-soft);border-radius:8px;padding:2px 7px;font-weight:700;color:var(--ink);-webkit-box-decoration-break:clone;box-decoration-break:clone;line-height:2}
+
+/* סוף */
+.cta{display:block;text-align:center;background:linear-gradient(90deg,#8B3DFF,#B04BFF);color:#fff;font-weight:800;font-size:20px;text-decoration:none;padding:17px;border-radius:999px;box-shadow:0 12px 30px rgba(139,61,255,.35);transition:transform .15s}
+.cta:active{transform:scale(.98)}
+.tipbox{background:#fff;border-radius:20px;padding:16px 18px;margin:8px 0 26px;font-size:16.5px;border-right:5px solid var(--pu)}
+footer{padding:28px 0 calc(28px + env(safe-area-inset-bottom));font-size:13px;color:var(--mut);background:rgba(255,255,255,.6);border-top:1px solid var(--line)}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <span class="tag">המדריך לבננה · מתנה ממני</span>
+    <h1>אין תקציב<br><span class="b">לצלם ולמעצב?</span><br>תתחילו מכאן</h1>
+    <p class="lead">ככה אני עושה לעסק תמונת פרופיל, צילום מוצר, מודעה ולוגו, הכול בתוך ג'מיני. העתקתי לכם את הבקשות שכתבתי.</p>
+    <div class="tiles">
+      <div class="tile"><i style="background:var(--pu)">1</i>תמונת פרופיל</div>
+      <div class="tile"><i style="background:var(--bl)">2</i>צילום מוצר</div>
+      <div class="tile"><i style="background:var(--or)">3</i>מודעה בעברית</div>
+      <div class="tile"><i style="background:var(--gn)">4</i>לוגו שקוף</div>
+    </div>
+  </div>
+</header>
+
+<section>
+  <div class="wrap">
+    <span class="eyebrow" style="background:var(--pu-soft);color:var(--pu)">שלב ראשון</span>
+    <h2>נכנסים לג'מיני</h2>
+    <p>פותחים את <b class="ltr">gemini.google.com</b>, לוחצים על הפלוס ומעלים תמונה מהטלפון. סלפי, מוצר מהמדף, מה שיש לכם.</p>
+    <p class="note">הכלי החדש עוד מגיע לכולם בהדרגה. לא רואים אותו? נסו שוב בעוד כמה ימים. (אני בדקתי בחשבון עם מנוי. בחשבון החינמי עוד לא בדקתי.)</p>
+  </div>
+</section>
+
+<section style="padding-top:0">
+  <div class="wrap">
+    <span class="eyebrow" style="background:var(--bl-soft);color:var(--bl)">שלב שני</span>
+    <h2>ככה מבקשים</h2>
+    <p class="sub">אלה הבקשות שעבדו לי. מעתיקים, ומחליפים רק את מה שבסוגריים.</p>
+
+    <div class="card c-pu">
+      <h3>תמונת פרופיל, בלי צלם</h3>
+      <p class="why">סלפי מהמסדרון הפך לתמונה במשרד. הפנים נשארו שלי.</p>
+      <div class="pair"><figure><img src="img/n1.jpg" alt="תמונת פרופיל במשרד"></figure></div>
+      <div class="code"><button class="copy">העתקה</button>תהפוך את התמונה הזאת לתמונת פרופיל מקצועית לעסק: תשנה רק את הרקע ל[משרד מודרני ומואר], קצת מטושטש מאחוריי. הפנים, השיער, הזקן, החיוך והחולצה נשארים בדיוק אותו דבר.</div>
+    </div>
+
+    <div class="card c-bl">
+      <h3>המוצר שלכם, בכל מקום</h3>
+      <p class="why">בקבוק על השיש במטבח עבר לבר על החוף, עם טיפות קרות על הזכוכית.</p>
+      <div class="pair"><figure><img src="img/b1.jpg" alt="לפני: בקבוק במטבח"><span class="pill">לפני</span></figure><figure><img src="img/b2.jpg" alt="אחרי: בקבוק בחוף"><span class="pill after">אחרי</span></figure></div>
+      <div class="code"><button class="copy">העתקה</button>תוציא את [הבקבוק] מ[המטבח] ותשים אותו [על בר עץ בחוף תל אביב בשקיעה], [קר מהמקרר עם טיפות על הזכוכית], כמו צילום פרסומת מקצועי. [הבקבוק] והתווית נשארים בדיוק אותו דבר.</div>
+      <p class="note" style="margin-top:10px">גילוי נאות: גם תמונת ה"לפני" נוצרה בג'מיני. אתם פשוט מעלים צילום אמיתי מהטלפון.</p>
+    </div>
+
+    <div class="card c-or">
+      <h3>מודעה, והעברית יצאה בלי שגיאה</h3>
+      <p class="why">כותבים את הטקסט בדיוק כמו שרוצים לראות אותו, בתוך מירכאות.</p>
+      <div class="pair"><figure><img src="img/b4.jpg" alt="מודעה עם כיתוב בעברית"></figure></div>
+      <div class="code"><button class="copy">העתקה</button>תהפוך את זה למודעה מוכנה לאינסטגרם: למעלה כיתוב גדול וברור בעברית "[שם המבצע]", ולמטה "[הפרטים]". התמונה עצמה נשארת אותו דבר.</div>
+      <p class="note" style="margin-top:10px">זו רק דוגמה, לא מבצע אמיתי של גולדסטאר.</p>
+    </div>
+
+    <div class="card c-gn">
+      <h3>לוגו שאפשר לשים על כל צבע</h3>
+      <p class="why">הרקע יצא שקוף באמת, בדקתי. מתאים לאתר ולשלט. (כאן בדף הוא מוצג על רקע, בקובץ שתקבלו הרקע שקוף.)</p>
+      <div class="pair"><figure><img src="img/logo.jpg" alt="לוגו מאפיית השכונה"></figure></div>
+      <div class="code"><button class="copy">העתקה</button>תעצב לוגו לעסק קטן בשם "[שם העסק]", פשוט ונקי, עם השם בעברית, על רקע שקוף בלי צל, כדי שאוכל לשים אותו באתר ועל שלט.</div>
+    </div>
+  </div>
+</section>
+
+<section class="tools">
+  <div class="wrap">
+    <span class="eyebrow" style="background:#fff;color:var(--pu)">הבונוס</span>
+    <h2>ארבעה כפתורים שעושים את העבודה</h2>
+    <p class="sub">לוחצים על התמונה, ואז על <b>"עריכה"</b>. למטה מחכים ארבעה כלים:</p>
+
+    <div class="tool">
+      <div class="head"><i style="background:var(--pu)">1</i><h3>תיאור באמצעות פרומפט</h3></div>
+      <p>פשוט כותבים מה לשנות. כאן משתמשים בבקשות שלמעלה.</p>
+    </div>
+
+    <div class="tool">
+      <div class="head"><i style="background:var(--bl)">2</i><h3>בחירה</h3></div>
+      <p>הכלי שהכי הפתיע אותי. הוא מזהה לבד מה יש בתמונה, אתם לוחצים על חלק אחד, ושום דבר אחר לא זז.</p>
+      <p>על הז'קט כתבתי רק <span class="quote">בורדו</span>. על המעקה כתבתי <span class="quote">תהפוך את המעקה לדלי מתכת מלא קרח, שהבקבוק נעוץ בתוכו</span>.</p>
+      <div class="pair"><figure><img src="img/n2.jpg" alt="רק הז'קט נצבע בבורדו"></figure><figure><img src="img/b3.jpg" alt="רק המעקה הפך לדלי קרח"></figure></div>
+    </div>
+
+    <div class="tool">
+      <div class="head"><i style="background:var(--or)">3</i><h3>שינוי הסגנון</h3></div>
+      <p>סגנונות מוכנים, בלי לכתוב מילה. לחצתי על <span class="quote ltr">Tabletop</span>, והבקבוק הפך לצילום מוצר של סטודיו.</p>
+      <div class="pair"><figure><img src="img/b6.jpg" alt="סגנון Tabletop"></figure></div>
+    </div>
+
+    <div class="tool">
+      <div class="head"><i style="background:var(--gn)">4</i><h3>שינוי הגודל</h3></div>
+      <p>לחיצה אחת על <span class="quote ltr">9:16</span> והמודעה הפכה לסטורי, והכיתוב נשאר במקום. את השטח שנוסף הוא מצייר לבד, אז השמיים קצת השתנו. יש גם 1:1 ו-16:9, אותם עוד לא ניסיתי.</p>
+      <div class="pair"><figure><img src="img/b5.jpg" alt="המודעה בגודל סטורי"></figure></div>
+    </div>
+
+    <div class="tipbox"><b>טיפ אחרון:</b> התמונה יוצאת קצת אחרת בכל פעם. לא אהבתם? מבקשים שוב. זה חלק מהעניין.</div>
+    <a class="cta" href="https://www.instagram.com/nadav_hargil/" target="_blank" rel="noopener">רוצים עוד כלים כאלה? עקבו אחריי ←</a>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">ננו בננה 3 הוא כלי של גוגל, בתוך ג'מיני. המדריך הזה הוא הסידור שלי, ונבדק בחשבון שלי ב-9.12.2026. הבקבוק בדוגמאות נוצר בג'מיני. אין לי קשר עסקי עם גולדסטאר, והמודעה היא דוגמה ולא מבצע אמיתי.</div>
+</footer>
+
+<script>
+function copyText(t){
+  var ta=document.createElement('textarea');ta.value=t;ta.setAttribute('readonly','');ta.style.position='fixed';ta.style.top='0';ta.style.opacity='0';
+  document.body.appendChild(ta);ta.select();ta.setSelectionRange(0,t.length);var ok=false;try{ok=document.execCommand('copy')}catch(e){}
+  document.body.removeChild(ta);return ok;
+}
+document.querySelectorAll('.copy').forEach(function(b){b.addEventListener('click',function(){
+  var t=b.getAttribute('data-t')||b.parentElement.textContent.replace(b.textContent,'').trim();b.setAttribute('data-t',t);
+  var done=function(){b.textContent='הועתק ✓';setTimeout(function(){b.textContent='העתקה'},1800)};
+  var fail=function(){if(copyText(t)){done()}else{b.textContent='סמנו והעתיקו ידנית'}};
+  if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(t).then(done,fail)}else{fail()}
+})});
+</script>
+
+</body>
+</html>
