@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>מסרטון אחד להדמיה בתלת-ממד</title>
+<meta name="claude:search" content="מדריך קצר בעברית: איך מעלים סרטון ל-GPT-6.3 Astra בתוך ChatGPT ומקבלים ממנו הדמיה בתלת-ממד שאפשר לסובב. כולל בקשה מוכנה להעתקה, דוגמה חיה ממהלך כדורעף, ומה לא מדויק. דף בהיר בגווני סגול.">
+<meta property="og:title" content="מסרטון אחד להדמיה בתלת-ממד · המדריך של נדב">
+<meta property="og:description" content="מעלים סרטון ל-ChatGPT, מעתיקים בקשה אחת, ומקבלים הדמיה שאפשר לסובב. בלי לדעת תלת-ממד.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;700;800;900&display=swap">
+<style>
+/* סגנון אפל - הבסיס הקבוע של המסמכים והמדריכים (נדב, 9.12.2026). הצבע העיקרי: סגול #8B3DFF.
+   גיוון בין קטעים רק בגווני סגול: סגול, סגול-כחלחל, סגול-ורדרד, סגול עמוק. ההילה של הכותרת ממשיכה לאורך כל הדף (שכבה קבועה מאחור). */
+:root{--pu:#8B3DFF;--pu-soft:#F3ECFF;--bl:#5B4BFF;--bl-soft:#ECEBFF;--or:#B03DE0;--or-soft:#F7EAFD;--gn:#6A2BD9;--gn-soft:#EEE6FB;
+--ink:#1D1D1F;--mut:#6E6E73;--bg:#FFFFFF;--gr:#F5F5F7;--line:#E5E5EA}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body::before,body::after{content:"";position:fixed;z-index:-1;border-radius:50%;filter:blur(80px);opacity:.45;pointer-events:none}
+body::before{width:420px;height:420px;background:#C9A8FF;top:-140px;right:-140px}
+body::after{width:380px;height:380px;background:#B9B4FF;bottom:-160px;left:-140px}
+body{margin:0;background:#FBF8FF;color:var(--ink);font-family:Heebo,-apple-system,"SF Pro Display",Arial,sans-serif;font-size:18px;line-height:1.65;-webkit-font-smoothing:antialiased}
+.wrap{max-width:600px;margin:0 auto;padding:0 max(22px,env(safe-area-inset-right)) 0 max(22px,env(safe-area-inset-left))}
+section{padding:56px 0}
+p{margin:0 0 14px}
+b{font-weight:800}
+.ltr{direction:ltr;unicode-bidi:isolate}
+.note{font-size:15px;color:var(--mut)}
+
+/* פתיחה */
+.hero{position:relative;overflow:hidden;background:transparent;padding:60px 0 54px;text-align:center}
+.hero .wrap{position:relative}
+.tag{display:inline-block;font-weight:700;font-size:14px;color:var(--pu);background:#fff;border-radius:999px;padding:6px 16px;margin-bottom:22px;box-shadow:0 4px 16px rgba(139,61,255,.15)}
+h1{margin:0;font-size:clamp(42px,11vw,64px);font-weight:900;line-height:1.08;letter-spacing:-.5px}
+h1 .b{background:linear-gradient(90deg,#8B3DFF,#C04BFF);-webkit-background-clip:text;background-clip:text;color:transparent}
+.lead{font-size:20px;color:#3A3A3C;max-width:30em;margin:22px auto 0}
+.tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:30px}
+.tile{background:#fff;border-radius:18px;padding:14px 6px 12px;box-shadow:0 6px 22px rgba(0,0,0,.06);font-size:14px;font-weight:700;line-height:1.3}
+.tile i{display:block;font-style:normal;width:38px;height:38px;border-radius:12px;margin:0 auto 8px;display:grid;place-items:center;font-size:19px;color:#fff}
+
+/* כותרות קטעים */
+.eyebrow{display:inline-block;font-size:14px;font-weight:800;letter-spacing:.3px;border-radius:999px;padding:4px 12px;margin-bottom:12px}
+h2{margin:0 0 14px;font-size:clamp(30px,8vw,40px);font-weight:900;line-height:1.15;letter-spacing:-.3px}
+.sub{font-size:18px;color:#3A3A3C;margin-bottom:26px}
+
+/* כרטיסי בקשה - כל אחד בצבע משלו */
+.card{border-radius:26px;padding:22px 20px 18px;margin:0 0 22px}
+.card h3{margin:0 0 4px;font-size:23px;font-weight:900;line-height:1.25}
+.card .why{font-size:16px;color:#3A3A3C;margin-bottom:12px}
+.c-pu{background:var(--pu-soft)} .c-pu .copy{background:var(--pu)}
+.c-bl{background:var(--bl-soft)} .c-bl .copy{background:var(--bl)}
+.c-or{background:var(--or-soft)} .c-or .copy{background:var(--or)}
+.c-gn{background:var(--gn-soft)} .c-gn .copy{background:var(--gn)}
+
+/* תמונות: תמיד שלמות */
+.pair{display:flex;gap:10px;margin:12px 0;justify-content:center;align-items:flex-start}
+.pair figure{position:relative;margin:0;flex:1 1 0;min-width:0}
+.pair img{width:100%;height:auto;border-radius:16px;display:block;box-shadow:0 8px 24px rgba(0,0,0,.10)}
+.pair figure:only-child{flex:0 1 auto}
+.pair figure:only-child img{width:auto;max-width:100%;max-height:70vh}
+.pill{position:absolute;top:10px;right:10px;background:rgba(255,255,255,.92);color:var(--ink);font-size:13px;font-weight:800;border-radius:999px;padding:3px 11px}
+.pill.after{background:var(--pu);color:#fff}
+
+/* בקשה להעתקה */
+.code{position:relative;direction:rtl;text-align:right;font-family:Heebo,-apple-system,Arial,sans-serif;font-size:16px;background:#fff;color:var(--ink);border-radius:16px;padding:46px 16px 16px;margin:12px 0 6px;white-space:pre-wrap;box-shadow:0 2px 10px rgba(0,0,0,.04)}
+.copy{position:absolute;top:10px;left:10px;font-family:Heebo,sans-serif;font-weight:700;font-size:13px;background:var(--pu);color:#fff;border:0;border-radius:999px;padding:6px 14px;cursor:pointer}
+
+/* ארבעת הכלים */
+.tools{background:transparent}
+.tool{background:#fff;border-radius:24px;padding:20px 18px 16px;margin:0 0 16px;box-shadow:0 6px 26px rgba(0,0,0,.05)}
+.tool .head{display:flex;align-items:center;gap:12px;margin-bottom:6px}
+.tool .head i{font-style:normal;width:40px;height:40px;border-radius:12px;display:grid;place-items:center;color:#fff;font-weight:900;font-size:18px;flex:none}
+.tool h3{margin:0;font-size:21px;font-weight:900}
+.tool p{font-size:16.5px;color:#3A3A3C;margin:0 0 4px}
+.quote{display:inline;background:var(--pu-soft);border-radius:8px;padding:2px 7px;font-weight:700;color:var(--ink);-webkit-box-decoration-break:clone;box-decoration-break:clone;line-height:2}
+
+/* סוף */
+.cta{display:block;text-align:center;background:linear-gradient(90deg,#8B3DFF,#B04BFF);color:#fff;font-weight:800;font-size:clamp(16px,4.7vw,20px);text-decoration:none;padding:17px 10px;border-radius:999px;box-shadow:0 12px 30px rgba(139,61,255,.35);transition:transform .15s}
+.cta:active{transform:scale(.98)}
+.tipbox{background:#fff;border-radius:20px;padding:16px 18px;margin:8px 0 26px;font-size:16.5px;border-right:5px solid var(--pu)}
+footer{padding:28px 0 calc(28px + env(safe-area-inset-bottom));font-size:13px;color:var(--mut);background:rgba(255,255,255,.6);border-top:1px solid var(--line)}
+
+/* ההדמיה החיה */
+.live{position:relative;border-radius:22px;overflow:hidden;background:#07111d;box-shadow:0 10px 34px rgba(60,20,120,.22)}
+.live img{width:100%;display:block}
+.live button{position:absolute;inset:0;width:100%;border:0;background:rgba(18,8,40,.38);cursor:pointer;font-family:inherit;display:grid;place-items:center}
+.live button span{background:#fff;color:var(--pu);font-weight:900;font-size:19px;border-radius:999px;padding:13px 26px;box-shadow:0 10px 30px rgba(0,0,0,.3)}
+.live iframe{display:block;width:100%;height:min(760px,86vh);border:0}
+.film{display:block;width:min(100%,330px);margin:14px auto 0;border-radius:22px;box-shadow:0 10px 34px rgba(60,20,120,.22)}
+ul{margin:0;padding:0 20px 0 0}li{margin:0 0 8px}
+.tiles.t3{grid-template-columns:repeat(3,1fr)}
+button:focus-visible,a:focus-visible{outline:3px solid #5B4BFF;outline-offset:3px}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.cta{transition:none}}
+</style>
+</head>
+<body>
+<header class="hero">
+  <div class="wrap">
+    <span class="tag">המדריך לאסטרה · מתנה ממני</span>
+    <h1>צילמתם פעם אחת?<br><span class="b">תראו את זה</span><br>מכל זווית</h1>
+    <p class="lead">המודל החדש של ChatGPT, אסטרה, צופה בסרטון ובונה ממנו הדמיה בתלת-ממד. העתקתי לכם את הבקשה ששלחתי לו. לא צריך לדעת תלת-ממד.</p>
+    <div class="tiles t3">
+      <div class="tile"><i style="background:var(--pu)">1</i>מעלים סרטון</div>
+      <div class="tile"><i style="background:var(--bl)">2</i>מעתיקים בקשה</div>
+      <div class="tile"><i style="background:var(--or)">3</i>מסובבים ומשחקים</div>
+    </div>
+  </div>
+</header>
+
+<section style="padding-top:0">
+  <div class="wrap">
+    <span class="eyebrow" style="background:var(--pu-soft);color:var(--pu)">ככה זה יצא לי</span>
+    <h2>8 שניות של כדורעף</h2>
+    <p class="sub">זה הסרטון שהעליתי. מצלמה אחת, מהיציע:</p>
+    <div class="pair"><figure><img src="img/before.jpg" alt="מהלך כדורעף שצולם מהיציע"><span class="pill">הסרטון</span></figure></div>
+    <p style="margin-top:22px">וזה מה שאסטרה בנה ממנו לבד. זו לא תמונה, <b>זה עובד. תסובבו:</b></p>
+    <div class="live" id="live"><img src="img/behind.jpg" alt="אותו רגע בהדמיה, מאחורי הקבוצה הכחולה"><button type="button"><span>▶ לשחק בהדמיה</span></button></div>
+    <p class="note" style="margin-top:12px">לוחצים על "הפעלה", ואז על "מאחורי הכחולים" או "מבט על". הדף מוצג בדיוק כמו שאסטרה כתב אותו, לא נגעתי.</p>
+  </div>
+</section>
+
+<section style="padding-top:0">
+  <div class="wrap">
+    <span class="eyebrow" style="background:var(--bl-soft);color:var(--bl)">שלב ראשון</span>
+    <h2>בוחרים את אסטרה</h2>
+    <div class="tool"><p>נכנסים במחשב ל-<b class="ltr">chatgpt.com</b>, ולמעלה עוברים ללשונית <span class="quote ltr">Work</span>.</p></div>
+    <div class="tool"><p>ליד שורת הכתיבה בודקים שכתוב <span class="quote ltr">GPT-6.3 Astra</span>. אם לא, לוחצים שם ובוחרים אותו.</p></div>
+    <div class="tool"><p>לוחצים על <span class="quote">+</span> ומעלים את הסרטון. הקובץ צריך להיות <b class="ltr">MP4</b>. באייפון הסרטון נשמר לרוב כ-<b class="ltr">MOV</b>, אז ממירים אותו קודם.</p></div>
+    <p class="note">אסטרה פתוח למנויים בתשלום, ומגיע לכולם בהדרגה. לא רואים אותו? נסו שוב בעוד כמה ימים.</p>
+    <div class="card c-bl" style="margin-top:22px">
+      <h3>איזה סרטון לבחור</h3>
+      <ul><li>קצר, עם פעולה אחת. שלי היה 8 שניות.</li><li>רואים את כל הזירה, ולא רק תקריב.</li><li>יש בפריים קווים או חפצים שהגודל שלהם ידוע, כמו מגרש, רשת או דלת.</li></ul>
+    </div>
+  </div>
+</section>
+
+<section style="padding-top:0">
+  <div class="wrap">
+    <span class="eyebrow" style="background:var(--or-soft);color:var(--or)">שלב שני</span>
+    <h2>מעתיקים את הבקשה</h2>
+    <p class="sub">מחליפים רק את מה שבסוגריים, לפי מה שרואים בסרטון שלכם.</p>
+    <div class="card c-or"><div class="code" style="margin:0"><button class="copy" type="button">העתקה</button>צפה בסרטון המצורף של [מהלך כדורעף], ובנה ממנו הדמיה בתלת-ממד.
+1. עקוב אחרי כל [שחקן] ואחרי [הכדור], לפי [קווי המגרש והרשת], לאורך כל הסרטון.
+2. בנה קובץ HTML אחד שנפתח בדפדפן (three.js מ-CDN): [מגרש, רשת, דמויות פשוטות בצבעי הקבוצות, וכדור שמשאיר אחריו קו].
+3. תן לי לסובב את המצלמה עם העכבר, כפתור הפעלה ועצירה, והילוך איטי. כפתורים בעברית.
+4. מה שלא ראית בבירור, אל תמציא. כתוב לי בסוף מה לא היית בטוח בו.
+תחזיר את הקובץ המלא.</div></div>
+    <div class="tipbox"><b>המשפט הכי חשוב הוא הרביעי.</b> בזכותו אסטרה כתב לי לבד אילו שחקנים יצאו מהתמונה ומה הוא רק מעריך, במקום להמציא.</div>
+  </div>
+</section>
+
+<section style="padding-top:0">
+  <div class="wrap">
+    <span class="eyebrow" style="background:var(--gn-soft);color:var(--gn)">שלב שלישי</span>
+    <h2>פותחים ומסובבים</h2>
+    <p>מחכים כמה דקות, שומרים את הקובץ ופותחים אותו בכרום. צריך אינטרנט בזמן שהוא פתוח.</p>
+    <p><b>קיבלתם טקסט של קוד במקום קובץ?</b> כתבו לו: <span class="quote">תן לי את זה כקובץ HTML להורדה</span></p>
+    <div class="card c-gn" style="margin-top:22px">
+      <h3>כמה זה מדויק?</h3>
+      <p class="why" style="margin:0">השוויתי את המיקומים שאסטרה חילץ מהסרטון לקווי המגרש. השחקנים יצאו בסטייה של בערך 80 ס"מ, ובמקרה הגרוע מטר וחצי. מעולה כדי להבין מהלך ולהראות אותו. לא מתאים למדידות, לבטיחות או להכרעת ויכוח עם השופט.</p>
+    </div>
+  </div>
+</section>
+
+<section class="tools" style="padding-top:0">
+  <div class="wrap">
+    <span class="eyebrow" style="background:#fff;color:var(--pu)">הבונוס</span>
+    <h2>ואפשר לקחת את זה רחוק יותר</h2>
+    <p class="sub">ביקשתי מאסטרה גם את המיקום של כל שחקן ושל הכדור, והעברתי אותם לבלנדר, תוכנת תלת-ממד חינמית. כאן כבר הייתה עבודה נוספת: את המגרש, הדמויות ותנועות הגוף לא אסטרה בנה.</p>
+    <video class="film" src="img/blender.mp4" poster="img/blender.jpg" controls muted playsinline loop preload="none"></video>
+    <div class="tool" style="margin-top:30px">
+      <h3 style="margin-bottom:8px">מה הייתי מנסה בעסק</h3>
+      <ul><li>מאמנים: להראות למתאמן את המהלך מהצד השני.</li><li>חנות או מסעדה: איך אנשים זזים בחלל, ואיפה נתקעים.</li><li>הדרכה: פעולה שהעובד צריך לראות מכמה זוויות.</li></ul>
+      <p class="note" style="margin-top:10px">אלה רעיונות. אני בדקתי עד עכשיו רק כדורעף.</p>
+    </div>
+    <div class="tipbox"><b>לפני שמעלים:</b> מצולמים אנשים אחרים? תבקשו רשות קודם. סרטונים של ילדים ושל לקוחות עדיף לא להעלות.</div>
+    <a class="cta" href="https://www.instagram.com/nadav_hargil/" target="_blank" rel="noopener">רוצים עוד כלים כאלה? עקבו אחריי ←</a>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">אסטרה (GPT-6.3 Astra) הוא מודל של OpenAI. המדריך הזה הוא הסידור שלי, ונבדק ב-14.12.2026 על אותו מודל דרך החיבור למפתחים (API), אז בתוך ChatGPT התוצאה יכולה להיראות קצת אחרת. סרטון הכדורעף: פריז וולה נגד שומון, 2014, מוויקימדיה קומונס, שוחרר לשימוש חופשי (CC0).</div>
+</footer>
+<script>
+document.querySelector('#live button').addEventListener('click',function(){
+  var f=document.createElement('iframe');f.src='demo.html';f.title='הדמיית הכדורעף';var b=document.getElementById('live');b.textContent='';b.appendChild(f);
+});
+</script>
+<script>
+function copyText(t){
+  var ta=document.createElement('textarea');ta.value=t;ta.setAttribute('readonly','');ta.style.position='fixed';ta.style.top='0';ta.style.opacity='0';
+  document.body.appendChild(ta);ta.select();ta.setSelectionRange(0,t.length);var ok=false;try{ok=document.execCommand('copy')}catch(e){}
+  document.body.removeChild(ta);return ok;
+}
+document.querySelectorAll('.copy').forEach(function(b){b.addEventListener('click',function(){
+  var t=b.getAttribute('data-t')||b.parentElement.textContent.replace(b.textContent,'').trim();b.setAttribute('data-t',t);
+  var done=function(){b.textContent='הועתק ✓';setTimeout(function(){b.textContent='העתקה'},1800)};
+  var fail=function(){if(copyText(t)){done()}else{b.textContent='סמנו והעתיקו ידנית'}};
+  if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(t).then(done,fail)}else{fail()}
+})});
+</script>
+
+</body>
+</html>

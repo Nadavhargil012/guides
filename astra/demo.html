@@ -1,0 +1,2491 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>שחזור מהלך כדורעף | תלת־ממד</title>
+
+<style>
+* {
+  box-sizing: border-box;
+}
+
+:root {
+  --bg: #08111e;
+  --panel: #111e31;
+  --border: #293b53;
+  --text: #edf4ff;
+  --muted: #9aaec8;
+  --accent: #38d8c4;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: Arial, "Segoe UI", sans-serif;
+}
+
+.app {
+  width: min(1500px, 100%);
+  margin: auto;
+  padding: 16px;
+}
+
+header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+
+h1 {
+  font-size: 24px;
+  margin: 0 0 6px;
+}
+
+.subtitle {
+  font-size: 13px;
+  color: var(--muted);
+  line-height: 1.6;
+}
+
+.badge {
+  border: 1px solid #35516c;
+  background: #14253b;
+  padding: 9px 15px;
+  border-radius: 20px;
+  font-size: 13px;
+}
+
+.viewer {
+  position: relative;
+  width: 100%;
+  height: clamp(350px, 67vh, 850px);
+  background: #101d2d;
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  overflow: hidden;
+}
+
+#scene {
+  display: block;
+  width: 100%;
+  height: 100%;
+  touch-action: none;
+}
+
+.overlay {
+  position: absolute;
+  pointer-events: none;
+  background: rgba(8, 17, 30, .85);
+  backdrop-filter: blur(8px);
+  border: 1px solid #344863;
+  border-radius: 12px;
+  padding: 12px 16px;
+}
+
+.phase {
+  top: 14px;
+  right: 14px;
+  max-width: 65%;
+}
+
+#phaseText {
+  color: var(--accent);
+  font-size: 17px;
+  font-weight: bold;
+}
+
+#phaseDetail {
+  margin-top: 5px;
+  color: #bbcbe0;
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.clock {
+  top: 14px;
+  left: 14px;
+  direction: ltr;
+  text-align: center;
+}
+
+#timeText {
+  font-size: 24px;
+  font-family: monospace;
+  font-weight: bold;
+}
+
+#frameText {
+  color: var(--muted);
+  font-size: 12px;
+  margin-top: 4px;
+}
+
+.mouseHint {
+  bottom: 12px;
+  left: 12px;
+  font-size: 12px;
+  color: #c6d4e9;
+}
+
+.panel {
+  margin-top: 12px;
+  padding: 16px;
+  border-radius: 14px;
+  border: 1px solid var(--border);
+  background: var(--panel);
+}
+
+.row {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.row + .row {
+  margin-top: 14px;
+}
+
+button {
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  background: #1c3049;
+  color: var(--text);
+  border: 1px solid #334b69;
+  padding: 10px 15px;
+  border-radius: 9px;
+  cursor: pointer;
+  transition: background .15s;
+}
+
+button:hover {
+  background: #294663;
+}
+
+button.active {
+  color: #64ead9;
+  background: #123e43;
+  border-color: #27988c;
+}
+
+button.primary {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #06231f;
+  min-width: 115px;
+}
+
+button.primary:hover {
+  background: #68efdd;
+}
+
+.groupLabel {
+  color: var(--muted);
+  font-size: 13px;
+  margin-left: 4px;
+}
+
+.spacer {
+  flex: 1;
+}
+
+.timeline {
+  position: relative;
+  direction: ltr;
+  margin: 10px 0 6px;
+}
+
+input[type="range"] {
+  width: 100%;
+  margin: 0;
+  cursor: pointer;
+  accent-color: var(--accent);
+}
+
+.trackLabels {
+  position: relative;
+  height: 29px;
+  margin: 0 8px;
+  color: #94abc7;
+  font-size: 11px;
+}
+
+.trackLabels span {
+  position: absolute;
+  top: 4px;
+  transform: translateX(-50%);
+  white-space: nowrap;
+}
+
+.trackLabels span::before {
+  content: "";
+  position: absolute;
+  top: -7px;
+  left: 50%;
+  height: 5px;
+  width: 1px;
+  background: #6787aa;
+}
+
+.legend {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 16px;
+  margin-top: 12px;
+  font-size: 13px;
+  color: #c6d4e9;
+}
+
+.legend span {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.dot {
+  display: inline-block;
+  width: 13px;
+  height: 13px;
+  border-radius: 50%;
+  border: 1px solid #ffffff55;
+}
+
+label {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  cursor: pointer;
+  font-size: 13px;
+  color: #c9d9ed;
+}
+
+input[type="checkbox"] {
+  accent-color: var(--accent);
+  width: 16px;
+  height: 16px;
+}
+
+.notice {
+  font-size: 13px;
+  line-height: 1.8;
+  color: var(--muted);
+}
+
+.notice strong {
+  color: #f0cd8d;
+}
+
+#visibilityText {
+  margin-top: 10px;
+  font-size: 13px;
+  line-height: 1.6;
+  color: #efc477;
+}
+
+#error {
+  position: absolute;
+  inset: 0;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 30px;
+  text-align: center;
+  background: #101d2d;
+  z-index: 10;
+}
+
+@media(max-width: 650px) {
+  .app {
+    padding: 8px;
+  }
+
+  h1 {
+    font-size: 20px;
+  }
+
+  button {
+    padding: 9px 11px;
+    font-size: 13px;
+  }
+
+  .viewer {
+    height: 52vh;
+    min-height: 320px;
+  }
+
+  .overlay {
+    padding: 9px;
+  }
+
+  #phaseText {
+    font-size: 14px;
+  }
+
+  #phaseDetail {
+    font-size: 10px;
+  }
+
+  #timeText {
+    font-size: 17px;
+  }
+
+  .mouseHint {
+    font-size: 10px;
+  }
+
+  .panel {
+    padding: 11px;
+  }
+
+  .trackLabels {
+    font-size: 9px;
+  }
+}
+</style>
+</head>
+
+<body>
+<div class="app">
+
+  <header>
+    <div>
+      <h1>שחזור מהלך כדורעף בתלת־ממד</h1>
+      <div class="subtitle">
+        ניתוח תנועה מתוך הסרטון המקורי · מיקומים וגבהים משוערים
+      </div>
+    </div>
+    <div class="badge">8.025 שניות | 6 מול 6</div>
+  </header>
+
+  <div class="viewer" id="viewer">
+
+    <canvas id="scene"></canvas>
+
+    <div class="overlay phase">
+      <div id="phaseText">הכנה להגשה</div>
+      <div id="phaseDetail">הקבוצה האדומה מתחילה את המהלך</div>
+    </div>
+
+    <div class="overlay clock">
+      <div id="timeText">0.000</div>
+      <div id="frameText">Frame 0</div>
+    </div>
+
+    <div class="overlay mouseHint">
+      גרירה לסיבוב · גלגלת לזום · לחצן ימני להזזה
+    </div>
+
+    <div id="error">
+      לא ניתן לטעון את התצוגה התלת־ממדית.
+      בדוק את חיבור האינטרנט ואת התמיכה ב־WebGL.
+    </div>
+
+  </div>
+
+  <div class="panel">
+
+    <div class="row">
+
+      <button id="play" class="primary">▶ הפעלה</button>
+      <button id="pause">❚❚ עצירה</button>
+      <button id="restart">↺ להתחלה</button>
+      <button id="prev">פריים קודם</button>
+      <button id="next">פריים הבא</button>
+
+      <div class="spacer"></div>
+
+      <span class="groupLabel">מהירות:</span>
+
+      <button data-speed="1" class="active">רגיל ×1</button>
+      <button data-speed="0.5">איטי ×0.5</button>
+      <button data-speed="0.25">איטי מאוד ×0.25</button>
+      <button data-speed="0.1">×0.1</button>
+
+    </div>
+
+    <div class="timeline">
+      <input
+        type="range"
+        id="seek"
+        min="0"
+        max="8.0251667"
+        value="0"
+        step="0.001"
+        aria-label="מיקום בסרטון">
+
+      <div class="trackLabels">
+        <span style="left:16.2%">הגשה</span>
+        <span style="left:27.0%">קבלה</span>
+        <span style="left:47.1%">רשת</span>
+        <span style="left:55.1%">נפילה</span>
+        <span style="left:77%">סיום הנקודה</span>
+      </div>
+    </div>
+
+    <div class="row">
+      <span class="groupLabel">מצלמה:</span>
+      <button data-camera="original">זווית הסרטון</button>
+      <button data-camera="top">מבט על</button>
+      <button data-camera="red">מאחורי האדומים</button>
+      <button data-camera="blue">מאחורי הכחולים</button>
+      <button data-camera="net">קרוב לרשת</button>
+      <button data-camera="side">מבט מהצד</button>
+    </div>
+
+    <div class="row">
+      <label>
+        <input type="checkbox" id="showTrail" checked>
+        שובל הכדור
+      </label>
+
+      <label>
+        <input type="checkbox" id="showBallShadow" checked>
+        הקרנת הכדור על הרצפה
+      </label>
+
+      <label>
+        <input type="checkbox" id="showLabels" checked>
+        מזהי שחקנים
+      </label>
+
+      <label>
+        <input type="checkbox" id="showUncertainty" checked>
+        הצגת מיקום לא ודאי בשקיפות
+      </label>
+
+      <label>
+        <input type="checkbox" id="loop">
+        ניגון חוזר
+      </label>
+    </div>
+
+    <div id="visibilityText"></div>
+
+  </div>
+
+  <div class="legend">
+    <span><i class="dot" style="background:#b41d38"></i>אדומים</span>
+    <span><i class="dot" style="background:#ffffff"></i>ליברו לבן</span>
+    <span><i class="dot" style="background:#182c58"></i>כחולים</span>
+    <span><i class="dot" style="background:#ff8327"></i>ליברו כתום</span>
+    <span><i class="dot" style="background:#ffdb38"></i>כדור</span>
+    <span><i class="dot" style="background:#7b8b9d66"></i>מעקב חלקי</span>
+  </div>
+
+  <div class="panel notice">
+    <strong>הערת דיוק:</strong>
+    השחזור מבוסס על דגימות ידניות מתוך סרטון דו־ממדי.
+    התנועה בין הדגימות מחושבת באמצעות אינטרפולציה.
+    כאשר שחקן מוסתר או יוצא מהתמונה, מיקומו אינו מוצג כמדידה ודאית.
+    המזהים הם לצורך מעקב בלבד ואינם מספרי החולצות המקוריים.
+    <br>
+    קיצורי מקלדת: רווח להפעלה ולעצירה, חצים למעבר בין פריימים,
+    ומקש Home לחזרה להתחלה.
+  </div>
+
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/build/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+
+<script>
+(function () {
+"use strict";
+
+const $ = id => document.getElementById(id);
+
+if (!window.THREE || !THREE.OrbitControls) {
+  $("error").style.display = "flex";
+  return;
+}
+
+const DURATION = 8.0251666667;
+const FPS = 23.976023976;
+const FRAME = 1 / FPS;
+
+let time = 0;
+let playing = false;
+let speed = 1;
+let previousTimestamp = performance.now();
+
+const clamp = (v, min, max) => Math.max(min, Math.min(max, v));
+const mix = (a, b, k) => a + (b - a) * k;
+
+const scene = new THREE.Scene();
+scene.background = new THREE.Color(0x122134);
+
+const camera = new THREE.PerspectiveCamera(
+  43, 1, 0.05, 150
+);
+
+let renderer;
+
+try {
+  renderer = new THREE.WebGLRenderer({
+    canvas: $("scene"),
+    antialias: true,
+    alpha: false
+  });
+} catch (e) {
+  $("error").style.display = "flex";
+  return;
+}
+
+renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+renderer.outputEncoding = THREE.sRGBEncoding;
+
+const controls = new THREE.OrbitControls(
+  camera, renderer.domElement
+);
+
+controls.enableDamping = true;
+controls.dampingFactor = 0.08;
+controls.minDistance = 3;
+controls.maxDistance = 55;
+controls.maxPolarAngle = Math.PI / 2 - 0.025;
+controls.screenSpacePanning = true;
+
+const hemi = new THREE.HemisphereLight(
+  0xffffff, 0x9aabbd, 1.25
+);
+scene.add(hemi);
+
+const sun = new THREE.DirectionalLight(0xfff5db, 0.85);
+sun.position.set(-5, 14, 8);
+scene.add(sun);
+
+const fill = new THREE.DirectionalLight(0xc6dcff, 0.35);
+fill.position.set(8, 7, -7);
+scene.add(fill);
+
+function material(color, options = {}) {
+  return new THREE.MeshStandardMaterial({
+    color,
+    roughness: 0.78,
+    metalness: 0.02,
+    ...options
+  });
+}
+
+function box(parent, w, h, d, color, x, y, z) {
+  const geometry = new THREE.BoxGeometry(w, h, d);
+  const mat = typeof color === "number" ? material(color) : color;
+  const mesh = new THREE.Mesh(geometry, mat);
+  mesh.position.set(x, y, z);
+  parent.add(mesh);
+  return mesh;
+}
+
+function sphere(parent, radius, mat, x, y, z) {
+  const mesh = new THREE.Mesh(
+    new THREE.SphereGeometry(radius, 20, 16),
+    mat
+  );
+  mesh.position.set(x, y, z);
+  parent.add(mesh);
+  return mesh;
+}
+
+function cylinder(parent, r1, r2, height, mat, x, y, z) {
+  const mesh = new THREE.Mesh(
+    new THREE.CylinderGeometry(r1, r2, height, 16),
+    mat
+  );
+  mesh.position.set(x, y, z);
+  parent.add(mesh);
+  return mesh;
+}
+
+function line3(points, color, opacity = 1) {
+  const geometry = new THREE.BufferGeometry().setFromPoints(
+    points.map(p => new THREE.Vector3(...p))
+  );
+
+  const object = new THREE.Line(
+    geometry,
+    new THREE.LineBasicMaterial({
+      color,
+      transparent: opacity < 1,
+      opacity
+    })
+  );
+
+  scene.add(object);
+  return object;
+}
+
+/*
+מערכת הצירים:
+X = לאורך המגרש, מ־9- עד 9+
+Z = לרוחב המגרש, מ־4.5- עד 4.5+
+Y = גובה מעל הרצפה
+
+האדומים בצד השלילי של X.
+הכחולים בצד החיובי של X.
+*/
+
+const court = new THREE.Group();
+scene.add(court);
+
+// משטח האולם
+box(court, 33, 0.16, 22, 0x9a744a, 0, -0.15, 0);
+
+// לוחות עץ סכמטיים
+const woodColors = [
+  0xd5a35f,
+  0xdbae69,
+  0xd9aa64,
+  0xe1b572,
+  0xd7a763
+];
+
+for (let i = 0; i < 72; i++) {
+  box(
+    court,
+    31,
+    0.025,
+    0.248,
+    woodColors[(i * 7) % woodColors.length],
+    0,
+    -0.035,
+    -8.875 + i * 0.25
+  );
+}
+
+// מסגרת כחולה בדומה לצבעי המגרש המצולם
+box(court, 19.3, 0.025, 10.3, 0x394e9b, 0, -0.007, 0);
+
+// משטח המשחק
+for (let i = 0; i < 36; i++) {
+  box(
+    court,
+    18,
+    0.025,
+    0.25,
+    woodColors[(i * 3) % woodColors.length],
+    0,
+    0.008,
+    -4.375 + i * 0.25
+  );
+}
+
+const whiteLine = new THREE.MeshBasicMaterial({
+  color: 0xffffff
+});
+
+function courtLine(x, z, width, depth) {
+  box(court, width, 0.009, depth, whiteLine, x, 0.026, z);
+}
+
+// קווי חוץ
+courtLine(-9, 0, 0.05, 9.05);
+courtLine(9, 0, 0.05, 9.05);
+courtLine(0, -4.5, 18.05, 0.05);
+courtLine(0, 4.5, 18.05, 0.05);
+
+// קו אמצע וקווי שלושה מטרים
+courtLine(0, 0, 0.05, 9);
+courtLine(-3, 0, 0.05, 9);
+courtLine(3, 0, 0.05, 9);
+
+// סימוני המשך קו ההתקפה
+for (const x of [-3, 3]) {
+  for (const side of [-1, 1]) {
+    for (let j = 0; j < 4; j++) {
+      courtLine(x, side * (4.65 + j * 0.23), 0.05, 0.13);
+    }
+  }
+}
+
+// סימוני אזור ההגשה
+for (const side of [-1, 1]) {
+  for (const z of [-4.5, 4.5]) {
+    courtLine(side * 9.2, z, 0.16, 0.05);
+  }
+}
+
+// רשת בגובה תקני משוער למשחק גברים
+const NET_HEIGHT = 2.43;
+
+const netMat = new THREE.MeshBasicMaterial({
+  color: 0x183144,
+  transparent: true,
+  opacity: 0.08,
+  side: THREE.DoubleSide,
+  depthWrite: false
+});
+
+const netPlane = new THREE.Mesh(
+  new THREE.PlaneGeometry(9.5, 1),
+  netMat
+);
+netPlane.rotation.y = Math.PI / 2;
+netPlane.position.set(0, NET_HEIGHT - 0.5, 0);
+scene.add(netPlane);
+
+// אריג הרשת
+const netPoints = [];
+
+for (let i = 0; i <= 76; i++) {
+  const z = -4.75 + i * 0.125;
+  netPoints.push(
+    0, NET_HEIGHT - 1, z,
+    0, NET_HEIGHT, z
+  );
+}
+
+for (let i = 0; i <= 8; i++) {
+  const y = NET_HEIGHT - 1 + i * 0.125;
+  netPoints.push(
+    0, y, -4.75,
+    0, y, 4.75
+  );
+}
+
+const gridGeometry = new THREE.BufferGeometry();
+
+gridGeometry.setAttribute(
+  "position",
+  new THREE.Float32BufferAttribute(netPoints, 3)
+);
+
+const netGrid = new THREE.LineSegments(
+  gridGeometry,
+  new THREE.LineBasicMaterial({
+    color: 0x27313d,
+    transparent: true,
+    opacity: 0.55
+  })
+);
+scene.add(netGrid);
+
+box(scene, 0.045, 0.075, 9.6, 0xffffff, 0, NET_HEIGHT, 0);
+box(scene, 0.03, 0.035, 9.6, 0xf4f4f4, 0, NET_HEIGHT - 1, 0);
+
+// עמודי הרשת והאנטנות
+for (const side of [-1, 1]) {
+  cylinder(
+    scene, 0.047, 0.047, 2.65,
+    material(0xced8e3), 0, 1.325, side * 5
+  );
+
+  cylinder(
+    scene, 0.12, 0.12, 2.15,
+    material(0x233c87), 0, 1.075, side * 5
+  );
+
+  for (let j = 0; j < 12; j++) {
+    cylinder(
+      scene,
+      0.014,
+      0.014,
+      0.1,
+      material(j % 2 ? 0xffffff : 0xe13244),
+      0,
+      2.08 + j * 0.1,
+      side * 4.5
+    );
+  }
+}
+
+// כיתוב עזר על המגרש
+function floorText(text, x, z, color) {
+  const canvas = document.createElement("canvas");
+  canvas.width = 512;
+  canvas.height = 128;
+
+  const ctx = canvas.getContext("2d");
+  ctx.clearRect(0, 0, 512, 128);
+  ctx.font = "bold 64px Arial";
+  ctx.fillStyle = color;
+  ctx.textAlign = "center";
+  ctx.textBaseline = "middle";
+  ctx.direction = "rtl";
+  ctx.fillText(text, 256, 64);
+
+  const texture = new THREE.CanvasTexture(canvas);
+  texture.encoding = THREE.sRGBEncoding;
+
+  const mesh = new THREE.Mesh(
+    new THREE.PlaneGeometry(3.4, 0.85),
+    new THREE.MeshBasicMaterial({
+      map: texture,
+      transparent: true,
+      depthWrite: false
+    })
+  );
+
+  mesh.rotation.x = -Math.PI / 2;
+  mesh.position.set(x, 0.045, z);
+  scene.add(mesh);
+
+  return mesh;
+}
+
+floorText("אדומים", -5.8, 5.65, "#7b1026");
+floorText("כחולים", 5.8, 5.65, "#122855");
+
+// יצירת תווית הניצבת לכיוון המצלמה
+function createLabel(text, color) {
+  const canvas = document.createElement("canvas");
+  canvas.width = 192;
+  canvas.height = 88;
+
+  const ctx = canvas.getContext("2d");
+
+  ctx.beginPath();
+  ctx.moveTo(24, 4);
+  ctx.lineTo(168, 4);
+  ctx.quadraticCurveTo(188, 4, 188, 24);
+  ctx.lineTo(188, 64);
+  ctx.quadraticCurveTo(188, 84, 168, 84);
+  ctx.lineTo(24, 84);
+  ctx.quadraticCurveTo(4, 84, 4, 64);
+  ctx.lineTo(4, 24);
+  ctx.quadraticCurveTo(4, 4, 24, 4);
+
+  ctx.fillStyle = color;
+  ctx.fill();
+
+  ctx.strokeStyle = "rgba(255,255,255,.8)";
+  ctx.lineWidth = 3;
+  ctx.stroke();
+
+  ctx.font = "bold 45px Arial";
+  ctx.textAlign = "center";
+  ctx.textBaseline = "middle";
+  ctx.fillStyle = "#ffffff";
+  ctx.fillText(text, 96, 46);
+
+  const texture = new THREE.CanvasTexture(canvas);
+  texture.encoding = THREE.sRGBEncoding;
+
+  const sprite = new THREE.Sprite(
+    new THREE.SpriteMaterial({
+      map: texture,
+      transparent: true,
+      depthWrite: false
+    })
+  );
+
+  sprite.scale.set(0.72, 0.33, 1);
+  return sprite;
+}
+
+// נתוני המעקב הידניים
+//
+// בכל שורה:
+// [זמן בשניות, X במטרים, Z במטרים]
+//
+// המיקומים הם אומדני כפות רגליים.
+// הם אינם נתוני מעקב אופטיים אוטומטיים.
+//
+// uncertain = מקטעים שבהם המיקום חלקי.
+// visible = טווחים שבהם ניתן למקם את הדמות.
+// אין השלמת שחקנים שאינם נראים בתחילת הסרטון.
+
+const tracks = [
+
+  {
+    id: "R1",
+    team: "red",
+    role: "server",
+    description: "המגיש האדום",
+    visible: [[0, 2.19], [2.87, DURATION]],
+    uncertain: [[1.7, 2.19], [2.87, 3.13]],
+    points: [
+      [0.00, -12.05, -3.45],
+      [0.25, -11.66, -3.40],
+      [0.48, -10.97, -3.30],
+      [0.70, -10.02, -3.15],
+      [0.90, -9.23, -3.02],
+      [1.05, -8.93, -2.95],
+      [1.28, -8.45, -2.85],
+      [1.50, -8.03, -2.69],
+      [1.73, -7.60, -2.40],
+      [2.05, -7.22, -1.96],
+      [2.19, -7.04, -1.72],
+      [2.87, -6.22, -1.55],
+      [3.20, -5.89, -1.47],
+      [3.55, -5.63, -1.43],
+      [3.86, -5.50, -1.42],
+      [4.12, -5.36, -1.33],
+      [4.35, -5.17, -1.17],
+      [4.65, -4.92, -0.97],
+      [5.00, -4.92, -0.94],
+      [5.35, -5.05, -1.04],
+      [5.75, -5.11, -1.13],
+      [6.13, -5.40, -1.30],
+      [6.60, -5.87, -1.40],
+      [7.10, -6.38, -1.50],
+      [7.60, -6.95, -1.66],
+      [8.025, -7.39, -1.76]
+    ]
+  },
+
+  {
+    id: "R2",
+    team: "red",
+    role: "back",
+    description: "שחקן ההגנה האחורי",
+    visible: [[0, 2.42], [2.9, DURATION]],
+    uncertain: [[2.05, 2.42], [2.9, 3.12]],
+    points: [
+      [0, -4.33, -2.90],
+      [0.67, -4.34, -2.89],
+      [1.33, -4.32, -2.80],
+      [1.75, -4.45, -2.35],
+      [2.05, -4.70, -1.20],
+      [2.42, -4.91, 0.14],
+      [2.90, -5.13, 1.63],
+      [3.20, -5.05, 2.23],
+      [3.55, -4.87, 2.72],
+      [3.85, -4.62, 2.90],
+      [4.14, -4.53, 2.91],
+      [4.35, -4.42, 2.81],
+      [4.53, -4.20, 2.67],
+      [4.75, -4.06, 2.61],
+      [5.25, -4.09, 2.62],
+      [5.80, -4.07, 2.64],
+      [6.35, -4.10, 2.63],
+      [6.90, -4.03, 2.64],
+      [7.35, -3.95, 2.48],
+      [7.70, -3.82, 2.39],
+      [8.025, -3.79, 2.31]
+    ]
+  },
+
+  {
+    id: "RL",
+    team: "red",
+    role: "liberoRed",
+    description: "הליברו בלבן",
+    visible: [[0, 2.03], [3.15, DURATION]],
+    uncertain: [[1.82, 2.03], [3.15, 3.38]],
+    points: [
+      [0, -6.44, 0.40],
+      [0.50, -6.45, 0.41],
+      [1.05, -6.46, 0.45],
+      [1.50, -6.47, 0.50],
+      [2.03, -6.66, 0.63],
+      [3.15, -8.47, 0.67],
+      [3.50, -8.12, 0.57],
+      [3.85, -7.90, 0.38],
+      [4.15, -7.65, 0.08],
+      [4.45, -7.40, -0.12],
+      [4.80, -7.15, -0.02],
+      [5.15, -7.03, 0.22],
+      [5.50, -7.02, 0.61],
+      [5.80, -7.22, 0.98],
+      [6.10, -7.54, 1.31],
+      [6.42, -7.88, 1.72],
+      [6.72, -8.18, 2.17],
+      [7.05, -8.48, 2.69],
+      [7.35, -8.76, 3.13],
+      [7.67, -9.02, 3.43],
+      [8.025, -9.03, 3.52]
+    ]
+  },
+
+  {
+    id: "R3",
+    team: "red",
+    role: "blockFar",
+    description: "שחקן הרשת הרחוק",
+    visible: [[0, DURATION]],
+    uncertain: [[2.27, 2.75], [4.57, 5.10]],
+    points: [
+      [0, -1.42, -0.76],
+      [0.70, -1.43, -0.76],
+      [1.35, -1.40, -0.72],
+      [1.80, -1.24, -0.78],
+      [2.20, -1.01, -1.03],
+      [2.65, -0.93, -1.32],
+      [3.00, -0.75, -1.30],
+      [3.38, -0.66, -1.11],
+      [3.70, -0.62, -0.90],
+      [3.90, -0.53, -0.69],
+      [4.08, -0.42, -0.47],
+      [4.25, -0.44, -0.43],
+      [4.53, -0.55, -0.43],
+      [4.87, -0.71, -0.39],
+      [5.28, -0.85, -0.43],
+      [5.72, -1.04, -0.46],
+      [6.15, -1.30, -0.55],
+      [6.66, -1.55, -0.60],
+      [7.12, -1.68, -0.70],
+      [7.55, -1.81, -0.76],
+      [8.025, -1.95, -0.85]
+    ]
+  },
+
+  {
+    id: "R4",
+    team: "red",
+    role: "blockMiddle",
+    description: "שחקן החסימה האמצעי",
+    visible: [[0, DURATION]],
+    uncertain: [[2.08, 2.50], [4.47, 4.94]],
+    points: [
+      [0, -0.66, 0.21],
+      [0.80, -0.66, 0.20],
+      [1.43, -0.65, 0.21],
+      [1.95, -0.61, 0.28],
+      [2.34, -0.57, 0.28],
+      [2.72, -0.54, 0.24],
+      [3.10, -0.53, 0.27],
+      [3.53, -0.52, 0.32],
+      [3.82, -0.52, 0.41],
+      [4.00, -0.42, 0.47],
+      [4.16, -0.36, 0.52],
+      [4.37, -0.40, 0.54],
+      [4.60, -0.61, 0.53],
+      [4.95, -0.83, 0.47],
+      [5.30, -1.08, 0.52],
+      [5.65, -1.37, 0.59],
+      [6.03, -1.70, 0.70],
+      [6.42, -2.06, 0.88],
+      [6.81, -2.41, 1.04],
+      [7.20, -2.82, 1.27],
+      [7.60, -3.17, 1.55],
+      [8.025, -3.53, 1.92]
+    ]
+  },
+
+  {
+    id: "R5",
+    team: "red",
+    role: "frontNear",
+    description: "שחקן הרשת הקרוב",
+    visible: [[0, DURATION]],
+    uncertain: [[1.85, 2.45]],
+    points: [
+      [0, -0.40, 0.98],
+      [0.85, -0.41, 0.97],
+      [1.43, -0.42, 0.95],
+      [1.80, -0.51, 1.12],
+      [2.20, -0.70, 1.42],
+      [2.68, -1.01, 1.91],
+      [3.04, -1.15, 2.14],
+      [3.43, -1.20, 2.32],
+      [3.80, -1.27, 2.40],
+      [4.12, -1.23, 2.48],
+      [4.42, -1.16, 2.39],
+      [4.72, -1.02, 2.31],
+      [5.15, -0.91, 2.25],
+      [5.58, -0.99, 2.13],
+      [6.04, -1.15, 1.97],
+      [6.50, -1.39, 1.83],
+      [6.95, -1.65, 1.67],
+      [7.45, -1.94, 1.44],
+      [8.025, -2.16, 1.21]
+    ]
+  },
+
+  {
+    id: "B1",
+    team: "blue",
+    role: "setter",
+    description: "השחקן המטפל בכדור ליד הרשת",
+    visible: [[0, DURATION]],
+    uncertain: [[0, 0.70], [5.20, DURATION]],
+    points: [
+      [0, 0.88, 3.18],
+      [0.75, 0.88, 3.19],
+      [1.25, 0.93, 3.15],
+      [1.60, 0.97, 2.97],
+      [1.94, 1.01, 2.48],
+      [2.25, 0.99, 1.88],
+      [2.58, 0.92, 1.20],
+      [2.94, 0.76, 0.79],
+      [3.25, 0.63, 0.55],
+      [3.50, 0.57, 0.41],
+      [3.73, 0.49, 0.30],
+      [3.89, 0.43, 0.26],
+      [4.12, 0.48, 0.31],
+      [4.40, 0.60, 0.45],
+      [4.73, 0.72, 0.60],
+      [5.13, 0.91, 0.73],
+      [5.58, 1.18, 0.86],
+      [6.15, 1.46, 1.03],
+      [6.70, 1.60, 1.13],
+      [7.35, 1.65, 1.15],
+      [8.025, 1.65, 1.15]
+    ]
+  },
+
+  {
+    id: "B2",
+    team: "blue",
+    role: "receiver",
+    description: "השחקן המקבל עם הנעליים הירוקות",
+    visible: [[0.86, DURATION]],
+    uncertain: [[0.86, 1.02], [4.31, 4.72], [5.43, 6.55]],
+    points: [
+      [0.86, 4.09, 1.49],
+      [1.15, 4.05, 1.48],
+      [1.48, 3.98, 1.45],
+      [1.82, 3.91, 1.42],
+      [2.03, 3.95, 1.46],
+      [2.17, 4.03, 1.48],
+      [2.36, 4.20, 1.49],
+      [2.62, 4.44, 1.53],
+      [2.95, 4.59, 1.72],
+      [3.24, 4.42, 1.97],
+      [3.55, 4.04, 2.21],
+      [3.88, 3.51, 2.46],
+      [4.15, 2.96, 2.69],
+      [4.46, 2.40, 2.82],
+      [4.80, 2.10, 2.87],
+      [5.15, 1.88, 2.84],
+      [5.56, 1.76, 2.60],
+      [6.02, 1.75, 2.29],
+      [6.52, 1.89, 2.01],
+      [6.92, 2.14, 1.89],
+      [7.32, 2.51, 1.89],
+      [7.70, 2.93, 1.93],
+      [8.025, 3.27, 1.97]
+    ]
+  },
+
+  {
+    id: "B3",
+    team: "blue",
+    role: "attacker",
+    description: "שחקן הכחולים המתקרב לרשת וקופץ",
+    visible: [[0.64, DURATION]],
+    uncertain: [[0.64, 1.59], [1.72, 2.32], [5.65, DURATION]],
+    points: [
+      [0.64, 2.38, 2.42],
+      [1.30, 2.35, 2.39],
+      [1.85, 2.36, 2.29],
+      [2.25, 2.52, 2.15],
+      [2.63, 2.84, 2.03],
+      [2.98, 2.77, 1.88],
+      [3.24, 2.54, 1.61],
+      [3.49, 2.03, 1.27],
+      [3.72, 1.46, 1.01],
+      [3.91, 0.92, 0.86],
+      [4.10, 0.67, 0.77],
+      [4.29, 0.64, 0.75],
+      [4.55, 0.75, 0.71],
+      [4.96, 0.90, 0.63],
+      [5.39, 1.02, 0.58],
+      [5.85, 1.28, 0.66],
+      [6.40, 1.53, 0.73],
+      [7.00, 1.67, 0.84],
+      [8.025, 1.67, 0.84]
+    ]
+  },
+
+  {
+    id: "B4",
+    team: "blue",
+    role: "blueBack",
+    description: "שחקן ההגנה הכחול האחורי",
+    visible: [[0.97, DURATION]],
+    uncertain: [[0.97, 1.14], [4.45, DURATION]],
+    points: [
+      [0.97, 5.09, 0.28],
+      [1.34, 5.02, 0.31],
+      [1.70, 5.08, 0.36],
+      [2.05, 5.34, 0.48],
+      [2.39, 5.74, 0.75],
+      [2.70, 6.20, 1.02],
+      [3.00, 6.38, 1.23],
+      [3.30, 6.20, 1.36],
+      [3.61, 5.71, 1.45],
+      [3.94, 5.10, 1.52],
+      [4.23, 4.43, 1.56],
+      [4.55, 3.75, 1.51],
+      [4.96, 3.05, 1.46],
+      [5.42, 2.49, 1.38],
+      [5.90, 2.07, 1.31],
+      [6.40, 1.85, 1.29],
+      [7.00, 1.83, 1.28],
+      [8.025, 1.83, 1.28]
+    ]
+  },
+
+  {
+    id: "BL",
+    team: "blue",
+    role: "liberoBlue",
+    description: "הליברו בכתום",
+    visible: [[0.58, DURATION]],
+    uncertain: [[0.58, 0.92], [5.58, DURATION]],
+    points: [
+      [0.58, 4.52, -2.14],
+      [0.99, 4.59, -2.15],
+      [1.41, 4.62, -2.14],
+      [1.81, 4.69, -2.15],
+      [2.16, 4.77, -2.24],
+      [2.55, 4.90, -2.34],
+      [2.91, 4.85, -2.30],
+      [3.25, 4.71, -2.21],
+      [3.59, 4.52, -2.08],
+      [3.91, 4.27, -1.95],
+      [4.27, 4.01, -1.76],
+      [4.62, 3.66, -1.55],
+      [5.04, 3.28, -1.17],
+      [5.48, 2.89, -0.77],
+      [5.94, 2.54, -0.37],
+      [6.40, 2.26, 0.05],
+      [6.90, 2.15, 0.28],
+      [8.025, 2.15, 0.28]
+    ]
+  },
+
+  {
+    id: "B5",
+    team: "blue",
+    role: "blueFar",
+    description: "השחקן הכחול הרחוק",
+    visible: [[1.02, DURATION]],
+    uncertain: [[1.02, 1.42], [2.00, 3.35], [4.65, DURATION]],
+    points: [
+      [1.02, 5.72, -4.15],
+      [1.53, 5.76, -4.19],
+      [2.00, 5.95, -4.30],
+      [2.47, 6.00, -4.37],
+      [2.87, 5.80, -4.32],
+      [3.23, 5.28, -4.13],
+      [3.59, 4.57, -3.90],
+      [3.93, 3.78, -3.58],
+      [4.28, 3.02, -3.13],
+      [4.65, 2.47, -2.61],
+      [5.07, 2.11, -2.03],
+      [5.50, 1.84, -1.35],
+      [5.95, 1.66, -0.70],
+      [6.42, 1.57, -0.16],
+      [6.95, 1.56, 0.19],
+      [8.025, 1.56, 0.19]
+    ]
+  }
+];
+
+// אינטרפולציה ליניארית בין דגימות מיקום.
+// ללא יצירת מסלולים מעוקלים שרירותיים.
+
+function sampleTrack(points, t) {
+  if (t <= points[0][0]) {
+    return { x: points[0][1], z: points[0][2] };
+  }
+
+  for (let i = 1; i < points.length; i++) {
+    const a = points[i - 1];
+    const b = points[i];
+
+    if (t <= b[0]) {
+      const k = (t - a[0]) / (b[0] - a[0]);
+
+      return {
+        x: mix(a[1], b[1], k),
+        z: mix(a[2], b[2], k)
+      };
+    }
+  }
+
+  const end = points[points.length - 1];
+  return { x: end[1], z: end[2] };
+}
+
+function inRanges(t, ranges) {
+  return ranges.some(r => t >= r[0] && t <= r[1]);
+}
+
+function pulse(t, start, peak, end) {
+  if (t <= start || t >= end) return 0;
+
+  const u = t < peak
+    ? (t - start) / (peak - start)
+    : (end - t) / (end - peak);
+
+  return Math.sin(u * Math.PI / 2);
+}
+
+function jumpArc(t, start, end, height) {
+  if (t < start || t > end) return 0;
+
+  const k = (t - start) / (end - start);
+  return 4 * k * (1 - k) * height;
+}
+
+// דמות תלת־ממד פשוטה עם מפרקים
+function createPlayer(track) {
+  const root = new THREE.Group();
+  scene.add(root);
+
+  const body = new THREE.Group();
+  root.add(body);
+
+  const red = track.team === "red";
+  const white = track.role === "liberoRed";
+  const orange = track.role === "liberoBlue";
+
+  const jerseyColor =
+    white ? 0xf3f5f7 :
+    orange ? 0xff781b :
+    red ? 0xb31534 :
+    0x15294f;
+
+  const shortsColor =
+    white ? 0xf2f3f6 :
+    orange ? 0xffb321 :
+    red ? 0x8e1027 :
+    0x152443;
+
+  const jersey = material(jerseyColor);
+  const shorts = material(shortsColor);
+  const skin = material(0xd4a27e);
+  const hair = material(0x302820);
+  const sock = material(0xe8edf0);
+
+  const shoe = material(
+    track.role === "receiver" || white
+      ? 0x65e78e
+      : 0xe5eaf1
+  );
+
+  const trim = material(
+    white ? 0x9b1e37 :
+    orange ? 0xffcd40 :
+    red ? 0xf4d066 :
+    0xd54b62
+  );
+
+  // האגן
+  const hips = new THREE.Group();
+  body.add(hips);
+
+  box(hips, 0.39, 0.22, 0.26, shorts, 0, 0.89, 0);
+
+  // פלג הגוף העליון
+  const torso = new THREE.Group();
+  torso.position.set(0, 0.93, 0);
+  hips.add(torso);
+
+  const chest = cylinder(
+    torso, 0.25, 0.195, 0.59,
+    jersey, 0, 0.31, 0
+  );
+
+  chest.scale.z = 0.68;
+
+  const stripe = cylinder(
+    torso, 0.218, 0.215, 0.055,
+    trim, 0, 0.12, 0
+  );
+  stripe.scale.z = 0.70;
+
+  cylinder(torso, 0.075, 0.075, 0.13, skin, 0, 0.63, 0);
+
+  const head = sphere(torso, 0.151, skin, 0, 0.79, 0.015);
+  head.scale.y = 1.12;
+
+  const hairMesh = sphere(torso, 0.155, hair, 0, 0.855, -0.012);
+  hairMesh.scale.y = 0.78;
+
+  const arms = [];
+  const legs = [];
+
+  for (const side of [-1, 1]) {
+
+    const arm = new THREE.Group();
+    arm.position.set(side * 0.245, 0.54, 0);
+    torso.add(arm);
+
+    cylinder(arm, 0.083, 0.075, 0.19, jersey, 0, -0.08, 0);
+    cylinder(arm, 0.066, 0.055, 0.20, skin, 0, -0.245, 0);
+
+    const elbow = new THREE.Group();
+    elbow.position.set(0, -0.34, 0);
+    arm.add(elbow);
+
+    cylinder(elbow, 0.056, 0.043, 0.32, skin, 0, -0.16, 0);
+
+    const hand = sphere(elbow, 0.057, skin, 0, -0.35, 0);
+    hand.scale.y = 1.38;
+
+    arms.push({ arm, elbow, side });
+
+    const leg = new THREE.Group();
+    leg.position.set(side * 0.125, 0.86, 0);
+    hips.add(leg);
+
+    cylinder(leg, 0.11, 0.088, 0.24, shorts, 0, -0.11, 0);
+    cylinder(leg, 0.083, 0.068, 0.20, skin, 0, -0.32, 0);
+
+    const knee = new THREE.Group();
+    knee.position.set(0, -0.41, 0);
+    leg.add(knee);
+
+    cylinder(knee, 0.075, 0.055, 0.35, sock, 0, -0.175, 0);
+
+    if (white || track.role === "back") {
+      cylinder(knee, 0.082, 0.08, 0.10, hair, 0, -0.025, 0);
+    }
+
+    const foot = box(knee, 0.145, 0.10, 0.27, shoe, 0, -0.365, 0.055);
+
+    legs.push({ leg, knee, foot, side });
+  }
+
+  const shadow = new THREE.Mesh(
+    new THREE.CircleGeometry(0.34, 32),
+    new THREE.MeshBasicMaterial({
+      color: 0x3e2c24,
+      transparent: true,
+      opacity: 0.23,
+      depthWrite: false
+    })
+  );
+
+  shadow.rotation.x = -Math.PI / 2;
+  shadow.position.y = 0.045;
+  shadow.scale.y = 0.67;
+  root.add(shadow);
+
+  const label = createLabel(
+    track.id,
+    orange ? "#b95409" :
+    white ? "#677689" :
+    red ? "#8d1430" :
+    "#19386b"
+  );
+
+  root.add(label);
+
+  const uncertainRing = new THREE.Mesh(
+    new THREE.RingGeometry(0.37, 0.405, 40),
+    new THREE.MeshBasicMaterial({
+      color: 0xffc85e,
+      transparent: true,
+      opacity: 0.75,
+      depthWrite: false,
+      side: THREE.DoubleSide
+    })
+  );
+
+  uncertainRing.rotation.x = -Math.PI / 2;
+  uncertainRing.position.y = 0.052;
+  root.add(uncertainRing);
+
+  const materials = new Set();
+
+  body.traverse(obj => {
+    if (obj.isMesh) materials.add(obj.material);
+  });
+
+  return {
+    root,
+    body,
+    torso,
+    hips,
+    arms,
+    legs,
+    shadow,
+    label,
+    uncertainRing,
+    materials,
+    track
+  };
+}
+
+const players = tracks.map(createPlayer);
+
+// יצירת כדור צהוב־כחול סכמטי
+function ballTexture() {
+  const canvas = document.createElement("canvas");
+  canvas.width = 512;
+  canvas.height = 256;
+
+  const ctx = canvas.getContext("2d");
+  ctx.fillStyle = "#ffdb35";
+  ctx.fillRect(0, 0, 512, 256);
+
+  for (let i = -2; i < 8; i++) {
+    const x = i * 100;
+
+    ctx.beginPath();
+    ctx.moveTo(x, 0);
+    ctx.bezierCurveTo(
+      x + 95, 55,
+      x - 35, 170,
+      x + 62, 256
+    );
+
+    ctx.lineTo(x + 95, 256);
+
+    ctx.bezierCurveTo(
+      x - 5, 170,
+      x + 130, 55,
+      x + 33, 0
+    );
+
+    ctx.closePath();
+    ctx.fillStyle = "#204cac";
+    ctx.fill();
+
+    ctx.lineWidth = 2;
+    ctx.strokeStyle = "#fff2b0";
+    ctx.stroke();
+  }
+
+  const tex = new THREE.CanvasTexture(canvas);
+  tex.encoding = THREE.sRGBEncoding;
+  return tex;
+}
+
+const ball = new THREE.Mesh(
+  new THREE.SphereGeometry(0.108, 36, 28),
+  new THREE.MeshStandardMaterial({
+    map: ballTexture(),
+    roughness: 0.56
+  })
+);
+
+scene.add(ball);
+
+const ballShadow = new THREE.Mesh(
+  new THREE.CircleGeometry(0.13, 32),
+  new THREE.MeshBasicMaterial({
+    color: 0x241c19,
+    transparent: true,
+    opacity: 0.35,
+    depthWrite: false
+  })
+);
+
+ballShadow.rotation.x = -Math.PI / 2;
+scene.add(ballShadow);
+
+const ballProjection = new THREE.Mesh(
+  new THREE.RingGeometry(0.19, 0.225, 36),
+  new THREE.MeshBasicMaterial({
+    color: 0xffeb59,
+    transparent: true,
+    opacity: 0.90,
+    side: THREE.DoubleSide,
+    depthWrite: false
+  })
+);
+
+ballProjection.rotation.x = -Math.PI / 2;
+scene.add(ballProjection);
+
+/*
+מסלול הכדור
+
+[t, x, y, z]
+
+נקודות העיגון מבוססות על זמנים מהצילום.
+גובה ועומק הם אומדנים בלבד.
+המסלול מחולק למקטעי טיסה, למגעי רצפה
+ולמקטע איסוף הכדור לאחר סיום הנקודה.
+
+מקדמי הקשת מכוונים לייצוג חזותי מקורב;
+אין כאן טענה לפתרון פיזיקלי מדויק.
+*/
+
+const ballSections = [
+  {
+    kind: "linear",
+    points: [
+      [0.000, -11.74, 0.49, -3.42],
+      [0.160, -11.55, 0.58, -3.40],
+      [0.290, -11.25, 1.10, -3.38]
+    ]
+  },
+
+  {
+    kind: "arc",
+    a: [0.290, -11.25, 1.10, -3.38],
+    b: [1.300, -8.15, 3.15, -2.82],
+    lift: 1.38
+  },
+
+  {
+    kind: "arc",
+    a: [1.300, -8.15, 3.15, -2.82],
+    b: [2.165, 3.92, 2.65, 1.43],
+    lift: 0.82
+  },
+
+  {
+    kind: "arc",
+    a: [2.165, 3.92, 2.65, 1.43],
+    b: [3.775, 0.46, 3.04, 0.28],
+    lift: 3.03
+  },
+
+  {
+    kind: "arc",
+    a: [3.775, 0.46, 3.04, 0.28],
+    b: [4.425, -3.06, 0.108, 1.78],
+    lift: 0.43
+  },
+
+  {
+    kind: "arc",
+    a: [4.425, -3.06, 0.108, 1.78],
+    b: [5.585, -6.46, 0.108, 1.05],
+    lift: 1.22
+  },
+
+  {
+    kind: "arc",
+    a: [5.585, -6.46, 0.108, 1.05],
+    b: [6.175, -7.62, 0.108, 1.58],
+    lift: 0.50
+  },
+
+  {
+    kind: "linear",
+    points: [
+      [6.175, -7.62, 0.108, 1.58],
+      [6.320, -7.87, 0.37, 1.75],
+      [6.530, -8.13, 0.69, 2.02],
+      [6.710, -8.37, 0.94, 2.25],
+      [6.920, -8.53, 0.96, 2.59],
+      [7.100, -8.75, 0.91, 2.88],
+      [7.270, -8.94, 0.73, 3.14]
+    ]
+  },
+
+  {
+    kind: "arc",
+    a: [7.270, -8.94, 0.73, 3.14],
+    b: [7.690, -9.91, 0.31, 3.66],
+    lift: 0.08
+  }
+];
+
+const BALL_LAST_VISIBLE = 7.69;
+
+function interpolateBall(a, b, t, lift = 0) {
+  const k = clamp((t - a[0]) / (b[0] - a[0]), 0, 1);
+
+  return new THREE.Vector3(
+    mix(a[1], b[1], k),
+    Math.max(
+      0.108,
+      mix(a[2], b[2], k) + 4 * lift * k * (1 - k)
+    ),
+    mix(a[3], b[3], k)
+  );
+}
+
+function ballPosition(t) {
+  if (t < 0 || t > BALL_LAST_VISIBLE) return null;
+
+  for (const section of ballSections) {
+    if (section.kind === "arc") {
+      if (t >= section.a[0] && t <= section.b[0]) {
+        return interpolateBall(
+          section.a, section.b, t, section.lift
+        );
+      }
+    } else {
+      const p = section.points;
+
+      for (let i = 1; i < p.length; i++) {
+        if (t >= p[i - 1][0] && t <= p[i][0]) {
+          return interpolateBall(p[i - 1], p[i], t);
+        }
+      }
+    }
+  }
+
+  return null;
+}
+
+// יצירת שובל בצבעים לפי שלבי המהלך
+const trailSegments = [
+  [0, 1.30, 0xffd34d],
+  [1.30, 2.165, 0xffe15b],
+  [2.165, 3.775, 0x66eaff],
+  [3.775, 4.425, 0xff8c49],
+  [4.425, 7.69, 0xffdf69]
+];
+
+const trailObjects = [];
+
+for (const [start, end, color] of trailSegments) {
+  const samples = [];
+  const points = [];
+
+  const count = Math.ceil((end - start) * 90);
+
+  for (let i = 0; i <= count; i++) {
+    const t = mix(start, end, i / count);
+    const p = ballPosition(t);
+
+    if (p) {
+      samples.push(t);
+      points.push(p);
+    }
+  }
+
+  const geometry = new THREE.BufferGeometry().setFromPoints(points);
+
+  const line = new THREE.Line(
+    geometry,
+    new THREE.LineBasicMaterial({
+      color,
+      transparent: true,
+      opacity: 0.92
+    })
+  );
+
+  scene.add(line);
+
+  trailObjects.push({
+    line, samples, start, end
+  });
+}
+
+// נקודות קטנות לאורך השובל
+const trailDots = [];
+
+for (let t = 0.1; t < BALL_LAST_VISIBLE; t += 0.085) {
+  const p = ballPosition(t);
+  if (!p) continue;
+
+  const dot = new THREE.Mesh(
+    new THREE.SphereGeometry(0.024, 8, 6),
+    new THREE.MeshBasicMaterial({
+      color: t < 2.165 ? 0xffdb43 :
+             t < 3.775 ? 0x5ee5ff :
+             t < 4.425 ? 0xff914e :
+             0xffdd69
+    })
+  );
+
+  dot.position.copy(p);
+  scene.add(dot);
+  trailDots.push({ t, dot });
+}
+
+// סימון נקודת הפגיעה הראשונה ברצפה
+const landingRing = new THREE.Mesh(
+  new THREE.RingGeometry(0.17, 0.23, 48),
+  new THREE.MeshBasicMaterial({
+    color: 0xff643f,
+    side: THREE.DoubleSide,
+    transparent: true,
+    opacity: 0.9,
+    depthWrite: false
+  })
+);
+
+landingRing.rotation.x = -Math.PI / 2;
+landingRing.position.set(-3.06, 0.054, 1.78);
+scene.add(landingRing);
+
+// סכמת תנועה עבור כל שחקן.
+// התנוחות מבוססות על הפעולה הנראית בפריים,
+// אך אינן שחזור מפרקים מדויק.
+
+function poseAt(track, t) {
+  let jump = 0;
+  let crouch = 0;
+  let arms = 0;
+  let lean = 0;
+  let dive = 0;
+  let swing = 0;
+
+  switch (track.role) {
+
+    case "server":
+      crouch =
+        0.34 * pulse(t, -0.25, 0.03, 0.50) +
+        0.23 * pulse(t, 0.53, 0.79, 1.02);
+
+      jump = jumpArc(t, 0.91, 1.59, 0.57);
+
+      arms = 0.95 * pulse(t, 0.78, 1.14, 1.46);
+      swing = pulse(t, 1.13, 1.31, 1.53);
+
+      lean = 0.45 * pulse(t, 1.28, 1.55, 1.92);
+
+      crouch += 0.40 * pulse(t, 3.06, 4.05, 4.58);
+      dive = 0.80 * pulse(t, 4.22, 4.74, 5.91);
+      break;
+
+    case "back":
+      crouch = 0.36 * pulse(t, 2.84, 4.12, 4.52);
+      dive = pulse(t, 4.24, 4.72, 7.33);
+
+      if (t >= 4.78 && t < 6.75) {
+        dive = Math.max(dive, 0.92);
+      }
+      break;
+
+    case "liberoRed":
+      crouch = t < 2.2
+        ? 0.29
+        : 0.28 * pulse(t, 3.02, 3.93, 4.63);
+
+      lean = t < 2.2 ? 0.38 : 0;
+      lean += 0.29 * pulse(t, 3.16, 3.87, 4.61);
+
+      crouch += 0.22 * pulse(t, 5.90, 6.21, 6.54);
+
+      arms = 0.35 * pulse(t, 6.06, 6.75, 7.50);
+      break;
+
+    case "blockFar":
+      crouch = 0.23 * pulse(t, 3.50, 3.86, 4.02);
+      jump = jumpArc(t, 3.91, 4.45, 0.57);
+      arms = 0.97 * pulse(t, 3.74, 4.10, 4.48);
+      break;
+
+    case "blockMiddle":
+      arms = t < 1.95 ? 0.85 : 0;
+      arms += 0.99 * pulse(t, 3.65, 4.14, 4.52);
+      crouch = 0.25 * pulse(t, 3.45, 3.88, 4.02);
+      jump = jumpArc(t, 3.96, 4.49, 0.61);
+      break;
+
+    case "frontNear":
+      arms = t < 1.97 ? 0.93 : 0;
+      crouch = 0.25 * pulse(t, 2.70, 3.85, 4.49);
+      break;
+
+    case "setter":
+      crouch = 0.20 * pulse(t, 3.05, 3.39, 3.55);
+      jump = jumpArc(t, 3.43, 4.13, 0.62);
+      arms = 0.99 * pulse(t, 3.25, 3.75, 4.13);
+      break;
+
+    case "receiver":
+      crouch = 0.28 * pulse(t, 1.08, 1.82, 2.09);
+      jump = jumpArc(t, 1.99, 2.57, 0.38);
+      arms = 0.92 * pulse(t, 1.80, 2.17, 2.56);
+
+      lean = 0.20 * pulse(t, 2.15, 2.42, 2.73);
+      crouch += 0.20 * pulse(t, 2.72, 3.41, 3.92);
+      break;
+
+    case "attacker":
+      crouch = 0.26 * pulse(t, 3.10, 3.66, 3.87);
+      jump = jumpArc(t, 3.79, 4.43, 0.65);
+      arms = 0.98 * pulse(t, 3.66, 4.06, 4.41);
+      break;
+
+    case "blueBack":
+      crouch = 0.30 * pulse(t, 1.14, 1.87, 2.38);
+      crouch += 0.24 * pulse(t, 2.75, 3.40, 4.02);
+      break;
+
+    case "liberoBlue":
+      crouch = 0.15 * pulse(t, 1.17, 1.94, 2.52);
+      break;
+
+    case "blueFar":
+      lean = 0.15 * pulse(t, 3.18, 3.94, 4.66);
+      break;
+  }
+
+  return {
+    jump,
+    crouch: clamp(crouch, 0, 0.45),
+    arms: clamp(arms, 0, 1),
+    lean,
+    dive,
+    swing
+  };
+}
+
+function updatePlayer(player, t, ballPos) {
+  const track = player.track;
+  const visible = inRanges(t, track.visible);
+
+  player.root.visible = visible;
+
+  if (!visible) {
+    return { visible: false, uncertain: false };
+  }
+
+  const uncertain = inRanges(t, track.uncertain);
+  const showUncertain = $("showUncertainty").checked;
+
+  // אם ביטלו הצגת מידע לא ודאי, הדמות מוסתרת.
+  if (uncertain && !showUncertain) {
+    player.root.visible = false;
+    return { visible: false, uncertain: true };
+  }
+
+  const pos = sampleTrack(track.points, t);
+  const before = sampleTrack(track.points, Math.max(0, t - 0.05));
+  const after = sampleTrack(track.points, t + 0.05);
+
+  player.root.position.set(pos.x, 0.04, pos.z);
+
+  const vx = (after.x - before.x) / 0.10;
+  const vz = (after.z - before.z) / 0.10;
+  const moveSpeed = Math.hypot(vx, vz);
+
+  let targetX = track.team === "red" ? 0.6 : -0.6;
+  let targetZ = pos.z;
+
+  if (ballPos && t < 4.47) {
+    targetX = ballPos.x;
+    targetZ = ballPos.z;
+  } else if (t >= 4.47 && moveSpeed > 0.35) {
+    targetX = pos.x + vx;
+    targetZ = pos.z + vz;
+  }
+
+  if (track.role === "server" && t < 1.7) {
+    targetX = 5;
+    targetZ = 0;
+  }
+
+  if (track.role === "liberoRed" && t > 4.47 && ballPos) {
+    targetX = ballPos.x;
+    targetZ = ballPos.z;
+  }
+
+  const dx = targetX - pos.x;
+  const dz = targetZ - pos.z;
+
+  const baseYaw = track.team === "red"
+    ? Math.PI / 2
+    : -Math.PI / 2;
+
+  player.body.rotation.y =
+    Math.hypot(dx, dz) > 0.25
+      ? Math.atan2(dx, dz)
+      : baseYaw;
+
+  const pose = poseAt(track, t);
+
+  const walk =
+    Math.sin(t * 14 + track.id.charCodeAt(1)) *
+    clamp(moveSpeed / 2.5, 0, 1);
+
+  player.body.position.y = pose.jump;
+
+  const bend = pose.crouch + pose.dive * 0.48;
+
+  // כיפוף ברכיים והנמכת מרכז הגוף
+  player.hips.position.y = -bend;
+
+  player.torso.rotation.x =
+    pose.lean +
+    pose.crouch * 0.85 +
+    pose.dive * 1.18;
+
+  player.hips.rotation.z = pose.dive * 0.16;
+
+  for (const part of player.legs) {
+    const side = part.side;
+
+    const stride = walk * 0.51 * side;
+    const kneel = pose.dive * 0.80;
+
+    part.leg.rotation.x =
+      -pose.crouch * 1.65 +
+      stride -
+      kneel;
+
+    part.leg.rotation.z =
+      side * (
+        0.10 +
+        pose.crouch * 0.40 +
+        pose.dive * 0.32
+      );
+
+    part.knee.rotation.x =
+      pose.crouch * 3.05 +
+      Math.max(0, -stride) * 0.57 +
+      kneel * 1.68 +
+      pose.jump * 0.62;
+
+    part.foot.rotation.x =
+      -part.knee.rotation.x * 0.42;
+  }
+
+  for (const part of player.arms) {
+    const side = part.side;
+
+    const armSwing =
+      walk * 0.40 * side * (1 - pose.arms);
+
+    let rotation =
+      -0.18 -
+      pose.arms * 2.78 +
+      armSwing -
+      pose.dive * 0.42;
+
+    if (track.role === "server" && side === 1) {
+      rotation += pose.swing * 1.35;
+    }
+
+    if (track.role === "liberoRed" && t > 6.05) {
+      rotation = -0.43 - pose.arms * 1.12;
+    }
+
+    part.arm.rotation.x = rotation;
+    part.arm.rotation.z =
+      side * (0.13 + pose.arms * 0.15 + pose.dive * 0.12);
+
+    part.elbow.rotation.x =
+      -0.21 -
+      (1 - pose.arms) * 0.20 -
+      pose.dive * 0.25;
+
+    if (track.role === "setter") {
+      part.elbow.rotation.x -= pose.arms * 0.34;
+    }
+  }
+
+  player.label.position.set(
+    0,
+    2.10 + pose.jump - bend - pose.dive * 0.4,
+    0
+  );
+
+  player.label.visible = $("showLabels").checked;
+  player.label.material.opacity = uncertain ? 0.52 : 1;
+
+  player.uncertainRing.visible = uncertain && showUncertain;
+
+  player.shadow.material.opacity =
+    (uncertain ? 0.11 : 0.23) *
+    (1 - pose.jump * 0.55);
+
+  player.materials.forEach(mat => {
+    const transparent = uncertain;
+    const opacity = uncertain ? 0.36 : 1;
+
+    if (mat.transparent !== transparent) {
+      mat.transparent = transparent;
+      mat.depthWrite = !transparent;
+      mat.needsUpdate = true;
+    }
+
+    mat.opacity = opacity;
+  });
+
+  return { visible: true, uncertain };
+}
+
+function updateBall(t) {
+  const p = ballPosition(t);
+
+  ball.visible = !!p;
+
+  const showProjection =
+    $("showBallShadow").checked && !!p;
+
+  ballShadow.visible = showProjection;
+  ballProjection.visible = showProjection;
+
+  if (p) {
+    ball.position.copy(p);
+
+    // סיבוב חזותי בלבד — כיוון הספין אינו נמדד.
+    ball.rotation.x = t * 5.5;
+    ball.rotation.z = t * 3.2;
+
+    ballShadow.position.set(p.x, 0.049, p.z);
+    ballShadow.scale.setScalar(1 + p.y * 0.065);
+    ballShadow.material.opacity = 0.35 / (1 + p.y * 0.27);
+
+    ballProjection.position.set(p.x, 0.051, p.z);
+  }
+
+  const showTrail = $("showTrail").checked;
+
+  for (const obj of trailObjects) {
+    obj.line.visible = showTrail && t >= obj.start;
+
+    let count = 0;
+    while (
+      count < obj.samples.length &&
+      obj.samples[count] <= t
+    ) {
+      count++;
+    }
+
+    obj.line.geometry.setDrawRange(0, count);
+  }
+
+  for (const item of trailDots) {
+    item.dot.visible = showTrail && t >= item.t;
+  }
+
+  landingRing.visible = showTrail && t >= 4.425;
+
+  if (landingRing.visible) {
+    const elapsed = t - 4.425;
+    landingRing.scale.setScalar(
+      1 + 0.28 * Math.sin(Math.min(elapsed, 0.6) * 5.2)
+    );
+  }
+
+  return p;
+}
+
+// שלבי המהלך לפי זמני הסרטון
+const phases = [
+  {
+    start: 0,
+    title: "הכנה להגשה",
+    detail: "המגיש האדום מתכונן מאחורי קו הבסיס"
+  },
+  {
+    start: 0.29,
+    title: "זריקת הכדור וריצת הגשה",
+    detail: "הכדור עולה והמגיש מתחיל בקפיצה"
+  },
+  {
+    start: 1.30,
+    title: "הגשה בקפיצה",
+    detail: "הכדור נע מהמגרש האדום לכיוון הכחולים"
+  },
+  {
+    start: 2.165,
+    title: "קבלת ההגשה",
+    detail: "השחקן הכחול מטפל בכדור מעל הראש"
+  },
+  {
+    start: 2.65,
+    title: "כדור גבוה לכיוון הרשת",
+    detail: "הכחולים נערכים למהלך ליד הרשת"
+  },
+  {
+    start: 3.43,
+    title: "קפיצה ליד הרשת",
+    detail: "השחקן הכחול הקדמי עולה לעבר הכדור"
+  },
+  {
+    start: 3.775,
+    title: "העברת הכדור לצד האדום",
+    detail: "הכדור עובר את הרשת בזמן ניסיון החסימה"
+  },
+  {
+    start: 4.02,
+    title: "ניסיון חסימה והגנה",
+    detail: "שחקני האדומים מנסים לעצור את הכדור היורד"
+  },
+  {
+    start: 4.425,
+    title: "נפילת הכדור",
+    detail: "הכדור פוגע ברצפה בצד האדום, סמוך לקו ההתקפה"
+  },
+  {
+    start: 4.75,
+    title: "סיום הנקודה",
+    detail: "הכדור קופץ והשחקנים מפסיקים את פעולת המשחק"
+  },
+  {
+    start: 5.65,
+    title: "איסוף הכדור",
+    detail: "הליברו בלבן מתקדם לעבר הכדור"
+  },
+  {
+    start: 6.45,
+    title: "התארגנות מחדש",
+    detail: "הכחולים מתכנסים והאדומים מתפזרים"
+  },
+  {
+    start: 7.69,
+    title: "סוף הקטע המצולם",
+    detail: "הכדור יצא מהאזור הנראה ולכן אינו מוצג"
+  }
+];
+
+function updateDisplay() {
+  const p = updateBall(time);
+
+  let visibleCount = 0;
+  let uncertainCount = 0;
+  let missingCount = 0;
+
+  for (const player of players) {
+    const state = updatePlayer(player, time, p);
+
+    if (state.visible) visibleCount++;
+    if (state.uncertain) uncertainCount++;
+    if (!inRanges(time, player.track.visible)) missingCount++;
+  }
+
+  let phase = phases[0];
+
+  for (const item of phases) {
+    if (time >= item.start) phase = item;
+  }
+
+  $("phaseText").textContent = phase.title;
+  $("phaseDetail").textContent = phase.detail;
+
+  $("timeText").textContent = time.toFixed(3) + " s";
+  $("frameText").textContent =
+    "Frame " + Math.floor(time * FPS + 0.0001);
+
+  $("seek").value = time;
+
+  const notices = [];
+
+  if (missingCount > 0) {
+    notices.push(
+      missingCount + " שחקנים מחוץ לתמונה או ללא מיקום זמין"
+    );
+  }
+
+  if (uncertainCount > 0) {
+    notices.push(
+      uncertainCount + " מיקומים בעלי ודאות נמוכה"
+    );
+  }
+
+  if (time >= 3.75 && time <= 4.22) {
+    notices.push("לא ניתן להכריע אם היה מגע נוסף בחסימה");
+  }
+
+  if (time >= 4.425 && time < 6.5) {
+    notices.push("גובה הקפיצות לאחר הפגיעה ברצפה משוער");
+  }
+
+  if (!p) {
+    notices.push("הכדור אינו נראה בבירור");
+  }
+
+  $("visibilityText").textContent = notices.length
+    ? "מידע חלקי: " + notices.join(" · ")
+    : "כל הדמויות המוצגות מבוססות על דגימות מהצילום; המיקומים משוערים.";
+}
+
+// זוויות מצלמה
+const cameraPresets = {
+  original: {
+    position: [-8.5, 10.5, 22.5],
+    target: [-0.8, 1.0, 0]
+  },
+
+  top: {
+    position: [0, 27, 0.01],
+    target: [0, 0, 0]
+  },
+
+  red: {
+    position: [-22, 7.7, 0],
+    target: [0, 1.1, 0]
+  },
+
+  blue: {
+    position: [22, 7.7, 0],
+    target: [0, 1.1, 0]
+  },
+
+  net: {
+    position: [-5.9, 5.7, 10.6],
+    target: [0, 1.5, 0]
+  },
+
+  side: {
+    position: [0, 7.6, 24],
+    target: [0, 1.2, 0]
+  }
+};
+
+function setCamera(name) {
+  const preset = cameraPresets[name];
+  if (!preset) return;
+
+  camera.position.set(...preset.position);
+  controls.target.set(...preset.target);
+
+  if ($("viewer").clientWidth < 650) {
+    const offset = camera.position.clone().sub(controls.target);
+
+    offset.multiplyScalar(
+      name === "net" ? 1.15 : 1.42
+    );
+
+    camera.position.copy(controls.target).add(offset);
+  }
+
+  camera.lookAt(controls.target);
+  controls.update();
+
+  document.querySelectorAll("[data-camera]").forEach(btn => {
+    btn.classList.toggle("active", btn.dataset.camera === name);
+  });
+}
+
+function resize() {
+  const width = $("viewer").clientWidth;
+  const height = $("viewer").clientHeight;
+
+  camera.aspect = width / Math.max(height, 1);
+  camera.updateProjectionMatrix();
+
+  renderer.setSize(width, height, false);
+}
+
+window.addEventListener("resize", resize);
+
+if (window.ResizeObserver) {
+  new ResizeObserver(resize).observe($("viewer"));
+}
+
+// בקרת הניגון
+function setPlaying(value) {
+  playing = value;
+  previousTimestamp = performance.now();
+
+  $("play").classList.toggle("active", playing);
+  $("pause").classList.toggle("active", !playing);
+}
+
+function jumpTo(t) {
+  time = clamp(t, 0, DURATION);
+  updateDisplay();
+}
+
+$("play").addEventListener("click", () => {
+  if (time >= DURATION - 0.001) time = 0;
+  setPlaying(true);
+});
+
+$("pause").addEventListener("click", () => {
+  setPlaying(false);
+});
+
+$("restart").addEventListener("click", () => {
+  setPlaying(false);
+  jumpTo(0);
+});
+
+$("prev").addEventListener("click", () => {
+  setPlaying(false);
+  jumpTo(time - FRAME);
+});
+
+$("next").addEventListener("click", () => {
+  setPlaying(false);
+  jumpTo(time + FRAME);
+});
+
+$("seek").addEventListener("input", event => {
+  setPlaying(false);
+  jumpTo(Number(event.target.value));
+});
+
+document.querySelectorAll("[data-speed]").forEach(button => {
+  button.addEventListener("click", () => {
+    speed = Number(button.dataset.speed);
+
+    document.querySelectorAll("[data-speed]").forEach(btn => {
+      btn.classList.toggle("active", btn === button);
+    });
+  });
+});
+
+document.querySelectorAll("[data-camera]").forEach(button => {
+  button.addEventListener("click", () => {
+    setCamera(button.dataset.camera);
+  });
+});
+
+[
+  "showTrail",
+  "showLabels",
+  "showUncertainty",
+  "showBallShadow"
+].forEach(id => {
+  $(id).addEventListener("change", updateDisplay);
+});
+
+window.addEventListener("keydown", event => {
+  if (
+    event.target.tagName === "INPUT" ||
+    event.target.tagName === "BUTTON"
+  ) return;
+
+  if (event.code === "Space") {
+    event.preventDefault();
+
+    if (!playing && time >= DURATION - 0.001) {
+      time = 0;
+    }
+
+    setPlaying(!playing);
+  }
+
+  if (event.key === "ArrowRight") {
+    event.preventDefault();
+    setPlaying(false);
+    jumpTo(time + FRAME);
+  }
+
+  if (event.key === "ArrowLeft") {
+    event.preventDefault();
+    setPlaying(false);
+    jumpTo(time - FRAME);
+  }
+
+  if (event.key === "Home") {
+    event.preventDefault();
+    setPlaying(false);
+    jumpTo(0);
+  }
+});
+
+// מניעת קפיצה בזמן בחזרה ללשונית
+document.addEventListener("visibilitychange", () => {
+  previousTimestamp = performance.now();
+});
+
+function animate(timestamp) {
+  requestAnimationFrame(animate);
+
+  const delta = Math.min(
+    Math.max(0, (timestamp - previousTimestamp) / 1000),
+    0.12
+  );
+
+  previousTimestamp = timestamp;
+
+  if (playing && !document.hidden) {
+    time += delta * speed;
+
+    if (time >= DURATION) {
+      if ($("loop").checked) {
+        time = time % DURATION;
+      } else {
+        time = DURATION;
+        setPlaying(false);
+      }
+    }
+
+    updateDisplay();
+  }
+
+  controls.update();
+  renderer.render(scene, camera);
+}
+
+resize();
+setCamera("original");
+setPlaying(false);
+updateDisplay();
+requestAnimationFrame(animate);
+
+})();
+</script>
+
+</body>
+</html>
