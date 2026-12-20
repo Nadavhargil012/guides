@@ -1,0 +1,317 @@
+<!doctype html>
+<html lang="he" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>סרטון שלם עם שחקנים שלא קיימים</title><meta name="description" content="מדריך קצר בעברית: איך יוצרים סרטון של 45 שניות עם דמויות וקולות שנוצרו ב-AI. כולל פרומפטים להעתקה.">
+<meta property="og:title" content="סרטון שלם עם שחקנים שלא קיימים · המדריך של נדב"><meta property="og:description" content="מדריך קצר בעברית: איך יוצרים סרטון של 45 שניות עם דמויות וקולות שנוצרו ב-AI. כולל פרומפטים להעתקה.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;700;800;900&display=swap">
+<style>
+/* סגנון אפל - הבסיס הקבוע של המסמכים והמדריכים (נדב, 9.12.2026). הצבע העיקרי: סגול #8B3DFF.
+   גיוון בין קטעים רק בגווני סגול: סגול, סגול-כחלחל, סגול-ורדרד, סגול עמוק. ההילה של הכותרת ממשיכה לאורך כל הדף (שכבה קבועה מאחור). */
+:root{--pu:#8B3DFF;--pu-soft:#F3ECFF;--bl:#5B4BFF;--bl-soft:#ECEBFF;--or:#B03DE0;--or-soft:#F7EAFD;--gn:#6A2BD9;--gn-soft:#EEE6FB;
+--ink:#1D1D1F;--mut:#6E6E73;--bg:#FFFFFF;--gr:#F5F5F7;--line:#E5E5EA}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body::before,body::after{content:"";position:fixed;z-index:-1;border-radius:50%;filter:blur(80px);opacity:.45;pointer-events:none}
+body::before{width:420px;height:420px;background:#C9A8FF;top:-140px;right:-140px}
+body::after{width:380px;height:380px;background:#B9B4FF;bottom:-160px;left:-140px}
+body{margin:0;background:#FBF8FF;color:var(--ink);font-family:Heebo,-apple-system,"SF Pro Display",Arial,sans-serif;font-size:18px;line-height:1.65;-webkit-font-smoothing:antialiased}
+.wrap{max-width:600px;margin:0 auto;padding:0 max(22px,env(safe-area-inset-right)) 0 max(22px,env(safe-area-inset-left))}
+section{padding:56px 0}
+p{margin:0 0 14px}
+b{font-weight:800}
+.ltr{direction:ltr;unicode-bidi:isolate}
+.note{font-size:15px;color:var(--mut)}
+
+/* פתיחה */
+.hero{position:relative;overflow:hidden;background:transparent;padding:60px 0 54px;text-align:center}
+.hero .wrap{position:relative}
+.tag{display:inline-block;font-weight:700;font-size:14px;color:var(--pu);background:#fff;border-radius:999px;padding:6px 16px;margin-bottom:22px;box-shadow:0 4px 16px rgba(139,61,255,.15)}
+h1{margin:0;font-size:clamp(42px,11vw,64px);font-weight:900;line-height:1.08;letter-spacing:-.5px}
+h1 .b{background:linear-gradient(90deg,#8B3DFF,#C04BFF);-webkit-background-clip:text;background-clip:text;color:transparent}
+.lead{font-size:20px;color:#3A3A3C;max-width:30em;margin:22px auto 0}
+.tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:30px}
+.tile{background:#fff;border-radius:18px;padding:14px 6px 12px;box-shadow:0 6px 22px rgba(0,0,0,.06);font-size:14px;font-weight:700;line-height:1.3}
+.tile i{display:block;font-style:normal;width:38px;height:38px;border-radius:12px;margin:0 auto 8px;display:grid;place-items:center;font-size:19px;color:#fff}
+
+/* כותרות קטעים */
+.eyebrow{display:inline-block;font-size:14px;font-weight:800;letter-spacing:.3px;border-radius:999px;padding:4px 12px;margin-bottom:12px}
+h2{margin:0 0 14px;font-size:clamp(30px,8vw,40px);font-weight:900;line-height:1.15;letter-spacing:-.3px}
+.sub{font-size:18px;color:#3A3A3C;margin-bottom:26px}
+
+/* כרטיסי בקשה - כל אחד בצבע משלו */
+.card{border-radius:26px;padding:22px 20px 18px;margin:0 0 22px}
+.card h3{margin:0 0 4px;font-size:23px;font-weight:900;line-height:1.25}
+.card .why{font-size:16px;color:#3A3A3C;margin-bottom:12px}
+.c-pu{background:var(--pu-soft)} .c-pu .copy{background:var(--pu)}
+.c-bl{background:var(--bl-soft)} .c-bl .copy{background:var(--bl)}
+.c-or{background:var(--or-soft)} .c-or .copy{background:var(--or)}
+.c-gn{background:var(--gn-soft)} .c-gn .copy{background:var(--gn)}
+
+/* תמונות: תמיד שלמות */
+.pair{display:flex;gap:10px;margin:12px 0;justify-content:center;align-items:flex-start}
+.pair figure{position:relative;margin:0;flex:1 1 0;min-width:0}
+.pair img{width:100%;height:auto;border-radius:16px;display:block;box-shadow:0 8px 24px rgba(0,0,0,.10)}
+.pair figure:only-child{flex:0 1 auto}
+.pair figure:only-child img{width:auto;max-width:100%;max-height:70vh}
+.pill{position:absolute;top:10px;right:10px;background:rgba(255,255,255,.92);color:var(--ink);font-size:13px;font-weight:800;border-radius:999px;padding:3px 11px}
+.pill.after{background:var(--pu);color:#fff}
+
+/* בקשה להעתקה */
+.code{position:relative;direction:rtl;text-align:right;font-family:Heebo,-apple-system,Arial,sans-serif;font-size:16px;background:#fff;color:var(--ink);border-radius:16px;padding:46px 16px 16px;margin:12px 0 6px;white-space:pre-wrap;box-shadow:0 2px 10px rgba(0,0,0,.04)}
+.copy{position:absolute;top:10px;left:10px;font-family:Heebo,sans-serif;font-weight:700;font-size:13px;background:var(--pu);color:#fff;border:0;border-radius:999px;padding:6px 14px;cursor:pointer}
+
+/* ארבעת הכלים */
+.tools{background:transparent}
+.tool{background:#fff;border-radius:24px;padding:20px 18px 16px;margin:0 0 16px;box-shadow:0 6px 26px rgba(0,0,0,.05)}
+.tool .head{display:flex;align-items:center;gap:12px;margin-bottom:6px}
+.tool .head i{font-style:normal;width:40px;height:40px;border-radius:12px;display:grid;place-items:center;color:#fff;font-weight:900;font-size:18px;flex:none}
+.tool h3{margin:0;font-size:21px;font-weight:900}
+.tool p{font-size:16.5px;color:#3A3A3C;margin:0 0 4px}
+.quote{display:inline;background:var(--pu-soft);border-radius:8px;padding:2px 7px;font-weight:700;color:var(--ink);-webkit-box-decoration-break:clone;box-decoration-break:clone;line-height:2}
+
+/* סוף */
+.cta{display:block;text-align:center;background:linear-gradient(90deg,#8B3DFF,#B04BFF);color:#fff;font-weight:800;font-size:clamp(16px,4.7vw,20px);text-decoration:none;padding:17px 10px;border-radius:999px;box-shadow:0 12px 30px rgba(139,61,255,.35);transition:transform .15s}
+.cta:active{transform:scale(.98)}
+.tipbox{background:#fff;border-radius:20px;padding:16px 18px;margin:8px 0 26px;font-size:16.5px;border-right:5px solid var(--pu)}
+footer{padding:28px 0 calc(28px + env(safe-area-inset-bottom));font-size:13px;color:var(--mut);background:rgba(255,255,255,.6);border-top:1px solid var(--line)}
+
+/* ההדמיה החיה */
+.live{position:relative;border-radius:22px;overflow:hidden;background:#07111d;box-shadow:0 10px 34px rgba(60,20,120,.22)}
+.live img{width:100%;display:block}
+.live button{position:absolute;inset:0;width:100%;border:0;background:rgba(18,8,40,.38);cursor:pointer;font-family:inherit;display:grid;place-items:center}
+.live button span{background:#fff;color:var(--pu);font-weight:900;font-size:19px;border-radius:999px;padding:13px 26px;box-shadow:0 10px 30px rgba(0,0,0,.3)}
+.live iframe{display:block;width:100%;height:min(760px,86vh);border:0}
+.film{display:block;width:min(100%,330px);margin:14px auto 0;border-radius:22px;box-shadow:0 10px 34px rgba(60,20,120,.22)}
+ul{margin:0;padding:0 20px 0 0}li{margin:0 0 8px}
+.tiles.t3{grid-template-columns:repeat(3,1fr)}
+button:focus-visible,a:focus-visible{outline:3px solid #5B4BFF;outline-offset:3px}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.cta{transition:none}}
+.code.en{direction:ltr;text-align:left;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:13.5px;line-height:1.55}
+.code.en .copy{left:auto;right:10px}
+.film{width:min(100%,340px)}
+.code.long{max-height:340px;overflow:auto;overscroll-behavior:contain}
+.box{position:relative}.box .copy{z-index:2}
+.dl{display:block;text-align:center;font-weight:800;font-size:15px;color:var(--pu);background:#fff;border-radius:999px;padding:9px 8px;margin-top:10px;text-decoration:none;box-shadow:0 4px 14px rgba(139,61,255,.15)}
+.sheet{margin:0 0 20px}.sheet img{width:100%;height:auto;display:block;border-radius:16px;box-shadow:0 8px 24px rgba(0,0,0,.10)}
+.sheet figcaption{font-weight:800;margin:0 0 8px}
+.say{background:#fff;border-radius:14px;padding:10px 14px;margin:8px 0;font-size:16px}
+</style></head><body><header class="hero"><div class="wrap">
+<span class="tag">המדריך לתוכן · מתנה ממני</span>
+<h1>סרטון שלם<br><span class="b">עם שחקנים<br>שלא קיימים</span></h1>
+<p class="lead">בוריס וסלבה לא קיימים. גם הרחוב, הספה והפסנתר לא. כתבתי סיפור קצר, יצרתי דמויות וקולות, והכנסתי הכול לפרומפט אחד. הנה כל השלבים, כולל הפרומפטים להעתקה.</p>
+<div class="tiles">
+<div class="tile"><i style="background:var(--pu)">1</i>סיפור</div><div class="tile"><i style="background:var(--bl)">2</i>רפרנס</div>
+<div class="tile"><i style="background:var(--or)">3</i>קולות</div><div class="tile"><i style="background:var(--gn)">4</i>פרומפט</div></div>
+</div></header>
+
+<section style="padding-top:0"><div class="wrap">
+<span class="eyebrow" style="background:var(--pu-soft);color:var(--pu)">ככה זה יצא</span>
+<h2>הסרטון המלא</h2>
+<video class="film" src="img/reel.mp4" poster="img/reel.jpg" controls playsinline preload="none"></video>
+</div></section>
+
+<section style="padding-top:0"><div class="wrap">
+<span class="eyebrow" style="background:var(--pu-soft);color:var(--pu)">שלב ראשון</span>
+<h2>כותבים סיפור קצר</h2>
+<p class="sub">המודל מייצר עד 45 שניות בפעם אחת. זה מספיק לסיפור עם התחלה, אמצע וסוף.</p><div class="tool"><p><b>מתחילים מהסוף.</b> קודם מחליטים מה הבדיחה האחרונה, ואז כותבים את הדרך אליה.</p></div><div class="tool"><p><b>לכל דמות תכונה אחת ברורה.</b> בוריס תמיד רגוע ושותה תה. סלבה תמיד לחוץ ועושה את כל העבודה.</p></div><div class="tool"><p><b>משפטים קצרים.</b> עד שש או שבע מילים. אצלי יש עשרה משפטים ב-45 שניות, ובין המשפטים רואים דברים קורים.</p></div>
+</div></section>
+
+<section style="padding-top:0"><div class="wrap">
+<span class="eyebrow" style="background:var(--bl-soft);color:var(--bl)">שלב שני</span>
+<h2>מכינים רפרנס</h2>
+<p class="sub">רפרנס הוא תמונה אחת שמראה למודל מי הדמות: מאחור, מלפנים, והפנים מקרוב. ככה היא נשארת אותו אדם לאורך כל הסרטון.</p><figure class="sheet"><figcaption>דוגמה: הרפרנס שלי</figcaption><img src="img/nadav.jpg" alt="הרפרנס שלי: מאחור, מלפנים, ופנים מקרוב"></figure><div class="tool"><p><b>בוחרים שתיים או שלוש תמונות שלכם.</b> פנים מלפנים, צד, וגוף מלא. אור יום, בלי פילטרים ובלי משקפי שמש.</p></div><p>מעלים אותן ל-ChatGPT ומדביקים את הפרומפט הזה. מחליפים רק את הבגדים שבסוגריים:</p><div class="card c-bl"><div class="box"><button class="copy" type="button" data-t="UPLOADED FILES
+Photos of me. Use them as the only source for my face, hair, skin and body.
+
+TASK
+Create one wide 16:9 character reference sheet of me, with three panels side by side on a plain grey studio background:
+Left panel: full body from behind, from head to shoes.
+Middle panel: full body from the front, from head to shoes, arms relaxed at the sides, empty hands.
+Right panel: close-up of the face from the front, looking straight into the camera, mouth closed, neutral expression.
+
+OUTFIT, identical in all three panels
+[A plain black t-shirt, blue jeans, black boots]
+
+KEEP ME REAL
+Exactly the same face as in my photos: same age, same eyes, nose and mouth, same hair and hairline, same beard, same skin tone, and every mole and mark in the same place. Same body shape. Do not beautify, slim, de-age or smooth my skin.
+
+STYLE
+Photorealistic studio photo, soft even light, the same in all three panels, sharp focus, real skin texture, natural colors, highest resolution available.
+
+DO NOT ADD
+No text, no logos, no watermark, no props, no other people.">העתקה</button><div class="code en long" tabindex="0" style="margin:0">UPLOADED FILES
+Photos of me. Use them as the only source for my face, hair, skin and body.
+
+TASK
+Create one wide 16:9 character reference sheet of me, with three panels side by side on a plain grey studio background:
+Left panel: full body from behind, from head to shoes.
+Middle panel: full body from the front, from head to shoes, arms relaxed at the sides, empty hands.
+Right panel: close-up of the face from the front, looking straight into the camera, mouth closed, neutral expression.
+
+OUTFIT, identical in all three panels
+[A plain black t-shirt, blue jeans, black boots]
+
+KEEP ME REAL
+Exactly the same face as in my photos: same age, same eyes, nose and mouth, same hair and hairline, same beard, same skin tone, and every mole and mark in the same place. Same body shape. Do not beautify, slim, de-age or smooth my skin.
+
+STYLE
+Photorealistic studio photo, soft even light, the same in all three panels, sharp focus, real skin texture, natural colors, highest resolution available.
+
+DO NOT ADD
+No text, no logos, no watermark, no props, no other people.</div></div></div><div class="tipbox"><b>בודקים לפני שממשיכים:</b> הפנים באמת שלכם? הפה סגור? אותם בגדים בשלושת החלקים? אם לא, מייצרים שוב. טעות ברפרנס תחזור בכל הסרטון.</div><div class="tool"><p><b>דמות שלא קיימת:</b> אותו סידור של שלושה חלקים, רק שבמקום תמונות כותבים תיאור: גיל, מבנה גוף, פנים, שיער ובגדים. ככל שמפרטים יותר, הדמות יוצאת מיוחדת יותר. אדם אמיתי אחר, רק אם הוא הסכים.</p></div><div class="tool"><p><b>מקום:</b> מכינים גם תמונה אחת לכל מקום שבו הסרטון קורה.</p></div>
+</div></section>
+
+<section style="padding-top:0"><div class="wrap">
+<span class="eyebrow" style="background:var(--or-soft);color:var(--or)">שלב שלישי</span>
+<h2>מקליטים את הקולות</h2>
+<p class="sub">כל משפט הוא קובץ נפרד. אני עשיתי את זה ב-ElevenLabs.</p><div class="tool"><p><b>הקולות שלי:</b> בוריס הוא <span class="quote ltr">Maxim</span> וסלבה הוא <span class="quote ltr">Anton</span>, שניהם מספריית הקולות. לעצמי השתמשתי בשיבוט של הקול שלי.</p></div><div class="tool"><p><b>הגדרות:</b> מודל <span class="quote ltr">Eleven v3</span>. אצל בוריס ה-Stability על 100%, כדי שיישמע אותו דבר בכל משפט. אצל סלבה על 50%, כדי שיהיה יותר רגש.</p></div><div class="tool"><p><b>לפחות שתי שניות לכל קובץ,</b> ועד עשרה קבצים. משפט קצר מדי? מוסיפים שקט בסוף.</p></div><div class="card c-or"><h3>איך יוצא מבטא רוסי בעברית</h3><p class="why">כותבים את המילים העבריות באותיות אנגליות, ולא בוחרים שפה. בהתחלה כותבים את האופי בסוגריים מרובעים:</p><div class="code en"><button class="copy" type="button">העתקה</button>[calm, deadpan] Khaserim rak lakokhot. Az asinu tokhen.</div><div class="code en"><button class="copy" type="button">העתקה</button>[strong Russian accent, stressed] Nu, esrim shana! Shum davarr lo nishbarr.</div><p class="why" style="margin:10px 0 0">לא להגזים עם הכתיב. כשעיוותתי יותר מדי את המילה "עשרים", כבר לא הבינו אותה.</p></div>
+</div></section>
+
+<section style="padding-top:0"><div class="wrap">
+<span class="eyebrow" style="background:var(--gn-soft);color:var(--gn)">שלב רביעי</span>
+<h2>פרומפט אחד לכל הסרטון</h2>
+<p class="sub">בהיגספילד בוחרים את המודל <span class="quote ltr">Happy Wan</span>, ומעלים את התמונות ואת ההקלטות כקבצי ייחוס.</p><div class="tool"><p><b>הגדרות:</b> 45 שניות, 9:16, <span class="ltr">1080p</span>, וסאונד דלוק.</p></div><p>זה הפרומפט שלי, מילה במילה:</p><div class="card c-gn"><div class="box"><button class="copy" type="button" data-t="UPLOADED FILES
+@IMAGE1 = NADAV. @IMAGE2 = BORIS. @IMAGE3 = SLAVA. Identity reference sheets: use them only for who the person is and what they wear. Never show the sheets, their panels or their grey background.
+@IMAGE4 = THE SOFA and THE STREET. @IMAGE5 = THE INTERVIEW: the place, the chairs, the seating order and the frontal camera position.
+@AUDIO1 = BORIS. @AUDIO2 = SLAVA. @AUDIO3 = BORIS. @AUDIO4 = SLAVA. @AUDIO5 = one conversation, in this order: NADAV, then BORIS, then SLAVA. @AUDIO6 = NADAV. @AUDIO7 = SLAVA. @AUDIO8 = BORIS. @AUDIO9 = NADAV. @AUDIO10 = SLAVA.
+Use each audio file once, only in the shot that names it, at its original speed and with its original voice. Do not speed up, shorten or re-perform any line.
+
+SCENE CONTEXT
+A complete 45-second realistic mockumentary comedy about two Russian-Israeli furniture movers who are brilliant at moving and hopeless at filming content for their business. NADAV makes them a video, and then their first customer calls. The men are always completely serious.
+
+ACTIVE REFERENCES
+NADAV = exactly the man from @IMAGE1, moles exactly where they appear there, plain black t-shirt, black trousers, a paper coffee cup in his hand.
+BORIS = exactly the man from @IMAGE2: huge, black t-shirt, gold chain, leather lifting belt, blue work trousers. His moustache is thick, straight and short-trimmed, it ends at the corners of his mouth, with no curled or pointed tips. A small plaster on his forehead only in the interview. Drinks tea from a small glass that never spills. Slow and deadpan.
+SLAVA = exactly the man from @IMAGE3: thin, cropped blond hair, striped sailor undershirt, dark-red tracksuit trousers, black waist pouch, white sneakers, one gold tooth visible only when he speaks. Sweating, always in a hurry.
+THE SOFA = the worn brown three-seat sofa from @IMAGE4. It has no wheels, its wooden legs scrape the asphalt.
+THE STREET = the street from @IMAGE4: quiet, sloping, old apartment buildings, parked cars at the sides, no moving traffic.
+THE INTERVIEW = the open ground floor of an old apartment building in Holon from @IMAGE5: bare concrete columns, an inner staircase behind, white plastic chairs. Boris sits on the left, Slava on the right, both face the camera directly. They speak to an interviewer who sits right beside the lens and is never seen or heard.
+Never mix faces, clothes or voices between people.
+
+VOICE AND INTONATION
+All lines are in Hebrew. BORIS and SLAVA speak Hebrew with a heavy Russian accent: keep the accent exactly as in their audio files. BORIS: deep, slow, deadpan. SLAVA: fast, stressed. NADAV: native Israeli, bright, relaxed.
+
+SHOTS AND DIALOGUE (total length 45 seconds)
+SHOT 1 [0.0s to 5.0s], THE STREET, one continuous take, no cut. Starts as a close-up of Boris sitting calmly on the sofa with his glass of tea. He says to the lens @AUDIO1: &quot;בוריס וסלבה. הובלות. הכול בשליטה.&quot; The camera pulls back smoothly and reveals Slava behind the sofa, pushing it down the road with all his strength: body bent almost flat, arms locked straight, sneakers slipping on the asphalt, neck tense, face red and wet, panting loudly. The sofa legs scrape and jerk over the asphalt during the whole shot. At the end the sofa passes the camera and leaves the frame. A loud crash is heard off screen.
+SHOT 2 [5.0s to 8.2s], THE INTERVIEW, frontal medium two-shot. Slava leans forward and says proudly @AUDIO2: &quot;נו, עשרים שנה! שום דבר לא נשבר.&quot; Boris does not move. At the end a fast zoom to the plaster on Boris&#x27;s forehead.
+SHOT 3A [8.2s to 8.9s], camera on the floor of an apartment: a large empty vase hits the tiles and shatters into dry pieces beside Slava&#x27;s white sneakers. No liquid. No speech.
+SHOT 3B [8.9s to 9.6s], from high above a stairwell: the sofa is stuck diagonally in a doorway, Slava&#x27;s legs kick underneath it. No speech.
+SHOT 3C [9.6s to 10.3s], close-up of Boris wrapped in bubble wrap up to the neck, calmly sipping tea. One bubble pops. No speech.
+SHOT 4 [10.3s to 13.9s], THE INTERVIEW, frontal, closer on Boris. He says very seriously @AUDIO3: &quot;חסרים רק לקוחות. אז עשינו תוכן.&quot;
+SHOT 5 [13.9s to 15.4s], living room: Slava dances stiffly with a tall floor lamp, the camera swings to Boris, who films him with the phone held the wrong way round, its lens pointing at his own face. No speech.
+SHOT 6 [15.4s to 20.2s], THE INTERVIEW, frontal, closer on Slava. He throws up his hands and complains @AUDIO4: &quot;שלוש שעות צילמנו! יצא רק השפם. השפם שלו!&quot; On the last words he points at Boris, and the camera makes a short pan to a close-up of Boris&#x27;s thick, straight, short-trimmed moustache. Boris does not react.
+SHOT 7 [20.2s to 28.7s], THE INTERVIEW, frontal wide two-shot with one empty plastic chair between them. Nadav walks in from the left with a coffee and a closed laptop. In the same instant that he enters, Boris and Slava both turn their heads to him together and follow him with their eyes. He starts the conversation @AUDIO5 at 21.1s, while he sits down between them. Nadav asks: &quot;מה אתם עושים הכי טוב?&quot; Boris answers: &quot;אני סוחב פסנתר על הגב. לבד.&quot; Slava raises his hand and adds proudly: &quot;ואני מנגן!&quot;
+SHOT 8 [28.7s to 30.4s], THE INTERVIEW, close on Nadav, calm, the laptop now open on his knees. Behind him Boris and Slava lean in from both sides to see the screen. He says with a small smile @AUDIO6: &quot;אז זה הסרטון.&quot;
+SHOT 9A [30.4s to 33.0s], the camera moves into the laptop screen and the screen becomes the scene itself: low angle, slow motion, golden light, THE STREET. Boris walks like a hero with a black upright piano on his back, and Slava sits on top of the piano and plays it with great passion, his fingers on the keys. No speech.
+SHOT 9B [33.0s to 34.8s], hard cut, close two-shot of Boris and Slava lit by the laptop, mouths half open. Slava whispers @AUDIO7: &quot;מי הגברים האלה?&quot;
+SHOT 10 [34.8s to 37.3s], an apartment doorway at the top of a staircase, camera in front of them. Boris and Slava carry the sofa through the doorway. A phone rings loudly. Both freeze and look at each other with wide eyes. Slava shouts with joy, in the same voice as @AUDIO2, one word: &quot;לקוח!&quot; In the same moment both let go of the sofa, it drops out of the bottom of the frame with a heavy crash. Nobody is under it.
+SHOT 11A [37.3s to 39.9s], THE INTERVIEW, frontal two-shot. Boris slowly turns his eyes into the lens, frowns and says @AUDIO8: &quot;רגע, ומי מצלם אותנו?&quot; Slava looks into the lens too.
+SHOT 11B [39.9s to 41.1s], same frontal frame. Nadav leans in from the left with his coffee and says into the lens @AUDIO9: &quot;אף אחד.&quot;
+SHOT 11C [41.1s to 41.8s], a fast 180-degree whip pan to the place where the camera crew should stand: it is completely empty. No speech.
+SHOT 11D [41.8s to 45.0s], hard cut to THE STREET, wide frontal shot. Boris sits calmly on the sofa with his tea, and the sofa slides down the road by itself. Slava sprints behind it with both arms stretched out, almost catches the backrest, misses, and shouts @AUDIO10: &quot;בוריס! הלקוח בצד השני!&quot; Boris does not turn around. End.
+
+CAMERA
+Interview shots: real documentary camera on a tripod in front of them, eye level, straight on, centered, symmetrical, never from the side. Action shots: smooth, precise moves. Hard cuts only at the listed times. Every speaking face is sharp and fully visible.
+
+LIGHTING
+Natural late-afternoon daylight, soft shade under the building, neutral color grade, natural skin color. Only shot 9A has exaggerated golden hero light.
+
+SOUND
+In shots 1 and 11D the sofa is heard clearly the whole time: heavy wooden legs scraping and dragging over asphalt, Slava&#x27;s panting and steps. Crash, breaking vase, bubble pop, phone ring. Only in shot 9A a few notes of the piano that Slava plays. In the interview: quiet neighborhood ambience, a plastic chair creaking. No background music, no singing.
+
+STYLE
+Photoreal live-action documentary, natural skin texture, vertical 9:16.
+
+POSITIVE LOCKS
+Same faces, clothes, moustache, chairs and building in every interview shot. Boris is always on the left and Slava on the right. The plaster is the same small plaster in every interview shot. Only the named person&#x27;s mouth moves during a line, all other mouths stay closed. Every line is heard once, in this order. Two hands with five fingers each. No background music.
+
+NEGATIVES
+No children, no side-angle interview, no sofa in the interview, no curled or pointed moustache, no subtitles, no on-screen text, no logos, no extra words, no swapped voices, no native Israeli accent for Boris or Slava, no face blending, no blood, no injury, no camera crew visible, no cartoon look.">העתקה</button><div class="code en long" tabindex="0" style="margin:0">UPLOADED FILES
+@IMAGE1 = NADAV. @IMAGE2 = BORIS. @IMAGE3 = SLAVA. Identity reference sheets: use them only for who the person is and what they wear. Never show the sheets, their panels or their grey background.
+@IMAGE4 = THE SOFA and THE STREET. @IMAGE5 = THE INTERVIEW: the place, the chairs, the seating order and the frontal camera position.
+@AUDIO1 = BORIS. @AUDIO2 = SLAVA. @AUDIO3 = BORIS. @AUDIO4 = SLAVA. @AUDIO5 = one conversation, in this order: NADAV, then BORIS, then SLAVA. @AUDIO6 = NADAV. @AUDIO7 = SLAVA. @AUDIO8 = BORIS. @AUDIO9 = NADAV. @AUDIO10 = SLAVA.
+Use each audio file once, only in the shot that names it, at its original speed and with its original voice. Do not speed up, shorten or re-perform any line.
+
+SCENE CONTEXT
+A complete 45-second realistic mockumentary comedy about two Russian-Israeli furniture movers who are brilliant at moving and hopeless at filming content for their business. NADAV makes them a video, and then their first customer calls. The men are always completely serious.
+
+ACTIVE REFERENCES
+NADAV = exactly the man from @IMAGE1, moles exactly where they appear there, plain black t-shirt, black trousers, a paper coffee cup in his hand.
+BORIS = exactly the man from @IMAGE2: huge, black t-shirt, gold chain, leather lifting belt, blue work trousers. His moustache is thick, straight and short-trimmed, it ends at the corners of his mouth, with no curled or pointed tips. A small plaster on his forehead only in the interview. Drinks tea from a small glass that never spills. Slow and deadpan.
+SLAVA = exactly the man from @IMAGE3: thin, cropped blond hair, striped sailor undershirt, dark-red tracksuit trousers, black waist pouch, white sneakers, one gold tooth visible only when he speaks. Sweating, always in a hurry.
+THE SOFA = the worn brown three-seat sofa from @IMAGE4. It has no wheels, its wooden legs scrape the asphalt.
+THE STREET = the street from @IMAGE4: quiet, sloping, old apartment buildings, parked cars at the sides, no moving traffic.
+THE INTERVIEW = the open ground floor of an old apartment building in Holon from @IMAGE5: bare concrete columns, an inner staircase behind, white plastic chairs. Boris sits on the left, Slava on the right, both face the camera directly. They speak to an interviewer who sits right beside the lens and is never seen or heard.
+Never mix faces, clothes or voices between people.
+
+VOICE AND INTONATION
+All lines are in Hebrew. BORIS and SLAVA speak Hebrew with a heavy Russian accent: keep the accent exactly as in their audio files. BORIS: deep, slow, deadpan. SLAVA: fast, stressed. NADAV: native Israeli, bright, relaxed.
+
+SHOTS AND DIALOGUE (total length 45 seconds)
+SHOT 1 [0.0s to 5.0s], THE STREET, one continuous take, no cut. Starts as a close-up of Boris sitting calmly on the sofa with his glass of tea. He says to the lens @AUDIO1: &quot;בוריס וסלבה. הובלות. הכול בשליטה.&quot; The camera pulls back smoothly and reveals Slava behind the sofa, pushing it down the road with all his strength: body bent almost flat, arms locked straight, sneakers slipping on the asphalt, neck tense, face red and wet, panting loudly. The sofa legs scrape and jerk over the asphalt during the whole shot. At the end the sofa passes the camera and leaves the frame. A loud crash is heard off screen.
+SHOT 2 [5.0s to 8.2s], THE INTERVIEW, frontal medium two-shot. Slava leans forward and says proudly @AUDIO2: &quot;נו, עשרים שנה! שום דבר לא נשבר.&quot; Boris does not move. At the end a fast zoom to the plaster on Boris&#x27;s forehead.
+SHOT 3A [8.2s to 8.9s], camera on the floor of an apartment: a large empty vase hits the tiles and shatters into dry pieces beside Slava&#x27;s white sneakers. No liquid. No speech.
+SHOT 3B [8.9s to 9.6s], from high above a stairwell: the sofa is stuck diagonally in a doorway, Slava&#x27;s legs kick underneath it. No speech.
+SHOT 3C [9.6s to 10.3s], close-up of Boris wrapped in bubble wrap up to the neck, calmly sipping tea. One bubble pops. No speech.
+SHOT 4 [10.3s to 13.9s], THE INTERVIEW, frontal, closer on Boris. He says very seriously @AUDIO3: &quot;חסרים רק לקוחות. אז עשינו תוכן.&quot;
+SHOT 5 [13.9s to 15.4s], living room: Slava dances stiffly with a tall floor lamp, the camera swings to Boris, who films him with the phone held the wrong way round, its lens pointing at his own face. No speech.
+SHOT 6 [15.4s to 20.2s], THE INTERVIEW, frontal, closer on Slava. He throws up his hands and complains @AUDIO4: &quot;שלוש שעות צילמנו! יצא רק השפם. השפם שלו!&quot; On the last words he points at Boris, and the camera makes a short pan to a close-up of Boris&#x27;s thick, straight, short-trimmed moustache. Boris does not react.
+SHOT 7 [20.2s to 28.7s], THE INTERVIEW, frontal wide two-shot with one empty plastic chair between them. Nadav walks in from the left with a coffee and a closed laptop. In the same instant that he enters, Boris and Slava both turn their heads to him together and follow him with their eyes. He starts the conversation @AUDIO5 at 21.1s, while he sits down between them. Nadav asks: &quot;מה אתם עושים הכי טוב?&quot; Boris answers: &quot;אני סוחב פסנתר על הגב. לבד.&quot; Slava raises his hand and adds proudly: &quot;ואני מנגן!&quot;
+SHOT 8 [28.7s to 30.4s], THE INTERVIEW, close on Nadav, calm, the laptop now open on his knees. Behind him Boris and Slava lean in from both sides to see the screen. He says with a small smile @AUDIO6: &quot;אז זה הסרטון.&quot;
+SHOT 9A [30.4s to 33.0s], the camera moves into the laptop screen and the screen becomes the scene itself: low angle, slow motion, golden light, THE STREET. Boris walks like a hero with a black upright piano on his back, and Slava sits on top of the piano and plays it with great passion, his fingers on the keys. No speech.
+SHOT 9B [33.0s to 34.8s], hard cut, close two-shot of Boris and Slava lit by the laptop, mouths half open. Slava whispers @AUDIO7: &quot;מי הגברים האלה?&quot;
+SHOT 10 [34.8s to 37.3s], an apartment doorway at the top of a staircase, camera in front of them. Boris and Slava carry the sofa through the doorway. A phone rings loudly. Both freeze and look at each other with wide eyes. Slava shouts with joy, in the same voice as @AUDIO2, one word: &quot;לקוח!&quot; In the same moment both let go of the sofa, it drops out of the bottom of the frame with a heavy crash. Nobody is under it.
+SHOT 11A [37.3s to 39.9s], THE INTERVIEW, frontal two-shot. Boris slowly turns his eyes into the lens, frowns and says @AUDIO8: &quot;רגע, ומי מצלם אותנו?&quot; Slava looks into the lens too.
+SHOT 11B [39.9s to 41.1s], same frontal frame. Nadav leans in from the left with his coffee and says into the lens @AUDIO9: &quot;אף אחד.&quot;
+SHOT 11C [41.1s to 41.8s], a fast 180-degree whip pan to the place where the camera crew should stand: it is completely empty. No speech.
+SHOT 11D [41.8s to 45.0s], hard cut to THE STREET, wide frontal shot. Boris sits calmly on the sofa with his tea, and the sofa slides down the road by itself. Slava sprints behind it with both arms stretched out, almost catches the backrest, misses, and shouts @AUDIO10: &quot;בוריס! הלקוח בצד השני!&quot; Boris does not turn around. End.
+
+CAMERA
+Interview shots: real documentary camera on a tripod in front of them, eye level, straight on, centered, symmetrical, never from the side. Action shots: smooth, precise moves. Hard cuts only at the listed times. Every speaking face is sharp and fully visible.
+
+LIGHTING
+Natural late-afternoon daylight, soft shade under the building, neutral color grade, natural skin color. Only shot 9A has exaggerated golden hero light.
+
+SOUND
+In shots 1 and 11D the sofa is heard clearly the whole time: heavy wooden legs scraping and dragging over asphalt, Slava&#x27;s panting and steps. Crash, breaking vase, bubble pop, phone ring. Only in shot 9A a few notes of the piano that Slava plays. In the interview: quiet neighborhood ambience, a plastic chair creaking. No background music, no singing.
+
+STYLE
+Photoreal live-action documentary, natural skin texture, vertical 9:16.
+
+POSITIVE LOCKS
+Same faces, clothes, moustache, chairs and building in every interview shot. Boris is always on the left and Slava on the right. The plaster is the same small plaster in every interview shot. Only the named person&#x27;s mouth moves during a line, all other mouths stay closed. Every line is heard once, in this order. Two hands with five fingers each. No background music.
+
+NEGATIVES
+No children, no side-angle interview, no sofa in the interview, no curled or pointed moustache, no subtitles, no on-screen text, no logos, no extra words, no swapped voices, no native Israeli accent for Boris or Slava, no face blending, no blood, no injury, no camera crew visible, no cartoon look.</div></div></div><div class="tool"><p><b>מה מחליפים בסרטון שלכם:</b></p><ul><li>מי כל אחד ומה הוא לובש</li><li>המקומות</li><li>כל שוט: מאיזו שנייה עד איזו שנייה, מה קורה, ומי אומר מה</li></ul></div><div class="tipbox"><b>הסוד הוא השניות.</b> לכל שוט כותבים התחלה וסוף, ולכל משפט איזו הקלטה ומי מדבר. משאירים קצת יותר זמן מאורך ההקלטה, אחרת הדמות מדברת מהר מדי.</div><p class="note">כמה זה עולה: 4 קרדיטים לשנייה ב-1080p, כלומר 180 קרדיטים ל-45 שניות. אצלי היו גם ניסיונות בדרך, ובסך הכול הסרטונים עלו בערך 500 קרדיטים.</p>
+</div></section>
+
+<section style="padding-top:0"><div class="wrap">
+<span class="eyebrow" style="background:var(--pu-soft);color:var(--pu)">למי שרוצה ללטש</span>
+<h2>מה ערכתי אחר כך</h2>
+<p>המודל לא מנגן את ההקלטות שלכם, הוא מבצע אותן מחדש. השיחה יצאה טובה, אבל הקולות פחות. לכן החזרתי בעריכה כמעט את כל ההקלטות המקוריות, והוספתי שיר וכתוביות.</p><p>שוט הפסנתר לקוח מניסיון קודם, כי שם הוא יצא יפה יותר. את הסיום, שבו אני מדבר אליכם, יצרתי בנפרד: 8 שניות.</p>
+</div></section>
+
+<section class="tools" style="padding-top:0"><div class="wrap">
+<span class="eyebrow" style="background:#fff;color:var(--pu)">מה השתבש לי בדרך</span>
+<h2>שתחסכו את הקרדיטים</h2>
+<div class="tool"><ul>
+<li><b>נתתי מעט מדי זמן למשפטים.</b> הדמויות דיברו מהר, והקול השתנה.</li>
+<li><b>לא תיארתי את השפם.</b> יצא שפם צרפתי עם קצוות מסולסלים. מה שלא כתוב, המודל ממציא.</li>
+<li><b>לא כתבתי מה שומעים.</b> הספה נגררה על הכביש בשקט, עד שהוספתי את זה לפרומפט.</li>
+</ul></div>
+<div class="tipbox"><b>מה הייתי עושה בעסק:</b> שתי דמויות קבועות שמספרות כל פעם סיפור קצר אחר על אותו עסק. יוצרים אותן פעם אחת, ומחליפים רק את הסיפור.</div>
+<div class="card c-pu"><h3>רוצים שנבנה את זה יחד לעסק שלכם?</h3><p class="why" style="margin:0">שלחו לי הודעה באינסטגרם.</p></div>
+<a class="cta" href="https://www.instagram.com/nadav_hargil/" target="_blank" rel="noopener">לאינסטגרם שלי ←</a>
+</div></section>
+<footer><div class="wrap">בוריס וסלבה הם דמויות שנוצרו ב-AI, ולא אנשים אמיתיים. Happy Wan הוא מודל בהיגספילד. המדריך נכתב ב-20.12.2026, ומחירים והגדרות יכולים להשתנות.</div></footer>
+<script>
+function copyText(t){
+  var ta=document.createElement('textarea');ta.value=t;ta.setAttribute('readonly','');ta.style.position='fixed';ta.style.top='0';ta.style.opacity='0';
+  document.body.appendChild(ta);ta.select();ta.setSelectionRange(0,t.length);var ok=false;try{ok=document.execCommand('copy')}catch(e){}
+  document.body.removeChild(ta);return ok;
+}
+document.querySelectorAll('.copy').forEach(function(b){b.addEventListener('click',function(){
+  var t=b.getAttribute('data-t')||b.parentElement.textContent.replace(b.textContent,'').trim();b.setAttribute('data-t',t);
+  var done=function(){b.textContent='הועתק ✓';setTimeout(function(){b.textContent='העתקה'},1800)};
+  var fail=function(){if(copyText(t)){done()}else{b.textContent='סמנו והעתיקו ידנית'}};
+  if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(t).then(done,fail)}else{fail()}
+})});
+</script></body></html>
