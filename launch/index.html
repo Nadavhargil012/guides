@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="he" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>סרטון שנראה כמו השקה של אפל</title><meta name="description" content="מדריך קצר בעברית: איך יוצרים עם Claude סרטון שנראה כמו השקה של אפל. כולל פרומפט להעתקה."><meta property="og:title" content="סרטון שנראה כמו השקה של אפל · המדריך של נדב"><meta property="og:description" content="מדריך קצר בעברית: איך יוצרים עם Claude סרטון שנראה כמו השקה של אפל. כולל פרומפט להעתקה.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;700;800;900&display=swap">
+<style>
+/* סגנון אפל - הבסיס הקבוע של המסמכים והמדריכים (נדב, 9.12.2026). הצבע העיקרי: סגול #8B3DFF.
+   גיוון בין קטעים רק בגווני סגול: סגול, סגול-כחלחל, סגול-ורדרד, סגול עמוק. ההילה של הכותרת ממשיכה לאורך כל הדף (שכבה קבועה מאחור). */
+:root{--pu:#8B3DFF;--pu-soft:#F3ECFF;--bl:#5B4BFF;--bl-soft:#ECEBFF;--or:#B03DE0;--or-soft:#F7EAFD;--gn:#6A2BD9;--gn-soft:#EEE6FB;
+--ink:#1D1D1F;--mut:#6E6E73;--bg:#FFFFFF;--gr:#F5F5F7;--line:#E5E5EA}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body::before,body::after{content:"";position:fixed;z-index:-1;border-radius:50%;filter:blur(80px);opacity:.45;pointer-events:none}
+body::before{width:420px;height:420px;background:#C9A8FF;top:-140px;right:-140px}
+body::after{width:380px;height:380px;background:#B9B4FF;bottom:-160px;left:-140px}
+body{margin:0;background:#FBF8FF;color:var(--ink);font-family:Heebo,-apple-system,"SF Pro Display",Arial,sans-serif;font-size:18px;line-height:1.65;-webkit-font-smoothing:antialiased}
+.wrap{max-width:600px;margin:0 auto;padding:0 max(22px,env(safe-area-inset-right)) 0 max(22px,env(safe-area-inset-left))}
+section{padding:56px 0}
+p{margin:0 0 14px}
+b{font-weight:800}
+.ltr{direction:ltr;unicode-bidi:isolate}
+.note{font-size:15px;color:var(--mut)}
+
+/* פתיחה */
+.hero{position:relative;overflow:hidden;background:transparent;padding:60px 0 54px;text-align:center}
+.hero .wrap{position:relative}
+.tag{display:inline-block;font-weight:700;font-size:14px;color:var(--pu);background:#fff;border-radius:999px;padding:6px 16px;margin-bottom:22px;box-shadow:0 4px 16px rgba(139,61,255,.15)}
+h1{margin:0;font-size:clamp(42px,11vw,64px);font-weight:900;line-height:1.08;letter-spacing:-.5px}
+h1 .b{background:linear-gradient(90deg,#8B3DFF,#C04BFF);-webkit-background-clip:text;background-clip:text;color:transparent}
+.lead{font-size:20px;color:#3A3A3C;max-width:30em;margin:22px auto 0}
+.tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:30px}
+.tile{background:#fff;border-radius:18px;padding:14px 6px 12px;box-shadow:0 6px 22px rgba(0,0,0,.06);font-size:14px;font-weight:700;line-height:1.3}
+.tile i{display:block;font-style:normal;width:38px;height:38px;border-radius:12px;margin:0 auto 8px;display:grid;place-items:center;font-size:19px;color:#fff}
+
+/* כותרות קטעים */
+.eyebrow{display:inline-block;font-size:14px;font-weight:800;letter-spacing:.3px;border-radius:999px;padding:4px 12px;margin-bottom:12px}
+h2{margin:0 0 14px;font-size:clamp(30px,8vw,40px);font-weight:900;line-height:1.15;letter-spacing:-.3px}
+.sub{font-size:18px;color:#3A3A3C;margin-bottom:26px}
+
+/* כרטיסי בקשה - כל אחד בצבע משלו */
+.card{border-radius:26px;padding:22px 20px 18px;margin:0 0 22px}
+.card h3{margin:0 0 4px;font-size:23px;font-weight:900;line-height:1.25}
+.card .why{font-size:16px;color:#3A3A3C;margin-bottom:12px}
+.c-pu{background:var(--pu-soft)} .c-pu .copy{background:var(--pu)}
+.c-bl{background:var(--bl-soft)} .c-bl .copy{background:var(--bl)}
+.c-or{background:var(--or-soft)} .c-or .copy{background:var(--or)}
+.c-gn{background:var(--gn-soft)} .c-gn .copy{background:var(--gn)}
+
+/* תמונות: תמיד שלמות */
+.pair{display:flex;gap:10px;margin:12px 0;justify-content:center;align-items:flex-start}
+.pair figure{position:relative;margin:0;flex:1 1 0;min-width:0}
+.pair img{width:100%;height:auto;border-radius:16px;display:block;box-shadow:0 8px 24px rgba(0,0,0,.10)}
+.pair figure:only-child{flex:0 1 auto}
+.pair figure:only-child img{width:auto;max-width:100%;max-height:70vh}
+.pill{position:absolute;top:10px;right:10px;background:rgba(255,255,255,.92);color:var(--ink);font-size:13px;font-weight:800;border-radius:999px;padding:3px 11px}
+.pill.after{background:var(--pu);color:#fff}
+
+/* בקשה להעתקה */
+.code{position:relative;direction:rtl;text-align:right;font-family:Heebo,-apple-system,Arial,sans-serif;font-size:16px;background:#fff;color:var(--ink);border-radius:16px;padding:46px 16px 16px;margin:12px 0 6px;white-space:pre-wrap;box-shadow:0 2px 10px rgba(0,0,0,.04)}
+.copy{position:absolute;top:10px;left:10px;font-family:Heebo,sans-serif;font-weight:700;font-size:13px;background:var(--pu);color:#fff;border:0;border-radius:999px;padding:6px 14px;cursor:pointer}
+
+/* ארבעת הכלים */
+.tools{background:transparent}
+.tool{background:#fff;border-radius:24px;padding:20px 18px 16px;margin:0 0 16px;box-shadow:0 6px 26px rgba(0,0,0,.05)}
+.tool .head{display:flex;align-items:center;gap:12px;margin-bottom:6px}
+.tool .head i{font-style:normal;width:40px;height:40px;border-radius:12px;display:grid;place-items:center;color:#fff;font-weight:900;font-size:18px;flex:none}
+.tool h3{margin:0;font-size:21px;font-weight:900}
+.tool p{font-size:16.5px;color:#3A3A3C;margin:0 0 4px}
+.quote{display:inline;background:var(--pu-soft);border-radius:8px;padding:2px 7px;font-weight:700;color:var(--ink);-webkit-box-decoration-break:clone;box-decoration-break:clone;line-height:2}
+
+/* סוף */
+.cta{display:block;text-align:center;background:linear-gradient(90deg,#8B3DFF,#B04BFF);color:#fff;font-weight:800;font-size:clamp(16px,4.7vw,20px);text-decoration:none;padding:17px 10px;border-radius:999px;box-shadow:0 12px 30px rgba(139,61,255,.35);transition:transform .15s}
+.cta:active{transform:scale(.98)}
+.tipbox{background:#fff;border-radius:20px;padding:16px 18px;margin:8px 0 26px;font-size:16.5px;border-right:5px solid var(--pu)}
+footer{padding:28px 0 calc(28px + env(safe-area-inset-bottom));font-size:13px;color:var(--mut);background:rgba(255,255,255,.6);border-top:1px solid var(--line)}
+
+/* ההדמיה החיה */
+.live{position:relative;border-radius:22px;overflow:hidden;background:#07111d;box-shadow:0 10px 34px rgba(60,20,120,.22)}
+.live img{width:100%;display:block}
+.live button{position:absolute;inset:0;width:100%;border:0;background:rgba(18,8,40,.38);cursor:pointer;font-family:inherit;display:grid;place-items:center}
+.live button span{background:#fff;color:var(--pu);font-weight:900;font-size:19px;border-radius:999px;padding:13px 26px;box-shadow:0 10px 30px rgba(0,0,0,.3)}
+.live iframe{display:block;width:100%;height:min(760px,86vh);border:0}
+.film{display:block;width:min(100%,330px);margin:14px auto 0;border-radius:22px;box-shadow:0 10px 34px rgba(60,20,120,.22)}
+ul{margin:0;padding:0 20px 0 0}li{margin:0 0 8px}
+.tiles.t3{grid-template-columns:repeat(3,1fr)}
+button:focus-visible,a:focus-visible{outline:3px solid #5B4BFF;outline-offset:3px}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.cta{transition:none}}
+.code.en{direction:ltr;text-align:left;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:13.5px;line-height:1.55}
+.code.en .copy{left:auto;right:10px}
+.film{width:min(100%,340px)}
+.code.long{max-height:340px;overflow:auto;overscroll-behavior:contain}
+.box{position:relative}.box .copy{z-index:2}
+.dl{display:block;text-align:center;font-weight:800;font-size:15px;color:var(--pu);background:#fff;border-radius:999px;padding:9px 8px;margin-top:10px;text-decoration:none;box-shadow:0 4px 14px rgba(139,61,255,.15)}
+.sheet{margin:0 0 20px}.sheet img{width:100%;height:auto;display:block;border-radius:16px;box-shadow:0 8px 24px rgba(0,0,0,.10)}
+.sheet figcaption{font-weight:800;margin:0 0 8px}
+.say{background:#fff;border-radius:14px;padding:10px 14px;margin:8px 0;font-size:16px}
+</style></head><body><header class="hero"><div class="wrap"><span class="tag">המדריך · מתנה ממני</span><h1>סרטון שנראה<br><span class='b'>כמו השקה של אפל</span></h1><p class="lead">שעון אחד, מספרים ענקיים ואפס דמויות. בלי אנימטור ובלי מחולל וידאו: Claude צייר הכול בקוד. הנה איך עושים אחד כזה על העסק שלכם.</p>
+<div class="tiles"><div class="tile"><i style="background:var(--pu)">1</i>מתקינים</div><div class="tile"><i style="background:var(--bl)">2</i>סיפור</div><div class="tile"><i style="background:var(--or)">3</i>פרומפט</div><div class="tile"><i style="background:var(--gn)">4</i>תיקונים</div></div></div></header>
+<section style="padding-top:0"><div class="wrap"><span class="eyebrow" style="background:var(--pu-soft);color:var(--pu)">ככה זה יצא</span><h2>הסרטון שלי</h2><video class="film" src="img/reel.mp4" poster="img/reel.jpg" controls playsinline preload="none"></video></div></section>
+<section style="padding-top:0"><div class="wrap"><span class="eyebrow" style="background:var(--pu-soft);color:var(--pu)">שלב ראשון</span><h2>פותחים את Claude Code</h2><div class="tool"><p><b>מה זה:</b> Claude שעובד על קבצים במחשב שלכם. הוא כותב את הקוד, מצייר את התמונות ומחבר אותן לסרטון.</p></div><div class="tool"><p><b>איך מתחילים:</b> מתקינים את האפליקציה של Claude במחשב (לא בטלפון), ונכנסים ללשונית <span class="quote ltr">Code</span>. צריך מנוי בתשלום.</p></div><div class="tool"><p><b>פותחים תיקייה חדשה וריקה</b> ובוחרים בה. שם הסרטון יישמר. אם חסרה תוכנה, Claude יסביר ויבקש אישור.</p></div></div></section>
+<section style="padding-top:0"><div class="wrap"><span class="eyebrow" style="background:var(--bl-soft);color:var(--bl)">שלב שני</span><h2>כותבים סיפור קצר</h2><p class="sub">הסגנון הזה עומד על <b>מספר אחד</b> שמפתיע. אצלי: 20 דקות ביום, כפול 250 ימי עבודה, הן בערך 83 שעות בשנה. זה כמעט 10 ימי עבודה.</p><div class="tool"><p><b>לדוגמה:</b></p><ul><li>כמה דקות ביום לוקחת הפעולה שחוזרת על עצמה?</li><li>כפול 250 ימי עבודה, חלקי 60: כמה שעות בשנה?</li><li>חלקי 8 או 8.5: כמה ימי עבודה זה?</li></ul></div><p>שלושה משפטים מספיקים:</p><div class="code"><button class="copy" type="button" data-t="[מי הגיבור ומה הוא עושה כל יום]. [מה נגנב ממנו בכל פעם]. בסוף [מה משתנה, ומי עובד במקומו].">העתקה</button>[מי הגיבור ומה הוא עושה כל יום]. [מה נגנב ממנו בכל פעם]. בסוף [מה משתנה, ומי עובד במקומו].</div></div></section>
+<section style="padding-top:0"><div class="wrap"><span class="eyebrow" style="background:var(--or-soft);color:var(--or)">שלב שלישי</span><h2>מדביקים את הפרומפט</h2><p class="sub">מחליפים רק את מה שבסוגריים המרובעים בסיפור שלכם.</p><div class="card c-or"><div class="box"><button class="copy" type="button" data-t="תיצור לי סרטון אנימציה שנראה כמו סרט השקה של מוצר, נקי ויוקרתי. לאורך, 1080x1920, 30 פריימים בשנייה, 20 עד 25 שניות.
+
+הסיפור שלי:
+[מנהלת משרד מקלידה חשבוניות ידנית. 15 דקות ביום, 250 ימי עבודה, יוצא 62 שעות בשנה. ואז היא מפעילה AI והשעות חוזרות אליה.]
+
+הסגנון:
+- בלי דמויות ובלי איורים. רק צורה אחת, מספרים ענקיים וטקסט.
+- רקע כמעט שחור, אור סגול #8B3DFF, טקסט לבן בגופן Heebo הכי עבה.
+- הצורה הראשית היא טבעת של 24 חלקים, שעון. חלקים יוצאים ממנה ונעלמים, ובסוף חוזרים.
+- פעולה שחוזרת על עצמה = כפתור אחד, והמצלמה מתרחקת עד שרואים מאות כאלה.
+- מספר אחד גדול בכל פעם. מתחתיו קוביות, קובייה לכל שעה, שמסתדרות לימים. תבדוק את החישוב שלי.
+- תנועה איטית וחלקה, 30 ציורים בשנייה. המילים עולות מתוך טשטוש. אין קופסאות סביב הכתוביות.
+- רגע השיא: מתג שנדלק ואור שמציף את המסך.
+
+איך לעבוד:
+1. לצייר הכול בקוד, ב-HTML canvas, פריים אחרי פריים. דפדפן מצלם את הפריימים ו-ffmpeg מחבר אותם לסרטון. בלי מחוללי תמונות או וידאו ובלי שירותים בתשלום. אם חסרה תוכנה במחשב, תסביר לי מה זה ותבקש אישור לפני שמתקינים.
+2. אם יש בתיקייה קובץ voice.mp3, זו הקריינות שלי: תתאים את הסצנות והכתוביות לקצב שלה. אם אין, הסרטון בלי קריינות.
+3. את הגופנים טוענים מ-Google Fonts, ומחכים שייטענו לפני שמצלמים. כל כתובית נשארת שלמה על המסך לפחות שנייה. לא שמים טקסט חשוב בחמישית התחתונה ובקצה הימני, שם יושבים הכפתורים של אינסטגרם.
+4. משהו זז וקורה כבר בשנייה הראשונה.
+5. לפני שאתה מגיש, תוציא שתי תמונות מכל שנייה ועוד אחת מאמצע כל מעבר, תסתכל על כולן ותתקן: טקסט שנחתך, משהו שמסתיר פנים, רגע שלא ברור מה קורה בו.
+6. מבחן אחרון: האם מבינים את הסיפור בלי סאונד? אם לא, תתקן.
+7. הסרטון המוכן נקרא video.mp4. את שאר הקבצים תשאיר בתיקייה, כדי שנוכל לתקן.">העתקה</button><div class="code long" tabindex="0" style="margin:0">תיצור לי סרטון אנימציה שנראה כמו סרט השקה של מוצר, נקי ויוקרתי. לאורך, 1080x1920, 30 פריימים בשנייה, 20 עד 25 שניות.
+
+הסיפור שלי:
+[מנהלת משרד מקלידה חשבוניות ידנית. 15 דקות ביום, 250 ימי עבודה, יוצא 62 שעות בשנה. ואז היא מפעילה AI והשעות חוזרות אליה.]
+
+הסגנון:
+- בלי דמויות ובלי איורים. רק צורה אחת, מספרים ענקיים וטקסט.
+- רקע כמעט שחור, אור סגול #8B3DFF, טקסט לבן בגופן Heebo הכי עבה.
+- הצורה הראשית היא טבעת של 24 חלקים, שעון. חלקים יוצאים ממנה ונעלמים, ובסוף חוזרים.
+- פעולה שחוזרת על עצמה = כפתור אחד, והמצלמה מתרחקת עד שרואים מאות כאלה.
+- מספר אחד גדול בכל פעם. מתחתיו קוביות, קובייה לכל שעה, שמסתדרות לימים. תבדוק את החישוב שלי.
+- תנועה איטית וחלקה, 30 ציורים בשנייה. המילים עולות מתוך טשטוש. אין קופסאות סביב הכתוביות.
+- רגע השיא: מתג שנדלק ואור שמציף את המסך.
+
+איך לעבוד:
+1. לצייר הכול בקוד, ב-HTML canvas, פריים אחרי פריים. דפדפן מצלם את הפריימים ו-ffmpeg מחבר אותם לסרטון. בלי מחוללי תמונות או וידאו ובלי שירותים בתשלום. אם חסרה תוכנה במחשב, תסביר לי מה זה ותבקש אישור לפני שמתקינים.
+2. אם יש בתיקייה קובץ voice.mp3, זו הקריינות שלי: תתאים את הסצנות והכתוביות לקצב שלה. אם אין, הסרטון בלי קריינות.
+3. את הגופנים טוענים מ-Google Fonts, ומחכים שייטענו לפני שמצלמים. כל כתובית נשארת שלמה על המסך לפחות שנייה. לא שמים טקסט חשוב בחמישית התחתונה ובקצה הימני, שם יושבים הכפתורים של אינסטגרם.
+4. משהו זז וקורה כבר בשנייה הראשונה.
+5. לפני שאתה מגיש, תוציא שתי תמונות מכל שנייה ועוד אחת מאמצע כל מעבר, תסתכל על כולן ותתקן: טקסט שנחתך, משהו שמסתיר פנים, רגע שלא ברור מה קורה בו.
+6. מבחן אחרון: האם מבינים את הסיפור בלי סאונד? אם לא, תתקן.
+7. הסרטון המוכן נקרא video.mp4. את שאר הקבצים תשאיר בתיקייה, כדי שנוכל לתקן.</div></div></div><div class="tipbox"><b>רוצים קריינות?</b> מקליטים את עצמכם, קוראים לקובץ <span class="ltr">voice.mp3</span> ושמים אותו בתיקייה לפני ששולחים. אני השתמשתי בשיבוט של הקול שלי ב-ElevenLabs.</div></div></section>
+<section style="padding-top:0"><div class="wrap"><span class="eyebrow" style="background:var(--gn-soft);color:var(--gn)">שלב רביעי</span><h2>מתקנים במשפט אחד</h2><p class="sub">הגרסה הראשונה היא טיוטה. צופים, וכותבים מה רואים ובאיזו שנייה. דבר אחד בכל פעם:</p><div class="code"><button class="copy" type="button" data-t="המספר מתחלף מהר מדי. תשאיר כל מספר לפחות שנייה וחצי.">העתקה</button>המספר מתחלף מהר מדי. תשאיר כל מספר לפחות שנייה וחצי.</div><div class="code"><button class="copy" type="button" data-t="יש יותר מדי דברים על המסך. תשאיר מספר אחד ומשפט אחד.">העתקה</button>יש יותר מדי דברים על המסך. תשאיר מספר אחד ומשפט אחד.</div><div class="code"><button class="copy" type="button" data-t="תבדוק שוב את החישוב ותראה לי אותו לפני שאתה מרנדר.">העתקה</button>תבדוק שוב את החישוב ותראה לי אותו לפני שאתה מרנדר.</div></div></section>
+<section class="tools" style="padding-top:0"><div class="wrap"><span class="eyebrow" style="background:#fff;color:var(--pu)">מה השתבש לי בדרך</span><h2>שתחסכו זמן</h2><div class="tool"><ul>
+<li><b>בפעם הראשונה הסיפור לא היה ברור.</b> היו ציורים יפים, אבל לא הבינו מה קורה. לכן יש בפרומפט מבחן: מבינים בלי סאונד?</li>
+<li><b>עשיתי אותו סיפור בארבעה סגנונות, והם יצאו דומים.</b> זה עבד רק כשכל סגנון קיבל סיפור שמתאים לו.</li>
+<li><b>מוזיקה:</b> לסרטון של עסק בוחרים שיר שמותר לכם להשתמש בו.</li></ul></div>
+<div class="tipbox"><b>מה הייתי עושה בעסק:</b> מספר אחד מהעסק של הלקוחות שלכם, וחישוב שהם יכולים לבדוק לבד.</div>
+<div class="card c-pu"><h3>רוצים שנבנה את זה יחד לעסק שלכם?</h3><p class="why" style="margin:0">שלחו לי הודעה באינסטגרם.</p></div>
+<a class="cta" href="https://www.instagram.com/nadav_hargil/" target="_blank" rel="noopener">לאינסטגרם שלי ←</a></div></section>
+<footer><div class="wrap">הסרטון שלי נבנה בכמה סבבים, עם סיפור וקול משלי. מהפרומפט הזה יוצא סרטון באותו סגנון, לא העתק. המדריך נכתב ב-22.12.2026.</div></footer>
+<script>
+function copyText(t){
+  var ta=document.createElement('textarea');ta.value=t;ta.setAttribute('readonly','');ta.style.position='fixed';ta.style.top='0';ta.style.opacity='0';
+  document.body.appendChild(ta);ta.select();ta.setSelectionRange(0,t.length);var ok=false;try{ok=document.execCommand('copy')}catch(e){}
+  document.body.removeChild(ta);return ok;
+}
+document.querySelectorAll('.copy').forEach(function(b){b.addEventListener('click',function(){
+  var t=b.getAttribute('data-t')||b.parentElement.textContent.replace(b.textContent,'').trim();b.setAttribute('data-t',t);
+  var done=function(){b.textContent='הועתק ✓';setTimeout(function(){b.textContent='העתקה'},1800)};
+  var fail=function(){if(copyText(t)){done()}else{b.textContent='סמנו והעתיקו ידנית'}};
+  if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(t).then(done,fail)}else{fail()}
+})});
+</script></body></html>
