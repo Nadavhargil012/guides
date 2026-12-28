@@ -1,0 +1,367 @@
+<!doctype html>
+<html lang="he" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>טייק אחד, כל הזוויות</title><meta name="description" content="מדריך בעברית: איך יוצרים זוויות מצלמה מטייק אחד בטלפון, לפי שניות. כולל הפרומפטים המלאים ומה השתבש בדרך.">
+<meta property="og:title" content="טייק אחד, כל הזוויות · המדריך של נדב"><meta property="og:description" content="מדריך בעברית: איך יוצרים זוויות מצלמה מטייק אחד בטלפון, לפי שניות. כולל הפרומפטים המלאים ומה השתבש בדרך.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;700;800;900&display=swap">
+<style>
+/* סגנון אפל - הבסיס הקבוע של המסמכים והמדריכים (נדב, 9.12.2026). הצבע העיקרי: סגול #8B3DFF.
+   גיוון בין קטעים רק בגווני סגול: סגול, סגול-כחלחל, סגול-ורדרד, סגול עמוק. ההילה של הכותרת ממשיכה לאורך כל הדף (שכבה קבועה מאחור). */
+:root{--pu:#8B3DFF;--pu-soft:#F3ECFF;--bl:#5B4BFF;--bl-soft:#ECEBFF;--or:#B03DE0;--or-soft:#F7EAFD;--gn:#6A2BD9;--gn-soft:#EEE6FB;
+--ink:#1D1D1F;--mut:#6E6E73;--bg:#FFFFFF;--gr:#F5F5F7;--line:#E5E5EA}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body::before,body::after{content:"";position:fixed;z-index:-1;border-radius:50%;filter:blur(80px);opacity:.45;pointer-events:none}
+body::before{width:420px;height:420px;background:#C9A8FF;top:-140px;right:-140px}
+body::after{width:380px;height:380px;background:#B9B4FF;bottom:-160px;left:-140px}
+body{margin:0;background:#FBF8FF;color:var(--ink);font-family:Heebo,-apple-system,"SF Pro Display",Arial,sans-serif;font-size:18px;line-height:1.65;-webkit-font-smoothing:antialiased}
+.wrap{max-width:600px;margin:0 auto;padding:0 max(22px,env(safe-area-inset-right)) 0 max(22px,env(safe-area-inset-left))}
+section{padding:56px 0}
+p{margin:0 0 14px}
+b{font-weight:800}
+.ltr{direction:ltr;unicode-bidi:isolate}
+.note{font-size:15px;color:var(--mut)}
+
+/* פתיחה */
+.hero{position:relative;overflow:hidden;background:transparent;padding:60px 0 54px;text-align:center}
+.hero .wrap{position:relative}
+.tag{display:inline-block;font-weight:700;font-size:14px;color:var(--pu);background:#fff;border-radius:999px;padding:6px 16px;margin-bottom:22px;box-shadow:0 4px 16px rgba(139,61,255,.15)}
+h1{margin:0;font-size:clamp(42px,11vw,64px);font-weight:900;line-height:1.08;letter-spacing:-.5px}
+h1 .b{background:linear-gradient(90deg,#8B3DFF,#C04BFF);-webkit-background-clip:text;background-clip:text;color:transparent}
+.lead{font-size:20px;color:#3A3A3C;max-width:30em;margin:22px auto 0}
+.tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:30px}
+.tile{background:#fff;border-radius:18px;padding:14px 6px 12px;box-shadow:0 6px 22px rgba(0,0,0,.06);font-size:14px;font-weight:700;line-height:1.3}
+.tile i{display:block;font-style:normal;width:38px;height:38px;border-radius:12px;margin:0 auto 8px;display:grid;place-items:center;font-size:19px;color:#fff}
+
+/* כותרות קטעים */
+.eyebrow{display:inline-block;font-size:14px;font-weight:800;letter-spacing:.3px;border-radius:999px;padding:4px 12px;margin-bottom:12px}
+h2{margin:0 0 14px;font-size:clamp(30px,8vw,40px);font-weight:900;line-height:1.15;letter-spacing:-.3px}
+.sub{font-size:18px;color:#3A3A3C;margin-bottom:26px}
+
+/* כרטיסי בקשה - כל אחד בצבע משלו */
+.card{border-radius:26px;padding:22px 20px 18px;margin:0 0 22px}
+.card h3{margin:0 0 4px;font-size:23px;font-weight:900;line-height:1.25}
+.card .why{font-size:16px;color:#3A3A3C;margin-bottom:12px}
+.c-pu{background:var(--pu-soft)} .c-pu .copy{background:var(--pu)}
+.c-bl{background:var(--bl-soft)} .c-bl .copy{background:var(--bl)}
+.c-or{background:var(--or-soft)} .c-or .copy{background:var(--or)}
+.c-gn{background:var(--gn-soft)} .c-gn .copy{background:var(--gn)}
+
+/* תמונות: תמיד שלמות */
+.pair{display:flex;gap:10px;margin:12px 0;justify-content:center;align-items:flex-start}
+.pair figure{position:relative;margin:0;flex:1 1 0;min-width:0}
+.pair img{width:100%;height:auto;border-radius:16px;display:block;box-shadow:0 8px 24px rgba(0,0,0,.10)}
+.pair figure:only-child{flex:0 1 auto}
+.pair figure:only-child img{width:auto;max-width:100%;max-height:70vh}
+.pill{position:absolute;top:10px;right:10px;background:rgba(255,255,255,.92);color:var(--ink);font-size:13px;font-weight:800;border-radius:999px;padding:3px 11px}
+.pill.after{background:var(--pu);color:#fff}
+
+/* בקשה להעתקה */
+.code{position:relative;direction:rtl;text-align:right;font-family:Heebo,-apple-system,Arial,sans-serif;font-size:16px;background:#fff;color:var(--ink);border-radius:16px;padding:46px 16px 16px;margin:12px 0 6px;white-space:pre-wrap;box-shadow:0 2px 10px rgba(0,0,0,.04)}
+.copy{position:absolute;top:10px;left:10px;font-family:Heebo,sans-serif;font-weight:700;font-size:13px;background:var(--pu);color:#fff;border:0;border-radius:999px;padding:6px 14px;cursor:pointer}
+
+/* ארבעת הכלים */
+.tools{background:transparent}
+.tool{background:#fff;border-radius:24px;padding:20px 18px 16px;margin:0 0 16px;box-shadow:0 6px 26px rgba(0,0,0,.05)}
+.tool .head{display:flex;align-items:center;gap:12px;margin-bottom:6px}
+.tool .head i{font-style:normal;width:40px;height:40px;border-radius:12px;display:grid;place-items:center;color:#fff;font-weight:900;font-size:18px;flex:none}
+.tool h3{margin:0;font-size:21px;font-weight:900}
+.tool p{font-size:16.5px;color:#3A3A3C;margin:0 0 4px}
+.quote{display:inline;background:var(--pu-soft);border-radius:8px;padding:2px 7px;font-weight:700;color:var(--ink);-webkit-box-decoration-break:clone;box-decoration-break:clone;line-height:2}
+
+/* סוף */
+.cta{display:block;text-align:center;background:linear-gradient(90deg,#8B3DFF,#B04BFF);color:#fff;font-weight:800;font-size:clamp(16px,4.7vw,20px);text-decoration:none;padding:17px 10px;border-radius:999px;box-shadow:0 12px 30px rgba(139,61,255,.35);transition:transform .15s}
+.cta:active{transform:scale(.98)}
+.tipbox{background:#fff;border-radius:20px;padding:16px 18px;margin:8px 0 26px;font-size:16.5px;border-right:5px solid var(--pu)}
+footer{padding:28px 0 calc(28px + env(safe-area-inset-bottom));font-size:13px;color:var(--mut);background:rgba(255,255,255,.6);border-top:1px solid var(--line)}
+
+/* ההדמיה החיה */
+.live{position:relative;border-radius:22px;overflow:hidden;background:#07111d;box-shadow:0 10px 34px rgba(60,20,120,.22)}
+.live img{width:100%;display:block}
+.live button{position:absolute;inset:0;width:100%;border:0;background:rgba(18,8,40,.38);cursor:pointer;font-family:inherit;display:grid;place-items:center}
+.live button span{background:#fff;color:var(--pu);font-weight:900;font-size:19px;border-radius:999px;padding:13px 26px;box-shadow:0 10px 30px rgba(0,0,0,.3)}
+.live iframe{display:block;width:100%;height:min(760px,86vh);border:0}
+.film{display:block;width:min(100%,330px);margin:14px auto 0;border-radius:22px;box-shadow:0 10px 34px rgba(60,20,120,.22)}
+ul{margin:0;padding:0 20px 0 0}li{margin:0 0 8px}
+.tiles.t3{grid-template-columns:repeat(3,1fr)}
+button:focus-visible,a:focus-visible{outline:3px solid #5B4BFF;outline-offset:3px}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.cta{transition:none}}
+.code.en{direction:ltr;text-align:left;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:13.5px;line-height:1.55}
+.code.en .copy{left:auto;right:10px}
+.film{width:min(100%,340px)}
+.code.long{max-height:340px;overflow:auto;overscroll-behavior:contain}
+.box{position:relative}.box .copy{z-index:2}
+.dl{display:block;text-align:center;font-weight:800;font-size:15px;color:var(--pu);background:#fff;border-radius:999px;padding:9px 8px;margin-top:10px;text-decoration:none;box-shadow:0 4px 14px rgba(139,61,255,.15)}
+.sheet{margin:0 0 20px}.sheet img{width:100%;height:auto;display:block;border-radius:16px;box-shadow:0 8px 24px rgba(0,0,0,.10)}
+.sheet figcaption{font-weight:800;margin:0 0 8px}
+.say{background:#fff;border-radius:14px;padding:10px 14px;margin:8px 0;font-size:16px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0 20px}.grid figure{margin:0}.grid img{width:100%;display:block;border-radius:14px;box-shadow:0 6px 18px rgba(0,0,0,.10)}
+.grid figcaption{font-size:14px;font-weight:700;margin-top:6px;line-height:1.35}
+table{width:100%;border-collapse:collapse;background:#fff;border-radius:18px;overflow:hidden;box-shadow:0 6px 26px rgba(0,0,0,.05);font-size:15.5px;margin:0 0 20px}
+th,td{text-align:right;padding:11px 12px;border-bottom:1px solid var(--line);vertical-align:top}th{background:var(--pu-soft);font-weight:800}tr:last-child td{border-bottom:0}
+</style></head><body><header class="hero"><div class="wrap">
+<span class="tag">המדריך לתוכן · מתנה ממני</span>
+<h1>טייק אחד.<br><span class="b">כל הזוויות.</span></h1>
+<p class="lead">הצבתי טלפון, צילמתי את עצמי פעם אחת, ו-AI יצר את שאר הזוויות. זה היה קשה, ורוב הניסיונות שלי נכשלו. כאן יש את מה שעבד, את הפרומפטים המלאים, ואת מה שהשתבש בדרך.</p>
+<div class="tiles">
+<div class="tile"><i style="background:var(--pu)">1</i>טייק</div><div class="tile"><i style="background:var(--bl)">2</i>החדר</div>
+<div class="tile"><i style="background:var(--or)">3</i>שניות</div><div class="tile"><i style="background:var(--gn)">4</i>פרומפט</div></div>
+</div></header>
+
+<section style="padding-top:0"><div class="wrap">
+<span class="eyebrow" style="background:var(--pu-soft);color:var(--pu)">ככה זה יצא</span>
+<h2>למעלה AI, למטה המקור</h2>
+<video class="film" src="img/reel.mp4" poster="img/reel.jpg" controls playsinline preload="none"></video>
+</div></section>
+
+<section style="padding-top:0"><div class="wrap">
+<span class="eyebrow" style="background:var(--pu-soft);color:var(--pu)">שלב ראשון</span>
+<h2>מצלמים טייק אחד</h2>
+<div class="tool"><p><b>הטלפון עומד יציב ולא זז.</b> מצלמים לרוחב, רחב מספיק כדי שיראו את השולחן ואת הידיים.</p></div><div class="tool"><p><b>עושים את התנועות באמת.</b> כשאמרתי "מפה" הצבעתי לצד. כשרציתי זווית מהתיק, הכנסתי יד לתיק והוצאתי קופסת מנטוס. ה-AI מחליף את המצלמה, לא את מה שעשיתם.</p></div><div class="tool"><p><b>עד 30 שניות.</b> זה האורך שעבדתי איתו ב-Seedance 2.5. הטייק שלי יצא 33 שניות, אז האצתי אותו ב-10% לפני ההעלאה.</p></div>
+</div></section>
+
+<section style="padding-top:0"><div class="wrap">
+<span class="eyebrow" style="background:var(--bl-soft);color:var(--bl)">שלב שני</span>
+<h2>מצלמים את החדר</h2>
+<p class="sub">הטייק מראה רק צד אחד של החדר. כדי שה-AI לא ימציא את השאר, צילמתי אותו מהמקומות שבהם רציתי מצלמה.</p><div class="grid"><figure><img src="img/r1.jpg" alt="הצד הראשון שהצבעתי אליו"><figcaption>הצד הראשון שהצבעתי אליו</figcaption></figure><figure><img src="img/r2.jpg" alt="מאחורי הכיסא"><figcaption>מאחורי הכיסא</figcaption></figure><figure><img src="img/r3.jpg" alt="הצד השני"><figcaption>הצד השני</figcaption></figure><figure><img src="img/r4.jpg" alt="מלמעלה"><figcaption>מלמעלה</figcaption></figure></div><p>הוספתי גם שתי תמונות שלי בעמידה, כדי שהבגדים יישארו אותו דבר, ותמונה אחת ברורה של הקופסה:</p><div class="grid"><figure><img src="img/c1.jpg" alt="מלפנים"><figcaption>מלפנים</figcaption></figure><figure><img src="img/c2.jpg" alt="מאחור"><figcaption>מאחור</figcaption></figure><figure><img src="img/box.jpg" alt="הקופסה"><figcaption>הקופסה</figcaption></figure></div><div class="tipbox"><b>לא מזיזים כלום.</b> הכיסא, המחשב והתיק נשארים באותו מקום בטייק ובתמונות.</div>
+</div></section>
+
+<section style="padding-top:0"><div class="wrap">
+<span class="eyebrow" style="background:var(--or-soft);color:var(--or)">שלב שלישי, הכי חשוב</span>
+<h2>עובדים לפי שניות, לא לפי מילים</h2>
+<p class="sub">כאן נפלתי הכי הרבה. כתבתי מה קורה כשאני אומר "מפה", וציפיתי שהמודל ישמע את המילה ויחליף זווית. הוא לא תפס את הרגע, והחיתוכים לא ישבו על ההצבעה.</p><div class="tool"><p><b>מה שעבד:</b> תמללתי את הטייק עם זמן לכל מילה, ובדקתי באיזו שנייה היד באמת מצביעה. את השניות האלה כתבתי בפרומפט.</p></div><table><tr><th>שנייה</th><th>מה אמרתי</th><th>מה עשיתי</th><th>איפה המצלמה</th></tr><tr><td class="ltr">8.4</td><td>"מפה"</td><td>מצביע לצד אחד</td><td>בצד שהצבעתי</td></tr><tr><td class="ltr">10.2</td><td>"מפה"</td><td>מצביע לצד השני</td><td>בצד השני</td></tr><tr><td class="ltr">12.0</td><td>"מפה"</td><td>מצביע למעלה</td><td>על התקרה</td></tr><tr><td class="ltr">14.7</td><td>"או אפילו מפה"</td><td>היד כבר בתוך התיק</td><td>בתוך התיק</td></tr></table><div class="card c-or"><h3>אותו רגע, שני ניסוחים</h3><p class="why">זה לא עבד. טווח של שניות, בלי הרגע שבו היד נכנסת:</p><div class="code en" style="padding-top:16px">15-19s: the camera is inside the black backpack. He opens it, looks in, his hand comes in and takes the small blue mint box.</div><p class="why" style="margin-top:14px">זה עבד. החיתוך יושב על הפעולה:</p><div class="code en" style="padding-top:16px">CUT at 14.7s, when his hand is in the bag. In the first frame of this shot the bag is already open and his right hand is already inside, in front of the camera.</div></div><p>את הפרומפט כתבתי עם Claude: נתתי לו את התמלול עם השניות, ומה אני רוצה לראות בכל רגע.</p>
+</div></section>
+
+<section style="padding-top:0"><div class="wrap">
+<span class="eyebrow" style="background:var(--gn-soft);color:var(--gn)">שלב רביעי</span>
+<h2>יוצרים את הזוויות</h2>
+<p class="sub">בהיגספילד, מודל <span class="quote ltr">Seedance 2.5</span>, במצב <span class="quote ltr">Edit</span>. הכול ביצירה אחת, בלי לחבר קטעים.</p><div class="tool"><p><b>הגדרות:</b> 30 שניות, 16:9, <span class="ltr">1080p</span>, בלי סאונד.</p></div><div class="tool"><p><b>סדר ההעלאה:</b> הטייק הוא <span class="ltr">@VIDEO1</span>. אחריו ארבע תמונות החדר, שתי תמונות הבגדים ותמונת הקופסה, מ-<span class="ltr">@IMAGE1</span> עד <span class="ltr">@IMAGE7</span>.</p></div><p>זה הפרומפט שלי, מילה במילה:</p><div class="card c-gn"><div class="box"><button class="copy" type="button" data-t="Edit @VIDEO1. He says the same words and makes the same movements as in @VIDEO1, at the same second. Same man, same clothes, same room, same lips. Only the camera position changes. The video has 9 shots. Each shot has one camera.
+
+@IMAGE1, @IMAGE2, @IMAGE3, @IMAGE4 are photos of this room, each taken from one camera position. When a shot names a photo, the camera stands exactly where that photo was taken and we see the same background as in the photo.
+@IMAGE5, @IMAGE6 = his clothes, front and back.
+He speaks Hebrew. &quot;מפה&quot; means &quot;from here&quot;: each time he says it he points at the camera of that shot.
+@IMAGE7 = the front of the mint box. It is small and fits in his hand.
+There is one man with two hands, and one mint box.
+
+SHOT 1, 0.0-6.3s. CAMERA: one circle around him, one time only, 360 degrees in total, at a slow constant speed: front at 0.0s, the place of @IMAGE1 at 1.5s, the place of @IMAGE2 behind him at 3.1s, the place of @IMAGE3 at 4.5s, front again at 6.3s.
+0.3s &quot;מה אם הייתי אומר לכם&quot; - hands open apart at chest height.
+1.6s &quot;שאני יכול&quot; - both hands flick up at 2.0s.
+2.0s &quot;להציב את הטלפון שלי&quot; - palms face each other.
+3.4s &quot;לעשות טייק אחד&quot; - hands come together, open, drop low over the desk at 4.4s.
+4.7s &quot;ולייצר את כל הסרטון הזה?&quot; - fingertips touch, then both hands open wide.
+
+SHOT 2, 6.3-8.4s. CAMERA: front, still, the frame of @VIDEO1.
+6.5s &quot;הייתם מאמינים לי?&quot; - both hands open beside his shoulders.
+7.7s &quot;גם אם זה צולם&quot; - left hand goes down to the desk. At 8.2s he starts to turn and lifts his right hand to point.
+
+CUT at 8.4s, exactly on the word. SHOT 3, 8.4-10.2s. CAMERA: still, at the place of @IMAGE1.
+8.4s &quot;מפה&quot; - in the first frame of this shot he already looks into the camera and his right finger already points at it. He holds it until 9.6s, then lowers the hand and turns away.
+
+CUT at 10.2s, exactly on the word. SHOT 4, 10.2-12.0s. CAMERA: still, at the place of @IMAGE3.
+10.2s &quot;מפה&quot; - in the first frame of this shot he already looks into the camera and his left finger already points at it. He holds it until 11.4s, then lifts his face up.
+
+CUT at 12.0s, exactly on the word. SHOT 5, 12.0-13.4s. CAMERA: still, on the ceiling, looking down at the desk of @IMAGE4.
+12.0s &quot;מפה&quot; - in the first frame of this shot he already looks up into the camera and his left hand already points up at it. He holds it until 13.2s. His right hand stays on the desk.
+
+CUT. SHOT 6, 13.4-14.7s. CAMERA: front, still, the frame of @VIDEO1. We see him go to the backpack.
+13.6s his left hand lands on the backpack. 13.9s &quot;או אפילו מפה?&quot; - his left hand lifts the bag open at 14.1s, his right hand moves to the opening and goes into the bag at 14.6s.
+
+CUT at 14.7s, when his hand is in the bag. SHOT 7, 14.7-17.3s. CAMERA: still, inside the black backpack, looking out at him.
+In the first frame of this shot the bag is already open and his right hand is already inside, in front of the camera.
+15.1s &quot;תראו, היום כדי לייצר&quot; - his hand finds the mint box and takes it. Zoom and focus on the box.
+16.9s &quot;תוכן&quot; - his hand takes the box out of the bag.
+
+CUT. SHOT 8, 17.3-22.5s. CAMERA: one continuous close-up in front of him that follows the mint box in his right hand. The box is always big, in the middle and in focus, and we see him talking behind it.
+17.3s &quot;מגניב שתופס את העין&quot; - he holds the box in front of his chest.
+18.8s &quot;אני יכול לעשות מה שבא לי&quot; - his hand takes the box down to the desk at 19.6s, the camera goes down with it.
+20.2s &quot;אפילו לעקוב אחרי איזה אובייקט שבא לי&quot; - his hand lifts the box beside his face at 20.4s, the camera goes up with it. He turns the box.
+21.7s - he lays the box on the desk, the camera goes down with it.
+
+CUT. SHOT 9, 22.5-29.9s. CAMERA: front, still, the frame of @VIDEO1, until the end.
+22.6s &quot;אם אתם רוצים את הפרומפט והמדריך על איך יצרתי את כל הסרטון הזה&quot; - his right hand explains in front of him.
+27.1s &quot;תגיבו זווית&quot; - the hand points down.
+28.2s &quot;ואני שולח לכם אותו&quot; - his finger points at the lens, then the hand rests on the desk at 28.6s. Mouth closed from 29.1s.
+
+Clean cuts only, no dissolves. No other people, no camera equipment in the picture, no text.">העתקה</button><div class="code en long" tabindex="0" style="margin:0">Edit @VIDEO1. He says the same words and makes the same movements as in @VIDEO1, at the same second. Same man, same clothes, same room, same lips. Only the camera position changes. The video has 9 shots. Each shot has one camera.
+
+@IMAGE1, @IMAGE2, @IMAGE3, @IMAGE4 are photos of this room, each taken from one camera position. When a shot names a photo, the camera stands exactly where that photo was taken and we see the same background as in the photo.
+@IMAGE5, @IMAGE6 = his clothes, front and back.
+He speaks Hebrew. &quot;מפה&quot; means &quot;from here&quot;: each time he says it he points at the camera of that shot.
+@IMAGE7 = the front of the mint box. It is small and fits in his hand.
+There is one man with two hands, and one mint box.
+
+SHOT 1, 0.0-6.3s. CAMERA: one circle around him, one time only, 360 degrees in total, at a slow constant speed: front at 0.0s, the place of @IMAGE1 at 1.5s, the place of @IMAGE2 behind him at 3.1s, the place of @IMAGE3 at 4.5s, front again at 6.3s.
+0.3s &quot;מה אם הייתי אומר לכם&quot; - hands open apart at chest height.
+1.6s &quot;שאני יכול&quot; - both hands flick up at 2.0s.
+2.0s &quot;להציב את הטלפון שלי&quot; - palms face each other.
+3.4s &quot;לעשות טייק אחד&quot; - hands come together, open, drop low over the desk at 4.4s.
+4.7s &quot;ולייצר את כל הסרטון הזה?&quot; - fingertips touch, then both hands open wide.
+
+SHOT 2, 6.3-8.4s. CAMERA: front, still, the frame of @VIDEO1.
+6.5s &quot;הייתם מאמינים לי?&quot; - both hands open beside his shoulders.
+7.7s &quot;גם אם זה צולם&quot; - left hand goes down to the desk. At 8.2s he starts to turn and lifts his right hand to point.
+
+CUT at 8.4s, exactly on the word. SHOT 3, 8.4-10.2s. CAMERA: still, at the place of @IMAGE1.
+8.4s &quot;מפה&quot; - in the first frame of this shot he already looks into the camera and his right finger already points at it. He holds it until 9.6s, then lowers the hand and turns away.
+
+CUT at 10.2s, exactly on the word. SHOT 4, 10.2-12.0s. CAMERA: still, at the place of @IMAGE3.
+10.2s &quot;מפה&quot; - in the first frame of this shot he already looks into the camera and his left finger already points at it. He holds it until 11.4s, then lifts his face up.
+
+CUT at 12.0s, exactly on the word. SHOT 5, 12.0-13.4s. CAMERA: still, on the ceiling, looking down at the desk of @IMAGE4.
+12.0s &quot;מפה&quot; - in the first frame of this shot he already looks up into the camera and his left hand already points up at it. He holds it until 13.2s. His right hand stays on the desk.
+
+CUT. SHOT 6, 13.4-14.7s. CAMERA: front, still, the frame of @VIDEO1. We see him go to the backpack.
+13.6s his left hand lands on the backpack. 13.9s &quot;או אפילו מפה?&quot; - his left hand lifts the bag open at 14.1s, his right hand moves to the opening and goes into the bag at 14.6s.
+
+CUT at 14.7s, when his hand is in the bag. SHOT 7, 14.7-17.3s. CAMERA: still, inside the black backpack, looking out at him.
+In the first frame of this shot the bag is already open and his right hand is already inside, in front of the camera.
+15.1s &quot;תראו, היום כדי לייצר&quot; - his hand finds the mint box and takes it. Zoom and focus on the box.
+16.9s &quot;תוכן&quot; - his hand takes the box out of the bag.
+
+CUT. SHOT 8, 17.3-22.5s. CAMERA: one continuous close-up in front of him that follows the mint box in his right hand. The box is always big, in the middle and in focus, and we see him talking behind it.
+17.3s &quot;מגניב שתופס את העין&quot; - he holds the box in front of his chest.
+18.8s &quot;אני יכול לעשות מה שבא לי&quot; - his hand takes the box down to the desk at 19.6s, the camera goes down with it.
+20.2s &quot;אפילו לעקוב אחרי איזה אובייקט שבא לי&quot; - his hand lifts the box beside his face at 20.4s, the camera goes up with it. He turns the box.
+21.7s - he lays the box on the desk, the camera goes down with it.
+
+CUT. SHOT 9, 22.5-29.9s. CAMERA: front, still, the frame of @VIDEO1, until the end.
+22.6s &quot;אם אתם רוצים את הפרומפט והמדריך על איך יצרתי את כל הסרטון הזה&quot; - his right hand explains in front of him.
+27.1s &quot;תגיבו זווית&quot; - the hand points down.
+28.2s &quot;ואני שולח לכם אותו&quot; - his finger points at the lens, then the hand rests on the desk at 28.6s. Mouth closed from 29.1s.
+
+Clean cuts only, no dissolves. No other people, no camera equipment in the picture, no text.</div></div></div><div class="tool"><p><b>מה מחליפים אצלכם:</b></p><ul><li>השניות והמילים, לפי התמלול שלכם</li><li>מה הידיים עושות בכל רגע</li><li>איפה המצלמה עומדת, ואיזו תמונה של החדר מתאימה לה</li></ul></div>
+</div></section>
+
+<section style="padding-top:0"><div class="wrap">
+<span class="eyebrow" style="background:var(--bl-soft);color:var(--bl)">שלב חמישי, לא חובה</span>
+<h2>משנים את התאורה</h2>
+<p class="sub">החדר שלי לבן, וזה נראה משעמם. לקחתי שלושה פריימים מהסרטון, אחד מכל זווית, ושיניתי בהם רק את האור.</p><div class="grid"><figure><img src="img/l0.jpg" alt="לפני"><figcaption>לפני</figcaption></figure><figure><img src="img/l1.jpg" alt="אחרי"><figcaption>אחרי</figcaption></figure></div><div class="tool"><p><b>התמונות:</b> <span class="quote ltr">Nano Banana Pro</span>. לכל אור יש מקום קבוע בחדר: הכחול מהנורה שמעל המראה, הכתום מהמנורה הקטנה, והאור על הפנים מהצד השני של השולחן.</p></div><p>הפרומפט לתמונה מלפנים:</p><div class="card c-bl"><div class="box"><button class="copy" type="button" data-t="UPLOADED FILES
+@IMAGE1 = the source photo.
+
+TASK
+This is a color and light grade of @IMAGE1, not a new picture. Every edge, pose and object stays in the same pixel position. He keeps looking straight into the camera lens with the same closed mouth and the same hands. Keep the framing of @IMAGE1 exactly. Do not zoom, crop or reframe.
+
+LIGHTING
+1. The long tube fixture above the mirror, on the wall behind him on the left of the picture, is switched on and glows cool blue. It is the only blue source. Blue is strongest on the wall around the tube, the mirror frame and the sink, and fades gradually toward the right side of the wall. It draws a clean thin blue edge on the left side of his hair, neck and shoulder, from behind.
+2. Soft neutral-warm white light arrives from the front, from the viewer&#x27;s side of the desk, slightly above eye level. It clearly lights his whole face, his hands, his chest, the top of the desk and the front of the backpack. Both eyes, mouth and beard are bright and easy to read, natural skin color. Shadows on the desk fall away from the viewer, toward him.
+3. A weak warm orange glow touches the left edge of the picture near the frog painting, from a wall lamp outside the picture.
+4. The ceiling light is off and the walls are dim and calm.
+
+STYLE
+Photorealistic cinematic film scene, natural skin texture, true blacks, no haze, no flat color overlay.
+
+DO NOT CHANGE OR ADD
+No change of gaze, head angle, expression, hands or fingers. No lighting equipment added anywhere in the picture. No new objects, no text, no glow outline, no cut-out look.">העתקה</button><div class="code en long" tabindex="0" style="margin:0">UPLOADED FILES
+@IMAGE1 = the source photo.
+
+TASK
+This is a color and light grade of @IMAGE1, not a new picture. Every edge, pose and object stays in the same pixel position. He keeps looking straight into the camera lens with the same closed mouth and the same hands. Keep the framing of @IMAGE1 exactly. Do not zoom, crop or reframe.
+
+LIGHTING
+1. The long tube fixture above the mirror, on the wall behind him on the left of the picture, is switched on and glows cool blue. It is the only blue source. Blue is strongest on the wall around the tube, the mirror frame and the sink, and fades gradually toward the right side of the wall. It draws a clean thin blue edge on the left side of his hair, neck and shoulder, from behind.
+2. Soft neutral-warm white light arrives from the front, from the viewer&#x27;s side of the desk, slightly above eye level. It clearly lights his whole face, his hands, his chest, the top of the desk and the front of the backpack. Both eyes, mouth and beard are bright and easy to read, natural skin color. Shadows on the desk fall away from the viewer, toward him.
+3. A weak warm orange glow touches the left edge of the picture near the frog painting, from a wall lamp outside the picture.
+4. The ceiling light is off and the walls are dim and calm.
+
+STYLE
+Photorealistic cinematic film scene, natural skin texture, true blacks, no haze, no flat color overlay.
+
+DO NOT CHANGE OR ADD
+No change of gaze, head angle, expression, hands or fingers. No lighting equipment added anywhere in the picture. No new objects, no text, no glow outline, no cut-out look.</div></div></div><div class="tool"><p><b>הסרטון:</b> העליתי את הסרטון המוכן ואת שלוש התמונות ל-<span class="quote ltr">Happy Wan</span>, במצב <span class="quote ltr">Edit</span>, עם הפרומפט הזה:</p></div><div class="card c-bl"><div class="box"><button class="copy" type="button" data-t="UPLOADED FILES
+@VIDEO1 = the finished source video, 29.7 seconds. One man with dark curly hair, short beard and a black t-shirt talks at a wooden desk in a white office. It contains camera moves and hard cuts.
+@IMAGE1 = lighting reference for the side angle with the mirror on the right.
+@IMAGE2 = lighting reference for the front angle.
+@IMAGE3 = lighting reference for the side angle with the white door.
+The images show the light only. Do not copy his pose, mouth or hands from them.
+
+TASK
+Edit @VIDEO1. Change ONLY the lighting. Everything else stays exactly as in @VIDEO1, frame by frame: every cut at the same second, every camera move, framing and focus change, his lip movements and mouth shapes, gaze into the lens, expressions, hands and gestures, clothes, the desk, laptop, backpack, the mentos box and its printed text, and every object in the room.
+
+LIGHTING: three lights, each fixed to one place in the room for the whole video. No light moves with the camera, no light changes, flickers or fades.
+1. BLUE: the long tube fixture above the mirror, on the wall behind his back. It is switched on and glows cool blue. It is the only blue source. It lights the wall around it and draws a thin blue edge on him from behind.
+2. KEY: soft neutral-warm white light from the front side of the desk, the side of the beige guest chairs, facing him, slightly above eye level. The lamp itself is never visible. His face, eyes and mouth are always bright and clear, with natural skin color.
+3. WARM: the small wall lamp above the framed certificates, on, warm orange.
+The ceiling light is off. The walls are dim and calm.
+
+TIMELINE (same shots as @VIDEO1, light only)
+0.0s to 6.3s: the camera travels around him from the side to the front. It starts lit like @IMAGE1 and arrives lit like @IMAGE2. The lights stay in place in the room while the camera moves, so the blue tube passes naturally through the background.
+6.3s to 8.5s: front angle, lit like @IMAGE2.
+8.5s to 10.0s: side angle with the mirror, lit like @IMAGE1.
+10.0s to 11.6s: side angle with the white door, lit like @IMAGE3.
+11.6s to 13.0s: view from the ceiling. Key light from the front side of the desk, blue from the wall behind his back.
+13.0s to 14.7s: front angle, lit like @IMAGE2.
+14.7s to 16.9s: view from inside the backpack. The inside stays dark, his face in the opening is clear, soft blue behind him.
+16.9s to 22.1s: front close-up with the mentos box. The box and his face are clearly lit by the key light, blurred blue background.
+22.1s to the end: front angle, lit like @IMAGE2.
+
+STYLE
+Photorealistic, like a cinematic film set shot on a real camera. Natural skin texture, true blacks, no haze, no color overlay.
+
+DO NOT
+No new shots, no missing shots, no change of timing. No change of face, lips, gaze or hands. No lighting equipment in the picture. No new objects, no text, no glow outline.">העתקה</button><div class="code en long" tabindex="0" style="margin:0">UPLOADED FILES
+@VIDEO1 = the finished source video, 29.7 seconds. One man with dark curly hair, short beard and a black t-shirt talks at a wooden desk in a white office. It contains camera moves and hard cuts.
+@IMAGE1 = lighting reference for the side angle with the mirror on the right.
+@IMAGE2 = lighting reference for the front angle.
+@IMAGE3 = lighting reference for the side angle with the white door.
+The images show the light only. Do not copy his pose, mouth or hands from them.
+
+TASK
+Edit @VIDEO1. Change ONLY the lighting. Everything else stays exactly as in @VIDEO1, frame by frame: every cut at the same second, every camera move, framing and focus change, his lip movements and mouth shapes, gaze into the lens, expressions, hands and gestures, clothes, the desk, laptop, backpack, the mentos box and its printed text, and every object in the room.
+
+LIGHTING: three lights, each fixed to one place in the room for the whole video. No light moves with the camera, no light changes, flickers or fades.
+1. BLUE: the long tube fixture above the mirror, on the wall behind his back. It is switched on and glows cool blue. It is the only blue source. It lights the wall around it and draws a thin blue edge on him from behind.
+2. KEY: soft neutral-warm white light from the front side of the desk, the side of the beige guest chairs, facing him, slightly above eye level. The lamp itself is never visible. His face, eyes and mouth are always bright and clear, with natural skin color.
+3. WARM: the small wall lamp above the framed certificates, on, warm orange.
+The ceiling light is off. The walls are dim and calm.
+
+TIMELINE (same shots as @VIDEO1, light only)
+0.0s to 6.3s: the camera travels around him from the side to the front. It starts lit like @IMAGE1 and arrives lit like @IMAGE2. The lights stay in place in the room while the camera moves, so the blue tube passes naturally through the background.
+6.3s to 8.5s: front angle, lit like @IMAGE2.
+8.5s to 10.0s: side angle with the mirror, lit like @IMAGE1.
+10.0s to 11.6s: side angle with the white door, lit like @IMAGE3.
+11.6s to 13.0s: view from the ceiling. Key light from the front side of the desk, blue from the wall behind his back.
+13.0s to 14.7s: front angle, lit like @IMAGE2.
+14.7s to 16.9s: view from inside the backpack. The inside stays dark, his face in the opening is clear, soft blue behind him.
+16.9s to 22.1s: front close-up with the mentos box. The box and his face are clearly lit by the key light, blurred blue background.
+22.1s to the end: front angle, lit like @IMAGE2.
+
+STYLE
+Photorealistic, like a cinematic film set shot on a real camera. Natural skin texture, true blacks, no haze, no color overlay.
+
+DO NOT
+No new shots, no missing shots, no change of timing. No change of face, lips, gaze or hands. No lighting equipment in the picture. No new objects, no text, no glow outline.</div></div></div>
+</div></section>
+
+<section style="padding-top:0"><div class="wrap">
+<span class="eyebrow" style="background:var(--pu-soft);color:var(--pu)">בעריכה</span>
+<h2>מה עשיתי אחרי ה-AI</h2>
+<div class="tool"><ul><li><b>הקול הוא שלי.</b> החזרתי את הקול המקורי מהטלפון.</li><li><b>שני זומים.</b> אחד אחרי הסיבוב ואחד בסוף, כי שם המצלמה עמדה.</li><li><b>הפנים.</b> אחרי שינוי התאורה הן יצאו חשוכות, אז הבהרתי אותן.</li><li><b>הקצב.</b> האצתי את הסרטון המוכן בעוד 10%.</li></ul></div>
+</div></section>
+
+<section class="tools" style="padding-top:0"><div class="wrap">
+<span class="eyebrow" style="background:#fff;color:var(--pu)">האמת על הדרך</span>
+<h2>תשע פעמים עד שזה ישב</h2>
+<div class="tool"><ul>
+<li><b>המבט ברח.</b> בזוויות מהצד לא הסתכלתי למצלמה. הוספתי לכל שוט שבפריים הראשון אני כבר מסתכל אליה.</li>
+<li><b>המצלמה עמדה במקום הלא נכון.</b> קיבלתי את מה שאני רואה, ולא צילום שלי מהמקום שהצבעתי עליו. מה שעזר: תמונה של החדר לכל מצלמה.</li>
+<li><b>ביקשתי סיבוב שלם וקיבלתי רק חלק ממנו.</b> גם בגרסה הסופית המצלמה עוברת מהצד אל החזית, ולא מקיפה אותי. את זה לא הצלחתי לפתור.</li>
+<li><b>הקפיצה לתיק לא הייתה מובנת.</b> הוספתי שוט שבו רואים אותי ניגש לתיק, ורק אז עוברים פנימה.</li>
+</ul></div>
+<div class="tipbox"><b>כמה זה עולה בהיגספילד:</b> סרטון של 30 שניות ב-<span class="ltr">1080p</span> עלה 598 קרדיטים ב-Seedance 2.5. שינוי התאורה, אם רוצים, עלה עוד 120 ב-Happy Wan, ועוד 4 לכל תמונת תאורה.</div>
+<div class="tipbox"><b>איך הייתי מתחיל היום:</b> 5 עד 10 שניות עם שתי זוויות. רק אחרי שזה עובד, סרטון שלם.</div>
+<div class="tipbox"><b>זה עדיין לא מושלם.</b> אם תסתכלו מקרוב תמצאו רגעים קטנים שלא יושבים בדיוק.</div>
+<a class="cta" href="https://www.instagram.com/nadav_hargil/" target="_blank" rel="noopener">לאינסטגרם שלי ←</a>
+</div></section>
+<footer><div class="wrap">Seedance 2.5, Happy Wan ו-Nano Banana Pro הם מודלים בהיגספילד. המדריך נכתב ב-28.12.2026, ומחירים והגדרות יכולים להשתנות.</div></footer>
+<script>
+function copyText(t){
+  var ta=document.createElement('textarea');ta.value=t;ta.setAttribute('readonly','');ta.style.position='fixed';ta.style.top='0';ta.style.opacity='0';
+  document.body.appendChild(ta);ta.select();ta.setSelectionRange(0,t.length);var ok=false;try{ok=document.execCommand('copy')}catch(e){}
+  document.body.removeChild(ta);return ok;
+}
+document.querySelectorAll('.copy').forEach(function(b){b.addEventListener('click',function(){
+  var t=b.getAttribute('data-t')||b.parentElement.textContent.replace(b.textContent,'').trim();b.setAttribute('data-t',t);
+  var done=function(){b.textContent='הועתק ✓';setTimeout(function(){b.textContent='העתקה'},1800)};
+  var fail=function(){if(copyText(t)){done()}else{b.textContent='סמנו והעתיקו ידנית'}};
+  if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(t).then(done,fail)}else{fail()}
+})});
+</script></body></html>
